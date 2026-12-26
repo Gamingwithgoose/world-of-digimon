@@ -61,8 +61,8 @@ public:
     void BuildConfigCache() override
     {
         SetConfigValue<bool>(Config::Enabled, "Digivice.Enable", true);
-        // 977100 = Original grant item; 977101..977110 = ten colors.
-        SetConfigValue<uint32>(Config::ItemEntryBase, "Digivice.ItemEntryBase", 977100);
+        // 900401 = Original grant item; 900402..900411 = ten colors.
+        SetConfigValue<uint32>(Config::ItemEntryBase, "Digivice.ItemEntryBase", 900401);
         SetConfigValue<uint32>(Config::AgumonEntry, "Digivice.AgumonEntry", 977200);
     }
 };
