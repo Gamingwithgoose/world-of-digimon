@@ -1,0 +1,8 @@
+--- a/src/mod_travel_book.cpp
++++ b/src/mod_travel_book.cpp
+@@ -495,4 +495,5 @@
+     bool OnUse(Player* player, Item* item, SpellCastTargets const& /*targets*/) override
+     {
++        player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
+         if (CanUseTome(player, true))
+             ShowMainMenu(player, item);

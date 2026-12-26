@@ -1,73 +1,31 @@
-# mod-digivice
+# Manual Faction Free install
 
-World of Digimon partner system for AzerothCore / Conquest of Azeroth.
-Agumon pipeline test: one partner, **Faction Free realm only** for now.
-Do not install on main Descension until the test is ironed out.
+KANTO runs realm 4 from `C:\Games\CoA Faction Free`. Use only the realm's 04, 05 and 06 batch files to start, stop or restart it. Never use the imported Faction Free entry in Manager for lifecycle, update or repair operations.
 
-## Behavior
+## Build
 
-1. First login: character is granted the Original Digivice and a row is
-   inserted into `mod_digivice_state` (characters DB). Never re-granted —
-   deleting the item does not bring it back.
-2. Right-click Original Digivice: gossip "What color do you prefer?" with
-   ten colors (Original, Orange, Blue, RedOrange, Purple, Green, Gray,
-   Yellow, Pink, Black). Choosing swaps it for the colored Digivice and
-   immediately opens partner selection.
-3. Partner selection (test roster): Agumon. Choosing stores the partner and
-   summons it.
-4. Right-click colored Digivice afterwards: toggles summon/dismiss.
+Use the matching x64 CoA plugin SDK or Manager's compiler. The December 25 repair used the local SDK for server 0.261223.170 with MSVC 19.44, x64 /MD. Compare the SDK ABI fingerprint with `Core\plugins\sdk-source.json` before installing a build. Rebuild against the new SDK after an ABI change.
 
-Partner route: `Player::SummonPet(..., SUMMON_PET)` — follow, assist-attack
-and pet bar out of the box; core removes it on logout/death. Level is set to
-the owner's level on summon.
+For Manager, build from the GitHub URL on the **main CoA Server entry only**. Cancel **SQL Migrations Review**. Manager targets the main world database. Inspect the built package's `plugin.json` and DLL listing under `C:\Games\CoA Server\.manager\plugin-store\<id>\<version>`. Take only the artifacts for manual installation.
 
-## Build (Manager SDK, same as Travel Permit)
+| Plugin | DLL relative to Core\plugins | Config under Core\configs\modules |
+|---|---|---|
+| world-of-digimon | world-of-digimon\world-of-digimon.dll | mod_digivice.conf |
+| travel-permit | travel-permit\travel-permit.dll | mod_travel_book.conf |
 
-1. In CoA Server Manager, on the **main CoA Server entry only** (as compiler),
-   add this module from the repo/folder and **Build**.
-2. When the **SQL Migrations Review** dialog appears, **Cancel** it. Manager
-   maps plugin SQL to `acore_world` (main realm) — accepting it would touch
-   the wrong database.
-3. Take the built package from
-   `C:\Games\CoA Server\.manager\plugin-store\digivice\<version>\`
-   (DLL + `mod_digivice.conf.dist`).
+The Faction Free [Travel Permit source](https://github.com/Gamingwithgoose/mod-travel-permit/tree/00fb90a743fefeb18f369c34bba1d212de25cd60) has one local build change. Apply [the small patch](travel-permit.patch) to that checkout before rebuilding. A build directly from the unmodified remote omits the acknowledgement. Leave the main realm's permit alone.
 
-## Install (Faction Free, manual)
+## Install or update
 
-1. Stop Faction Free (`05 - Stop Faction Free Realm.bat`).
-2. Copy the plugin folder/DLL into `C:\Games\CoA Faction Free\Core\plugins\`
-   following the same layout as the Travel Permit plugin.
-3. Copy `mod_digivice.conf.dist` to
-   `C:\Games\CoA Faction Free\Core\configs\modules\mod_digivice.conf`
-   and confirm the entry IDs match the audited SQL IDs.
-4. Add the `plugins.lock` line with the DLL's SHA256. **Write the file as
-   UTF-8 without BOM** (Windows PowerShell 5.1 `Set-Content -Encoding UTF8`
-   writes a BOM and the core rejects the file — use
-   `[IO.File]::WriteAllLines(..., [Text.UTF8Encoding]::new($false))`).
-5. Audit the placeholder IDs in `sql/01_digivice_factionfree.sql` against
-   `acore_world_factionfree` / `acore_characters_factionfree`, fill in the
-   real Agumon display ID after the DBC step, then apply the SQL.
-6. Start Faction Free (`04 - Start Faction Free Realm.bat`) and confirm the
-   log shows the digivice plugin loaded with no script errors.
+1. Close the client. Stop Faction Free with 05. Back up both DLLs, `plugins.lock`, configs and affected world rows. The December 25 file backup is in `Backups\before-digivice-20261225-234144`.
+2. Copy the two DLLs to the listed paths. On first install copy each packaged `.conf.dist` without the `.dist` suffix. Preserve existing configs on updates. Check `Digivice.Enable=1`, `Digivice.ItemEntryBase=900401`, `Digivice.AgumonEntry=977200`, `TravelBook.Enable=1`, `TravelBook.AllowInCombat=0` and `TravelBook.MaxLevel=8`.
+3. Compute SHA-256 from each installed DLL with `Get-FileHash`. Replace or append exactly one line per ID, retaining other entries and order. Write UTF-8 **without BOM** using `[IO.File]::WriteAllLines($path, $lines, [Text.UTF8Encoding]::new($false))`. Windows PowerShell 5.1's UTF8 Set-Content adds a BOM.
 
-## In-game test checklist
+```text
+travel-permit|travel-permit/travel-permit.dll|<sha256>|0|mod_travel_book.conf|
+world-of-digimon|world-of-digimon/world-of-digimon.dll|<sha256>|0|mod_digivice.conf|
+```
 
-- [ ] Fresh character login: Original Digivice in bags, message shown.
-- [ ] Relog: no second Digivice granted.
-- [ ] Delete Digivice, relog: still not re-granted (by design).
-- [ ] Right-click Original: color menu, all ten colors listed.
-- [ ] Pick a color: Original gone, colored Digivice present, partner menu opens.
-- [ ] Pick Agumon: partner summons beside you, follows, pet bar present.
-- [ ] Attack a mob: Agumon assists.
-- [ ] Right-click Digivice: Agumon dismisses. Again: re-summons.
-- [ ] Logout/login: partner not auto-summoned; Digivice still summons it.
-- [ ] Partner level matches character level after leveling + resummon.
-- [ ] Main Descension realm: no Digivice, no changes (scope check).
-
-## Configuration
-
-`conf/mod_digivice.conf.dist`:
-
-- `Digivice.Enable` (default 1)
-- `Digivice.ItemEntryBase` (default 977100; colors are base+1..base+10)
-- `Digivice.AgumonEntry` (default 977200)
+4. In HeidiSQL on KANTO, connect to local MySQL port 3308. Explicitly run `USE acore_world_factionfree;` before world work. Install the six-zone Travel Permit SQL first if needed. Apply [mod_digivice.sql](../data/sql/db-world/base/mod_digivice.sql) last. Reapply it after any permit SQL that restores 483. It switches to `acore_characters_factionfree` for the state table and returns to the Faction Free world schema. Leave the shared login views and main databases alone.
+5. Follow the [client packaging steps](../client/agumon/M2_NOTES.md). Start with 04. Check `Core\Logs\Server.log` for both plugins ready, six destinations and the stream summary. Check `Errors.log` for 977028 and 977200. Confirm the permit menu at levels 1–8 and check the icon, summon, dismissal and re-summon without a lingering cast.
+6. For rollback, stop with 05, restore the DLLs and their matching lock together, restore the affected world rows from the pre-update backup and park the Digimon archive outside Data. Start with 04. Preserve character choices.
