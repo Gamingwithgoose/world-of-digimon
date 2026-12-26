@@ -32,3 +32,25 @@ Digivice.ItemEntryBase = 900401
 # Default:     977200
 #
 Digivice.AgumonEntry = 977200
+
+#
+# Digivice.GreymonEntry
+# Description: creature_template entry Agumon permanently evolves into.
+#              Must match data/sql/db-world/base/mod_digivice.sql.
+# Default:     977201
+#
+Digivice.GreymonEntry = 977201
+
+#
+# Digivice.EvolutionLevel
+# Description: Owner level at which Agumon automatically and permanently
+#              evolves into Greymon.
+# Default:     20
+#
+Digivice.EvolutionLevel = 20
+
+#
+# Digivice.PyromancerFireballSpellId
+# Visual donor used in client and server spell data. Rebuild both after edits.
+# Pepper Breath uses Flare Bolt 502011 and Mega Flame uses rank 502019.
+Digivice.PyromancerFireballSpellId = 502011
