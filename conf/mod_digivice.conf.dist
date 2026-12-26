@@ -1,0 +1,34 @@
+#
+# World of Digimon — Digivice partner system
+#
+
+[worldserver]
+
+########################################
+# Digivice
+########################################
+
+#
+# Digivice.Enable
+# Description: Enables the Digivice grant, color selection and partner summon.
+# Default:     1 - Enabled
+#              0 - Disabled
+#
+Digivice.Enable = 1
+
+#
+# Digivice.ItemEntryBase
+# Description: item_template entry of the Original (grant) Digivice.
+#              The ten colored Digivices are base+1 .. base+10.
+#              Must match sql/01_digivice_factionfree.sql after the ID audit.
+# Default:     977100
+#
+Digivice.ItemEntryBase = 900401
+
+#
+# Digivice.AgumonEntry
+# Description: creature_template entry summoned as the Agumon partner.
+#              Must match sql/01_digivice_factionfree.sql after the ID audit.
+# Default:     977200
+#
+Digivice.AgumonEntry = 977200
