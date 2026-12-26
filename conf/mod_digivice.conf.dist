@@ -20,15 +20,15 @@ Digivice.Enable = 1
 # Digivice.ItemEntryBase
 # Description: item_template entry of the Original (grant) Digivice.
 #              The ten colored Digivices are base+1 .. base+10.
-#              Must match sql/01_digivice_factionfree.sql after the ID audit.
-# Default:     977100
+#              Must match data/sql/db-world/base/mod_digivice.sql.
+# Default:     900401
 #
 Digivice.ItemEntryBase = 900401
 
 #
 # Digivice.AgumonEntry
 # Description: creature_template entry summoned as the Agumon partner.
-#              Must match sql/01_digivice_factionfree.sql after the ID audit.
+#              Must match data/sql/db-world/base/mod_digivice.sql.
 # Default:     977200
 #
 Digivice.AgumonEntry = 977200

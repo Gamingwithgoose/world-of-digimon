@@ -29,7 +29,7 @@
 
 namespace Digivice
 {
-// npc_text IDs seeded by sql/01_digivice_factionfree.sql. Audit before use.
+// npc_text IDs seeded by data/sql/db-world/base/mod_digivice.sql.
 constexpr uint32 GossipTextColorId = 977100;
 constexpr uint32 GossipTextPartnerId = 977101;
 
@@ -148,15 +148,6 @@ void ShowPartnerMenu(Player* player, Item* item)
     SendGossipMenuFor(player, GossipTextPartnerId, item->GetGUID());
 }
 
-// Partner route: Player::SummonPet with SUMMON_PET (the warlock-style pet).
-// Why: it is the only module-accessible mechanism that gives follow + assist
-// attack + pet bar + owner scaling hooks out of the box. A TempSummon guardian
-// follows but has no pet bar and needs custom AI to attack the owner's target;
-// a companion (vanity) pet never fights. Core removes the pet on logout/death
-// for SUMMON_PET, so no explicit cleanup is needed for the test.
-// TODO(verify-in-fork): SummonPet signature / PetType enum name in CoA core,
-// and whether creature_template needs a pet family + petcreateinfo_spells rows
-// for the pet bar to populate.
 bool SummonPartner(Player* player, State const& state)
 {
     if (Pet* existing = player->GetPet())
@@ -171,14 +162,15 @@ bool SummonPartner(Player* player, State const& state)
     o = player->GetOrientation();
 
     Pet* pet = player->SummonPet(state.PartnerEntry, x, y, z, o, SUMMON_PET);
+    // In CoA a successful LoadPetFromDB attaches the pet but SummonPet returns null.
     if (!pet)
+        pet = player->GetPet();
+    if (!pet || pet->GetEntry() != state.PartnerEntry || !pet->IsAlive())
     {
         SendMessage(player, "Your partner could not answer the call.");
         return false;
     }
 
-    // Scale to owner. TODO(verify-in-fork): SetLevel alone may not recompute
-    // stats in this fork; check InitializeStatsForLevel / UpdateStats.
     pet->SetLevel(player->GetLevel());
     return true;
 }
@@ -207,10 +199,20 @@ class DigivicePlayerScript : public PlayerScript
 public:
     DigivicePlayerScript() : PlayerScript("DigivicePlayerScript", {
         PLAYERHOOK_ON_LOGIN,
-        PLAYERHOOK_ON_LOGOUT
+        PLAYERHOOK_ON_LOGOUT,
+        PLAYERHOOK_ON_BEFORE_GUARDIAN_INIT_STATS_FOR_LEVEL
     }) { }
 
-    void OnLogin(Player* player) override
+    // Custom classes need an explicit type before the core applies class defaults.
+    void OnPlayerBeforeGuardianInitStatsForLevel(Player*, Guardian* guardian,
+        CreatureTemplate const*, PetType& type) override
+    {
+        if (gConfig.GetConfigValue<bool>(Config::Enabled) &&
+            guardian->GetEntry() == gConfig.GetConfigValue<uint32>(Config::AgumonEntry))
+            type = SUMMON_PET;
+    }
+
+    void OnPlayerLogin(Player* player) override
     {
         if (!gConfig.GetConfigValue<bool>(Config::Enabled))
             return;
@@ -227,14 +229,13 @@ public:
         state.Loaded = true;
         gStates.insert_or_assign(guid, state);
 
-        // TODO(verify-in-fork): AddItem return type (Item* vs bool).
         if (!player->AddItem(OriginalEntry(), 1))
             SendMessage(player, "Your Digivice could not be delivered; free a bag slot and relog.");
         else
             SendMessage(player, "A Digivice has appeared in your bags.");
     }
 
-    void OnLogout(Player* player) override
+    void OnPlayerLogout(Player* player) override
     {
         gStates.erase(player->GetGUID().GetCounter());
     }
@@ -247,6 +248,8 @@ public:
 
     bool OnUse(Player* player, Item* item, SpellCastTargets const& /*targets*/) override
     {
+        // Returning true skips CastItemUseSpell. Release the pending use even when denied.
+        player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
         if (!CanUse(player))
             return true;
 
