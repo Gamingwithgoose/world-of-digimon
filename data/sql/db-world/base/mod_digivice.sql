@@ -68,17 +68,18 @@ ON DUPLICATE KEY UPDATE
 -- ---------------------------------------------------------------------
 -- Agumon creature. type 1 = Beast, unit_class 1 = Warrior.
 -- faction 35 = friendly to all (pet faction is overridden by owner anyway).
--- speed_walk/run are multipliers; scale 1.0 (tune after model import).
+-- speed_walk/run are multipliers. No `scale` column in this fork's
+-- creature_template (verified 2026-12-25); DisplayScale below handles size.
 -- ---------------------------------------------------------------------
 INSERT INTO `creature_template`
   (`entry`, `name`, `subname`, `minlevel`, `maxlevel`, `exp`, `faction`,
-   `npcflag`, `speed_walk`, `speed_run`, `scale`, `rank`, `dmgschool`,
+   `npcflag`, `speed_walk`, `speed_run`, `rank`, `dmgschool`,
    `DamageModifier`, `BaseAttackTime`, `RangeAttackTime`, `unit_class`,
    `unit_flags`, `dynamicflags`, `family`, `type`, `type_flags`,
    `RegenHealth`, `VerifiedBuild`)
 VALUES
 (977200, 'Agumon', 'Partner Digimon', 1, 80, 0, 35,
- 0, 1, 1.14286, 1, 0, 0,
+ 0, 1, 1.14286, 0, 0,
  1, 2000, 2000, 1,
  0, 0, 0, 1, 0,
  1, NULL)
