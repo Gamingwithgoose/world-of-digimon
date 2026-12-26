@@ -24,12 +24,6 @@
 //
 // One ItemScript serves every Digivice item; items are distinguished by entry
 // (base entry = Original grant item, base+1..base+10 = the ten colors).
-//
-// TODO(verify-in-fork): every API marked as such below is standard
-// AzerothCore but is NOT evidenced in this repo's existing code/docs, and
-// this file is uncompiled. Codex: check each one against the fork headers
-// (SDK build) before trusting it. See PHASE1_PLUGIN_SQL.md for the list.
-
 #include "Chat.h"
 #include "ConfigValueCache.h"
 #include "DatabaseEnv.h"
@@ -42,17 +36,23 @@
 #include "ScriptedGossip.h"
 #include "WorldSession.h"
 
-// TODO(verify-in-fork): SpellScript / Spell / spell-result headers and the
-// PrepareSpellScript + RegisterSpellScript macros in the plugin SDK.
 #include "Spell.h"
-#include "SpellDefines.h"
+#include "Bag.h"
+#include "WorldPacket.h"
+#include "Opcodes.h"
+#include "CharmInfo.h"
+#include "AllSpellScript.h"
+#include "ServerScript.h"
+#include "UnitScript.h"
+#include <algorithm>
 #include "SpellInfo.h"
-#include "SpellScript.h"
+#include "MotionMaster.h"
+#include "TargetedMovementGenerator.h"
+#include <cmath>
 
 #include <array>
-#include <cmath>
 #include <string>
-#include <unordered_map>
+
 
 namespace Digivice
 {
@@ -60,9 +60,7 @@ namespace Digivice
 constexpr uint32 GossipTextColorId = 977100;
 constexpr uint32 GossipTextPartnerId = 977101;
 
-// Custom spell IDs (spell_dbc rows in mod_digivice.sql). Verified free in
-// repo text 2026-12-26; still audit against the Faction Free DB + client
-// Spell.dbc before applying.
+// Reserved on Faction Free and shared with client/phase1.py.
 enum SpellId : uint32
 {
     SpellSummonDigimon = 977300, // Digivice item use: "Use: Summon Digimon"
@@ -73,23 +71,17 @@ enum SpellId : uint32
     SpellFeedPartner = 977305,
     SpellPepperBreath = 977306, // Agumon (stage 1)
     SpellClaw = 977307,         // Agumon + Greymon
-    SpellMegaFlame = 977308     // Greymon (stage 2)
+    SpellMegaFlame = 977308,
+    SpellPoisonIvy = 977309
 };
 
-// Learned by the player on partner pick. Pepper Breath / Claw / Mega Flame
-// are also in petcreateinfo_spells so they appear on the partner's pet bar.
-constexpr std::array<uint32, 8> PartnerSpells = {
+// Mega Flame unlocks on evolution. PreparePartner sets up the pet bar.
+constexpr std::array<uint32, 9> PartnerSpells = {
     SpellCallPartner, SpellDismissPartner, SpellRevivePartner,
     SpellMendPartner, SpellFeedPartner, SpellPepperBreath,
-    SpellClaw, SpellMegaFlame
+    SpellClaw, SpellMegaFlame, SpellPoisonIvy
 };
 
-// Main-pet summon spells blocked while the partner is out. Standard 3.3.5a
-// IDs; TODO(verify-in-fork): audit CoA custom classes for additional
-// main-pet summons (and Call Pet ranks) and extend this list + the
-// spell_script_names rows in mod_digivice.sql together.
-// Guardians/minions (Shadowfiend, Feral Spirit, Necromancer skeletons, ...)
-// are deliberately NOT listed: they coexist with the partner.
 constexpr std::array<uint32, 9> MainPetSummonSpells = {
     883,   // Call Pet (hunter)
     1515,  // Tame Beast (hunter) — taming would replace the partner slot
@@ -111,7 +103,8 @@ enum MenuAction : uint32
 {
     ActionColorBase = 100,   // + color index 0..9
     ActionPartnerAgumon = 200,
-    ActionNoop = 201
+    ActionNoop = 201,
+    ActionPartnerPalmon = 202
 };
 
 enum class Config : uint8
@@ -120,6 +113,7 @@ enum class Config : uint8
     ItemEntryBase,
     AgumonEntry,
     GreymonEntry,
+    PalmonEntry,
     EvolutionLevel,
     EvolutionStatMultiplier,
     PyromancerFireballSpellId,
@@ -138,37 +132,32 @@ public:
         SetConfigValue<uint32>(Config::ItemEntryBase, "Digivice.ItemEntryBase", 900401);
         SetConfigValue<uint32>(Config::AgumonEntry, "Digivice.AgumonEntry", 977200);
         SetConfigValue<uint32>(Config::GreymonEntry, "Digivice.GreymonEntry", 977201);
-        // 21, not 20: the level-20 spec window hid the evolution moment in
-        // Trey's 2026-12-26 in-game test.
+        SetConfigValue<uint32>(Config::PalmonEntry, "Digivice.PalmonEntry", 977202);
         SetConfigValue<uint32>(Config::EvolutionLevel, "Digivice.EvolutionLevel", 21);
-        // Champion stat multiplier vs Rookie at the same owner level
-        // (Trey: Agumon attack 30 -> Greymon 45). Applied in
-        // ApplyStageStats; SQL DamageModifier mirrors it for melee damage.
-        SetConfigValue<float>(Config::EvolutionStatMultiplier,
-            "Digivice.EvolutionStatMultiplier", 1.5f);
-        // TODO-verify: donor spell whose visual/projectile Pepper Breath and
-        // Mega Flame clone (Pyromancer fireball). The exact ID is not in the
-        // repo/docs, so it stays 0 = unset rather than inventing one. When
-        // known, copy its SpellVisualID/Speed into the 977306/977308
-        // spell_dbc rows (and client Spell.dbc rows); this config value is
-        // documentation for that audit, not read by gameplay code.
+        SetConfigValue<float>(Config::EvolutionStatMultiplier, "Digivice.EvolutionStatMultiplier", 1.5f);
         SetConfigValue<uint32>(Config::PyromancerFireballSpellId,
-            "Digivice.PyromancerFireballSpellId", 0);
+            "Digivice.PyromancerFireballSpellId", 502011);
     }
 };
 
 ConfigData gConfig;
 
-struct State
+struct State : DataMap::Base
 {
     uint8 Color = 0;          // 0 = not chosen yet, else color index + 1
     uint32 PartnerEntry = 0;  // base species creature entry, 0 = none
     uint8 Stage = 0;          // 0 = none, 1 = Rookie (Agumon), 2 = Champion (Greymon)
-    bool Loaded = false;
+    bool Fainted = false;
+    uint32 Happiness = 166500;
+    uint32 Tick = 0, Decay = 0, Flush = 0;
+    uint32 ColorDelay = 0, FollowTick = 0;
+    bool Returning = false;
+    ObjectGuid Active;
+    float PendingHealth = 0;
+    bool Resummon = false;
+    bool Celebrate = false;
+    ObjectGuid RoarPet;
 };
-
-// Keyed by character GUID counter. Loaded on login, written through on change.
-std::unordered_map<uint32, State> gStates;
 
 uint32 ItemBase() { return gConfig.GetConfigValue<uint32>(Config::ItemEntryBase); }
 uint32 OriginalEntry() { return ItemBase(); }
@@ -176,31 +165,42 @@ uint32 ColoredEntry(uint8 colorIndex) { return ItemBase() + 1 + colorIndex; }
 uint32 AgumonEntry() { return gConfig.GetConfigValue<uint32>(Config::AgumonEntry); }
 uint32 GreymonEntry() { return gConfig.GetConfigValue<uint32>(Config::GreymonEntry); }
 
+uint32 PalmonEntry() { return gConfig.GetConfigValue<uint32>(Config::PalmonEntry); }
+
+struct PartnerLine
+{
+    uint32 Base, Champion, RookieAttack, ChampionAttack;
+    char const* Evolution;
+};
+
+PartnerLine LineFor(uint32 entry)
+{
+    for (PartnerLine line : std::array<PartnerLine, 2>{{
+        {AgumonEntry(), GreymonEntry(), SpellPepperBreath, SpellMegaFlame, "Agumon has evolved into Greymon!"},
+        {PalmonEntry(), 0, SpellPoisonIvy, 0, nullptr}
+    }})
+        if (entry && (entry == line.Base || entry == line.Champion))
+            return line;
+    return {};
+}
+
 void SendMessage(Player* player, char const* message)
 {
     ChatHandler(player->GetSession()).SendSysMessage(message);
 }
 
+
 State* LoadState(Player* player)
 {
-    uint32 const guid = player->GetGUID().GetCounter();
-    auto it = gStates.find(guid);
-    if (it != gStates.end() && it->second.Loaded)
-        return &it->second;
+    return player->CustomData.Get<State>("digivice.state");
+}
 
-    State state;
-    QueryResult result = CharacterDatabase.Query(
-        "SELECT color, partner_entry, stage FROM mod_digivice_state WHERE guid = {}", guid);
-    if (result)
-    {
-        Field* fields = result->Fetch();
-        state.Color = fields[0].Get<uint8>();
-        state.PartnerEntry = fields[1].Get<uint32>();
-        state.Stage = fields[2].Get<uint8>();
-        state.Loaded = true;
-        return &gStates.insert_or_assign(guid, state).first->second;
-    }
-    return nullptr;
+void SaveCare(Player* player, State const& state)
+{
+    CharacterDatabase.Execute(
+        "INSERT INTO mod_digivice_care (guid,fainted,happiness) VALUES ({},{},{}) "
+        "ON DUPLICATE KEY UPDATE fainted=VALUES(fainted), happiness=VALUES(happiness)",
+        player->GetGUID().GetCounter(), uint32(state.Fainted), state.Happiness);
 }
 
 void SaveState(Player* player, State const& state)
@@ -223,18 +223,20 @@ bool CanUse(Player* player)
     return true;
 }
 
-// Creature entry to summon for the current stage. PartnerEntry stays the
-// base species (Agumon); evolution only advances Stage, permanently.
 uint32 StageEntry(State const& state)
 {
-    if (state.Stage >= 2)
-        return GreymonEntry();
-    return state.PartnerEntry;
+    auto line = LineFor(state.PartnerEntry);
+    if (state.PartnerEntry != line.Base)
+        return 0;
+    return state.Stage >= 2 && line.Champion ? line.Champion : line.Base;
 }
 
-bool IsPartnerEntry(uint32 entry)
+bool IsPartnerEntry(uint32 entry) { return LineFor(entry).Base != 0; }
+
+uint32 AttackFor(uint32 entry)
 {
-    return entry != 0 && (entry == AgumonEntry() || entry == GreymonEntry());
+    auto line = LineFor(entry);
+    return line.Champion == entry ? line.ChampionAttack : line.RookieAttack;
 }
 
 bool IsPartnerOut(Player* player)
@@ -244,223 +246,259 @@ bool IsPartnerOut(Player* player)
 }
 
 // Any Digivice (Original or any color) anywhere in the player's bags.
-// GetItemByEntry is evidenced in the color-swap flow below.
 bool HasDigivice(Player* player)
 {
     for (uint32 i = 0; i <= ColorNames.size(); ++i)
-        if (player->GetItemByEntry(ItemBase() + i))
+        if (player->HasItemCount(ItemBase() + i, 1, false))
             return true;
     return false;
 }
 
-void LearnPartnerSpells(Player* player)
+constexpr float FollowAngleRightBehind = -2.2f;
+constexpr uint32 LevelUpFlash = 47292; // Instant self dummy. Visual 7265, kit 6375, SpellLevelUp.mdx.
+
+float FollowDistance(uint32 entry)
 {
-    for (uint32 spellId : PartnerSpells)
-    {
-        // TODO(verify-in-fork): Player::HasSpell / Player::learnSpell names
-        // and signatures (standard AzerothCore: bool HasSpell(uint32),
-        // void learnSpell(uint32, bool temporary = false)).
-        if (!player->HasSpell(spellId))
-            player->learnSpell(spellId);
-    }
+    return entry == LineFor(entry).Champion ? 4.5f : 2.0f;
 }
 
-bool SummonPartner(Player* player, State& state); // fwd: evolution resummon
-
-
-// Follow placement (Trey, 2026-12-26): partner stands to the player's
-// RIGHT and slightly behind, not left/far like the stock pet follow.
-// Angle is relative to owner facing; sign convention TODO-verify in fork
-// (if he ends up mirrored, flip the sign). Distance scales with stage so
-// Greymon (DisplayScale 2.7) does not clip the player.
-float FollowDistance(State const& state) { return state.Stage >= 2 ? 4.5f : 2.0f; }
-constexpr float FollowAngleRightBehind = -2.2f; // radians, right-rear
-
-void ApplyFollowPosition(Player* player, Pet* pet, State const& state)
+Position SummonPoint(Player* owner, uint32 entry)
 {
-    // TODO(verify-in-fork): MotionMaster::MoveFollow(Unit*, float dist,
-    // float angle) signature, and whether core PetAI re-issues its own
-    // default follow (left side) and overrides this. If PetAI overrides,
-    // the offset must move into a pet AI/update hook instead.
-    pet->GetMotionMaster()->MoveFollow(player, FollowDistance(state),
-        FollowAngleRightBehind);
+    // Uses the same signed angle, map collision and ground checks as MoveFollow.
+    return owner->GetFirstCollisionPosition(FollowDistance(entry), FollowAngleRightBehind);
 }
 
-// Champion stat multiplier. Base stats are captured per pet GUID before
-// scaling so re-applying (level sync) never compounds. TODO(verify-in-
-// fork): SetMaxHealth/SetArmor/SetBaseAttackPower APIs and whether
-// SetLevel/InitializeStatsForLevel recomputes (and thus resets) these;
-// if it does, this must run after every stat recompute, which the
-// summon + level-sync call sites below cover.
-struct BaseStats { uint32 MaxHealth; uint32 Armor; float AttackPower; };
-std::unordered_map<uint32, BaseStats> gBaseStats;
-
-void ApplyStageStats(Player* player, Pet* pet, State const& state)
+void FollowOwner(Player* owner, Pet* pet, bool fresh)
 {
-    (void)player;
-    if (state.Stage < 2)
+    bool angleChanged = pet->GetFollowAngle() != FollowAngleRightBehind;
+    pet->SetFollowAngle(FollowAngleRightBehind);
+    auto* charm = pet->GetCharmInfo();
+    auto* motion = pet->GetMotionMaster();
+    if (!charm || !charm->HasCommandState(COMMAND_FOLLOW) || pet->GetVictim() ||
+        pet->HasUnitState(UNIT_STATE_CASTING | UNIT_STATE_ROOT | UNIT_STATE_STUNNED) ||
+        motion->GetMotionSlotType(MOTION_SLOT_CONTROLLED) != NULL_MOTION_TYPE)
         return;
-    float const mult = gConfig.GetConfigValue<float>(Config::EvolutionStatMultiplier);
-    if (mult <= 1.0f)
+
+    // FollowMovementGenerator adds the follower's combat reach to this range.
+    float range = std::max(0.0f, FollowDistance(pet->GetEntry()) - pet->GetCombatReach());
+    if (!fresh)
+    {
+        // PetAI reissues PET_FOLLOW_DIST when it returns from combat.
+        // Leave other orders alone and never restart a matching movement spline.
+        auto type = motion->GetMotionSlotType(MOTION_SLOT_ACTIVE);
+        if (type == FOLLOW_MOTION_TYPE)
+        {
+            auto* follow = static_cast<FollowMovementGenerator<Creature>*>(motion->GetMotionSlot(MOTION_SLOT_ACTIVE));
+            if (follow->GetTarget() != owner || (!angleChanged && std::abs(follow->GetFollowRange() - range) < 0.001f))
+                return;
+        }
+        else if (type != NULL_MOTION_TYPE && type != IDLE_MOTION_TYPE)
+            return;
+    }
+    else
+    {
+        pet->StopMoving();
+        motion->Clear(false);
+        // A saved pet loads at the core's default position, ignoring SummonPet coordinates.
+        Position point = SummonPoint(owner, pet->GetEntry());
+        if (!owner->GetTransport() && pet->GetExactDistSq(&point) > 0.04f)
+            pet->NearTeleportTo(point);
+    }
+    motion->MoveFollow(owner, range, FollowAngleRightBehind);
+}
+
+struct ChampionBase : DataMap::Base
+{
+    uint32 Level = 0;
+    float Min = 0, Max = 0;
+};
+
+void ApplyStageStats(Pet* pet, bool newBase)
+{
+    if (pet->GetEntry() != GreymonEntry())
         return;
-    uint32 const guid = pet->GetGUID().GetCounter();
-    auto it = gBaseStats.find(guid);
-    if (it == gBaseStats.end())
-        it = gBaseStats.emplace(guid, BaseStats{ pet->GetMaxHealth(),
-            pet->GetArmor(), pet->GetTotalAttackPowerValue(BASE_ATTACK) }).first;
-    BaseStats const& base = it->second;
-    float const healthPct = pet->GetHealthPct();
-    pet->SetMaxHealth(uint32(base.MaxHealth * mult));
-    pet->SetHealth(uint32(pet->GetMaxHealth() * healthPct / 100.0f));
-    pet->SetArmor(uint32(base.Armor * mult));
-    pet->SetBaseAttackPower(base.AttackPower * mult);
-}
-
-// Permanent auto-evolution at the configured level. Advances Stage in
-// mod_digivice_state; if the old stage is currently out, resummons as the
-// new stage at the same health fraction. Returns true if it evolved now.
-bool CheckEvolution(Player* player, State& state)
-{
-    if (state.PartnerEntry == 0 || state.Stage != 1)
-        return false;
-    if (player->GetLevel() < gConfig.GetConfigValue<uint32>(Config::EvolutionLevel))
-        return false;
-    // Never evolve a corpse: defer until the partner is revived/called.
-    if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()) && !pet->IsAlive())
-        return false;
-
-    state.Stage = 2;
-    SaveState(player, state);
-    LearnPartnerSpells(player); // Mega Flame check-cast gates on stage anyway
-    SendMessage(player, "Your partner is evolving... Agumon digivolved to Greymon!");
-
-    if (Pet* pet = player->GetPet(); pet && pet->GetEntry() == AgumonEntry())
+    // Guardian::InitStatsForLevel uses these exact integer ranges for HUNTER_PET.
+    // Reconstruct on a level change if the post-init callback hasn't run yet.
+    auto* base = pet->CustomData.GetDefault<ChampionBase>("digivice.champion");
+    uint32 level = pet->GetLevel();
+    if (base->Level != level || newBase)
     {
-        // TODO(verify-in-fork): Unit::GetHealthPct / SetHealth.
-        float const healthPct = pet->GetHealthPct();
-        // Stale-animation fix (2026-12-26 test: post-evolution Greymon
-        // idled in attack stance and ran in place until death/revive/
-        // resummon fixed him): fully remove the old pet and clear its
-        // base-stat capture, then summon fresh at the follow position
-        // exactly like a manual call, instead of swapping in place.
-        gBaseStats.erase(pet->GetGUID().GetCounter());
-        pet->GetMotionMaster()->Clear();
-        player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
-        if (SummonPartner(player, state))
-            if (Pet* evolved = player->GetPet())
-            {
-                evolved->SetHealth(uint32(evolved->GetMaxHealth() * healthPct / 100.0f));
-                // Evolution moment: roar (Greymon M2 EmoteRoar sequence,
-                // DW1 slot 49 head-back) + flash visual. TODO(verify-in-
-                // fork): HandleEmoteCommand / EMOTE_ONESHOT_ROAR names,
-                // and pick a light-pillar spell visual ID from the fork
-                // (not invented here); CastSpell self-visual is the
-                // intended route once the donor ID is audited.
-                evolved->HandleEmoteCommand(EMOTE_ONESHOT_ROAR);
-            }
+        base->Level = level;
+        base->Min = float(level - level / 4);
+        base->Max = float(level + level / 4);
     }
-    return true;
-}
-
-// Owner-matched level: on summon and on owner level-up while out.
-void SyncPartnerLevel(Player* player)
-{
-    if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
+    float const factor = std::clamp(gConfig.GetConfigValue<float>(Config::EvolutionStatMultiplier), 1.0f, 10.0f);
+    // Derive the unscaled percentage from live auras. Never read back a
+    // scaled stat as the next baseline. Aura removal can reset TOTAL_PCT.
+    float health = factor * pet->GetTotalAuraMultiplier(SPELL_AURA_MOD_INCREASE_HEALTH_PERCENT);
+    if (std::abs(pet->GetPctModifierValue(UNIT_MOD_HEALTH, TOTAL_PCT) - health) > 0.0001f)
     {
-        // TODO(verify-in-fork): SetLevel alone may not recompute stats in
-        // this fork; check InitializeStatsForLevel / UpdateStats, and that
-        // family (Ferocity) stat scaling follows the new level.
-        pet->SetLevel(player->GetLevel());
-        if (State* state = LoadState(player))
-        {
-            gBaseStats.erase(pet->GetGUID().GetCounter()); // level changed: recapture base
-            ApplyStageStats(player, pet, *state);
-            ApplyFollowPosition(player, pet, *state);
-        }
+        float hp = pet->GetHealthPct();
+        pet->SetStatPctModifier(UNIT_MOD_HEALTH, TOTAL_PCT, health);
+        if (hp > 0)
+            pet->SetHealth(std::max<uint32>(1, uint32(std::lround(pet->GetMaxHealth() * hp / 100.0f))));
+    }
+    pet->SetStatPctModifier(UNIT_MOD_ARMOR, TOTAL_PCT,
+        factor * pet->GetTotalAuraMultiplierByMiscMask(SPELL_AURA_MOD_RESISTANCE_PCT, SPELL_SCHOOL_MASK_NORMAL));
+    pet->SetStatPctModifier(UNIT_MOD_ATTACK_POWER, TOTAL_PCT,
+        factor * pet->GetTotalAuraMultiplier(SPELL_AURA_MOD_ATTACK_POWER_PCT));
+
+    // Guardian::UpdateDamagePhysical ignores the template DamageModifier.
+    // Scale only the weapon contribution here. AP is already multiplied above.
+    if (pet->GetWeaponDamageRange(BASE_ATTACK, MINDAMAGE) != base->Min * factor ||
+        pet->GetWeaponDamageRange(BASE_ATTACK, MAXDAMAGE) != base->Max * factor)
+    {
+        pet->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, base->Min * factor);
+        pet->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, base->Max * factor);
+        pet->UpdateDamagePhysical(BASE_ATTACK);
     }
 }
 
-// Partner route: Player::SummonPet with SUMMON_PET (the warlock-style pet).
-// Why: it is the only module-accessible mechanism that gives follow + assist
-// attack + pet bar + owner scaling hooks out of the box. A TempSummon guardian
-// follows but has no pet bar and needs custom AI to attack the owner's target;
-// a companion (vanity) pet never fights. Core removes the pet on logout for
-// SUMMON_PET. Death follows hunter-pet rules: a dead partner stays the
-// player's pet until revived or dismissed, it is never silently replaced.
-// TODO(verify-in-fork): SummonPet signature / PetType enum name in CoA core,
-// whether it can return null on success (fix-cycle note: check the attached
-// living pet, not just the return value), and pet family +
-// petcreateinfo_spells handling for the pet bar.
-bool SummonPartner(Player* player, State& state)
+
+void PreparePartner(Player* player, Pet* pet, State& state)
 {
-    CheckEvolution(player, state);
-    uint32 const entry = StageEntry(state);
+    if (pet->isBeingLoaded() || !pet->IsAlive())
+        return;
 
-    if (Pet* existing = player->GetPet())
+    if (pet->GetLevel() != player->GetLevel())
+        pet->GivePetLevel(player->GetLevel());
+    ApplyStageStats(pet, false);
+    if (state.Active == pet->GetGUID())
+        return;
+    FollowOwner(player, pet, true);
+
+    state.Active = pet->GetGUID();
+    state.RoarPet = state.Active;
+    state.Returning = false;
+    state.FollowTick = 0;
+    pet->setPowerType(POWER_FOCUS);
+    pet->SetMaxPower(POWER_FOCUS, 100);
+    pet->SetPower(POWER_FOCUS, 100);
+    pet->SetMaxPower(POWER_HAPPINESS, HAPPINESS_LEVEL_SIZE * 3);
+    pet->SetPower(POWER_HAPPINESS, state.Happiness);
+    if (state.PendingHealth > 0)
     {
-        if (IsPartnerEntry(existing->GetEntry()))
-        {
-            if (existing->GetEntry() == entry && existing->IsAlive())
-            {
-                SyncPartnerLevel(player);
-                return true;
-            }
-            if (!existing->IsAlive())
-            {
-                SendMessage(player,
-                    "Your partner has fainted. Use Revive Partner to bring it back.");
-                return false;
-            }
-            // Wrong stage out (evolution handled above should prevent this):
-            // swap it for the current stage.
-            player->RemovePet(existing, PET_SAVE_NOT_IN_SLOT);
-        }
-        else
-        {
-            // Main-pet hard block: never remove another class's pet to make
-            // room for the partner.
-            SendMessage(player,
-                "You already have a pet out. Dismiss it before calling your partner Digimon.");
-            return false;
-        }
+        pet->SetHealth(std::max<uint32>(1, uint32(pet->GetMaxHealth() * state.PendingHealth / 100.0f)));
+        state.PendingHealth = 0;
     }
-
-    // Summon at the right-rear follow spot, not in front (GetClosePoint
-    // put him left/far in the 2026-12-26 test).
-    float const dist = FollowDistance(state);
-    float const angle = player->GetOrientation() + FollowAngleRightBehind;
-    float x = player->GetPositionX() + dist * std::cos(angle);
-    float y = player->GetPositionY() + dist * std::sin(angle);
-    float z = player->GetPositionZ();
-    float o = player->GetOrientation();
-    // TODO(verify-in-fork): ground Z at (x,y) — use map height query if
-    // the fork exposes one to plugins; player Z is the Phase 1 fallback.
-
-    Pet* pet = player->SummonPet(entry, x, y, z, o, SUMMON_PET);
-    if (!pet)
-        pet = player->GetPet(); // fix-cycle: SummonPet may return null on success
-    if (!pet || pet->GetEntry() != entry || !pet->IsAlive())
+    if (auto* charm = pet->GetCharmInfo())
+        charm->SetPetNumber(charm->GetPetNumber(), true);
+    uint32 breath = AttackFor(pet->GetEntry());
+    for (uint32 id : {breath, uint32(SpellClaw)})
+        if (!pet->HasSpell(id))
+            pet->learnSpell(id);
+    player->PetSpellInitialize();
+    if (state.Celebrate && pet->GetEntry() == GreymonEntry())
     {
-        SendMessage(player, "Your partner could not answer the call.");
-        return false;
+        state.Celebrate = false;
+        pet->CastSpell(pet, LevelUpFlash, true);
     }
-
-    pet->SetLevel(player->GetLevel());
-    // Fresh-summon initialization, identical for manual call and
-    // post-evolution resummon (the revive/resummon path that produced
-    // correct animations in testing): clear motion, set follow spot,
-    // apply stage stats.
-    pet->GetMotionMaster()->Clear();
-    ApplyStageStats(player, pet, state);
-    ApplyFollowPosition(player, pet, state);
-    return true;
 }
 
 void DismissPartner(Player* player)
 {
-    if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
-        player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
+    if (!IsPartnerOut(player))
+        return;
+    Pet* pet = player->GetPet();
+    if (auto* state = LoadState(player); state && state->Active == pet->GetGUID())
+    {
+        state->Happiness = pet->GetPower(POWER_HAPPINESS);
+        SaveCare(player, *state);
+        state->Active.Clear();
+    }
+    pet->AttackStop();
+    pet->StopMoving();
+    pet->GetMotionMaster()->Clear(false);
+    player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
 }
+
+bool SummonPartner(Player* player, State& state, bool revive = false)
+{
+    uint32 entry = StageEntry(state);
+    if (!state.PartnerEntry || !HasDigivice(player) || !IsPartnerEntry(entry))
+        return false;
+    if (state.Fainted != revive)
+    {
+        SendMessage(player, "Use Revive Partner first.");
+        return false;
+    }
+    if (!player->GetPetGUID().IsEmpty() && !player->GetPet())
+    {
+        SendMessage(player, "Dismiss your current main pet first.");
+        return false;
+    }
+    if (Pet* current = player->GetPet())
+    {
+        if (!IsPartnerEntry(current->GetEntry()))
+        {
+            SendMessage(player, "Dismiss your main pet before calling your partner Digimon.");
+            return false;
+        }
+        if (!revive || current->IsAlive())
+            return false;
+        DismissPartner(player);
+    }
+    Position point = SummonPoint(player, entry);
+    // SUMMON_PET keeps the partner separate from unslotted hunter pets.
+    // A successful asynchronous database load can return nullptr.
+    Pet* pet = player->SummonPet(entry, point.GetPositionX(), point.GetPositionY(),
+        point.GetPositionZ(), player->GetOrientation(), SUMMON_PET);
+    if (!pet)
+        pet = player->GetPet();
+    if (!pet || pet->GetEntry() != entry)
+    {
+        SendMessage(player, "Your partner could not answer the call.");
+        return false;
+    }
+    if (revive)
+    {
+        state.Fainted = false;
+        state.PendingHealth = 15;
+        SaveCare(player, state);
+    }
+    PreparePartner(player, pet, state);
+    return true;
+}
+
+void Progress(Player* player, State& state)
+{
+    if (!state.PartnerEntry)
+        return;
+    auto line = LineFor(state.PartnerEntry);
+    if (!line.Base || line.Base != state.PartnerEntry)
+        return;
+    if (line.Champion && state.Stage < 2 && player->GetLevel() >= gConfig.GetConfigValue<uint32>(Config::EvolutionLevel))
+    {
+        state.Stage = 2;
+        state.Celebrate = true;
+        SaveState(player, state);
+        SendMessage(player, line.Evolution);
+    }
+    for (uint32 id : PartnerSpells)
+        if ((id < SpellPepperBreath || id == SpellClaw || id == AttackFor(StageEntry(state))) && !player->HasSpell(id))
+            player->learnSpell(id);
+    if (IsPartnerOut(player))
+    {
+        Pet* pet = player->GetPet();
+        if (pet->isBeingLoaded())
+            return;
+        if (pet->GetEntry() != StageEntry(state))
+        {
+            if (pet->IsAlive() && state.PendingHealth <= 0)
+                state.PendingHealth = pet->GetHealthPct();
+            // Allow the map to finish removing the old unit and its spline
+            // before the normal call path creates the champion on a later tick.
+            if (state.Celebrate && pet->IsAlive())
+                pet->CastSpell(pet, LevelUpFlash, true);
+            DismissPartner(player);
+            state.Resummon = !state.Fainted;
+            state.Tick = 0;
+        }
+        else
+            PreparePartner(player, pet, state);
+    }
+}
+
 
 void ShowColorMenu(Player* player, Item* item)
 {
@@ -476,6 +514,8 @@ void ShowPartnerMenu(Player* player, Item* item)
     ClearGossipMenuFor(player);
     AddGossipItemFor(player, GOSSIP_ICON_BATTLE, "Agumon",
         GOSSIP_SENDER_MAIN, ActionPartnerAgumon);
+    AddGossipItemFor(player, GOSSIP_ICON_BATTLE, "Palmon",
+        GOSSIP_SENDER_MAIN, ActionPartnerPalmon);
     SendGossipMenuFor(player, GossipTextPartnerId, item->GetGUID());
 }
 
@@ -492,72 +532,183 @@ public:
     }
 };
 
+
 class DigivicePlayerScript : public PlayerScript
 {
 public:
     DigivicePlayerScript() : PlayerScript("DigivicePlayerScript", {
-        PLAYERHOOK_ON_LOGIN,
-        PLAYERHOOK_ON_LOGOUT,
-        // TODO(verify-in-fork): hook enum + OnLevelChanged signature
-        // (standard AzerothCore: PLAYERHOOK_ON_LEVEL_CHANGED,
-        // void OnLevelChanged(Player*, uint8 oldLevel)).
-        PLAYERHOOK_ON_LEVEL_CHANGED
+        PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_LOGOUT, PLAYERHOOK_ON_LEVEL_CHANGED,
+        PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_CAN_GIVE_LEVEL,
+        PLAYERHOOK_ON_BEFORE_GUARDIAN_INIT_STATS_FOR_LEVEL,
+        PLAYERHOOK_ON_AFTER_GUARDIAN_INIT_STATS_FOR_LEVEL
     }) { }
 
-    void OnLogin(Player* player) override
+    void OnPlayerBeforeGuardianInitStatsForLevel(Player*, Guardian* guardian,
+        CreatureTemplate const*, PetType& type) override
+    {
+        if (guardian->IsPet() && IsPartnerEntry(guardian->GetEntry()))
+            type = HUNTER_PET;
+    }
+
+    void OnPlayerAfterGuardianInitStatsForLevel(Player*, Guardian* guardian) override
+    {
+        if (guardian->IsPet() && guardian->GetEntry() == GreymonEntry())
+            ApplyStageStats(guardian->ToPet(), true);
+    }
+
+    void OnPlayerLogin(Player* player) override
     {
         if (!gConfig.GetConfigValue<bool>(Config::Enabled))
             return;
-
-        if (State* state = LoadState(player))
+        uint32 guid = player->GetGUID().GetCounter();
+        auto* state = player->CustomData.GetDefault<State>("digivice.state");
+        QueryResult result = CharacterDatabase.Query(
+            "SELECT color,partner_entry,stage,fainted,happiness "
+            "FROM mod_digivice_state LEFT JOIN mod_digivice_care USING(guid) WHERE guid={}", guid);
+        if (result)
         {
-            // Already granted once; never re-grant. If a partner was chosen
-            // in an earlier session, make sure the partner spells are known
-            // and a pending evolution is applied.
-            if (state->PartnerEntry != 0)
+            auto* f = result->Fetch();
+            state->Color = f[0].Get<uint8>();
+            state->PartnerEntry = f[1].Get<uint32>();
+            state->Stage = f[2].Get<uint8>();
+            state->Fainted = f[3].Get<uint32>() != 0;
+            state->Happiness = f[4].IsNull() ? 166500 : f[4].Get<uint32>();
+        }
+        if (!state->Color && !HasDigivice(player) && !player->HasItemCount(OriginalEntry(), 1, true))
+        {
+            if (!player->AddItem(OriginalEntry(), 1))
             {
-                LearnPartnerSpells(player);
-                CheckEvolution(player, *state);
+                SendMessage(player, "Free a bag slot and relog to receive your Digivice.");
+                return;
             }
+            SendMessage(player, "A Digivice has appeared in your bags.");
+        }
+        if (!result)
+            CharacterDatabase.Execute("INSERT IGNORE INTO mod_digivice_state (guid) VALUES ({})", guid);
+        // Keep delayed work on the logged-in player. Logout discards the timer.
+        state->ColorDelay = state->Color ? 0 : 3000;
+        state->Active.Clear();
+        Progress(player, *state);
+    }
+
+    void OnPlayerLogout(Player* player) override
+    {
+        if (auto* state = LoadState(player); state && state->PartnerEntry)
+        {
+            if (IsPartnerOut(player) && state->Active == player->GetPet()->GetGUID())
+                state->Happiness = player->GetPet()->GetPower(POWER_HAPPINESS);
+            SaveCare(player, *state);
+        }
+    }
+
+    // GiveLevel synchronizes the pet and fills its health before LevelChanged.
+    bool OnPlayerCanGiveLevel(Player* player, uint8 nextLevel) override
+    {
+        auto* state = LoadState(player);
+        if (state && LineFor(state->PartnerEntry).Champion && state->Stage == 1 && nextLevel >= gConfig.GetConfigValue<uint32>(Config::EvolutionLevel)
+            && IsPartnerOut(player) && player->GetPet()->IsAlive())
+            state->PendingHealth = player->GetPet()->GetHealthPct();
+        return true;
+    }
+
+    void OnPlayerLevelChanged(Player* player, uint8) override
+    {
+        if (auto* state = LoadState(player))
+            Progress(player, *state);
+    }
+
+    void OnPlayerUpdate(Player* player, uint32 elapsed) override
+    {
+        auto* state = LoadState(player);
+        if (!state || !gConfig.GetConfigValue<bool>(Config::Enabled))
+            return;
+        if (state->ColorDelay && !state->Color)
+        {
+            if (state->ColorDelay > elapsed)
+                state->ColorDelay -= elapsed;
+            else if (player->IsInWorld() && player->IsAlive() && !player->IsInCombat())
+            {
+                state->ColorDelay = 0;
+                if (Item* original = player->GetItemByEntry(OriginalEntry()))
+                    ShowColorMenu(player, original);
+            }
+        }
+        if (!state->PartnerEntry || (state->Tick += elapsed) < (state->Resummon ? 1000u : 500u))
+            return;
+        uint32 tick = state->Tick;
+        state->Tick = 0;
+        if (state->Resummon)
+        {
+            state->Resummon = false;
+            if (player->IsAlive() && player->IsInWorld() && player->GetPetGUID().IsEmpty())
+                SummonPartner(player, *state);
             return;
         }
-
-        uint32 const guid = player->GetGUID().GetCounter();
-        CharacterDatabase.Execute(
-            "INSERT IGNORE INTO mod_digivice_state (guid, color, partner_entry, stage) "
-            "VALUES ({}, 0, 0, 0)", guid);
-
-        State state;
-        state.Loaded = true;
-        gStates.insert_or_assign(guid, state);
-
-        // AddItem returns bool in this fork (verified by Manager build
-        // 2026-12-25, see color swap below).
-        if (!player->AddItem(OriginalEntry(), 1))
-            SendMessage(player, "Your Digivice could not be delivered; free a bag slot and relog.");
-        else
-            SendMessage(player, "A Digivice has appeared in your bags.");
-    }
-
-    void OnLogout(Player* player) override
-    {
-        gStates.erase(player->GetGUID().GetCounter());
-    }
-
-    void OnLevelChanged(Player* player, uint8 /*oldLevel*/) override
-    {
-        if (!gConfig.GetConfigValue<bool>(Config::Enabled))
+        Pet* pet = player->GetPet();
+        if (!pet || !IsPartnerEntry(pet->GetEntry()) || pet->isBeingLoaded())
             return;
-
-        State* state = LoadState(player);
-        if (!state || state->PartnerEntry == 0)
+        if (!HasDigivice(player) || (state->Fainted && pet->IsAlive()))
+        {
+            DismissPartner(player);
             return;
-
-        LearnPartnerSpells(player);
-        if (!CheckEvolution(player, *state))
-            SyncPartnerLevel(player);
+        }
+        if (!pet->IsAlive())
+            return;
+        if (pet->GetEntry() != StageEntry(*state))
+        {
+            Progress(player, *state);
+            return;
+        }
+        // Emit the roar after the client's create and flash packets.
+        if (pet->IsInCombat() || player->IsInCombat())
+            state->Returning = true;
+        else if (state->Returning || (state->FollowTick += tick) >= 2000)
+        {
+            state->Returning = false;
+            state->FollowTick = 0;
+            FollowOwner(player, pet, false);
+        }
+        if (state->RoarPet == pet->GetGUID())
+        {
+            state->RoarPet.Clear();
+            pet->HandleEmoteCommand(EMOTE_ONESHOT_ROAR);
+        }
+        PreparePartner(player, pet, *state);
+        if ((state->Decay += tick) >= 7500)
+        {
+            state->Decay %= 7500;
+            pet->LoseHappiness();
+        }
+        state->Happiness = pet->GetPower(POWER_HAPPINESS);
+        if ((state->Flush += tick) >= 60000)
+        {
+            SaveCare(player, *state);
+            state->Flush = 0;
+        }
     }
 };
+
+class PartnerDeath : public UnitScript
+{
+public:
+    PartnerDeath() : UnitScript("DigiviceDeath", true, {UNITHOOK_ON_UNIT_DEATH}) { }
+    void OnUnitDeath(Unit* unit, Unit*) override
+    {
+        if (!unit->IsPet() || !IsPartnerEntry(unit->GetEntry()))
+            return;
+        Player* owner = unit->ToPet()->GetOwner();
+        auto* state = owner ? LoadState(owner) : nullptr;
+        if (!state || state->Fainted)
+            return;
+        state->Fainted = true;
+        if (!owner->InBattleground())
+            unit->ModifyPower(POWER_HAPPINESS, -HAPPINESS_LEVEL_SIZE);
+        state->Happiness = unit->GetPower(POWER_HAPPINESS);
+        SaveCare(owner, *state);
+    }
+};
+
+
 
 class item_digivice : public ItemScript
 {
@@ -570,12 +721,9 @@ public:
         // SendEquipError(EQUIP_ERR_NONE), and the use spell is the custom
         // instant 977300 "Summon Digimon" — never 483 (Learning; core clears
         // it without a second spell trigger) and no longer 93216 "Drink up!".
-        // TODO(verify-in-fork): Player::SendEquipError signature
-        // (standard AzerothCore: SendEquipError(InventoryResult, Item*,
-        // Item* = nullptr, uint32 = 0)) and EQUIP_ERR_NONE enumerator.
-        player->SendEquipError(EQUIP_ERR_NONE, item);
+        player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
 
-        if (!CanUse(player))
+        if (!CanUse(player) || !HasDigivice(player))
             return true;
 
         State* state = LoadState(player);
@@ -587,6 +735,7 @@ public:
 
         if (item->GetEntry() == OriginalEntry() && state->Color == 0)
         {
+            state->ColorDelay = 0;
             ShowColorMenu(player, item);
             return true;
         }
@@ -616,24 +765,20 @@ public:
         }
 
         State* state = LoadState(player);
-        if (!state)
+        if (!state || !HasDigivice(player))
         {
             CloseGossipMenuFor(player);
             return;
         }
 
-        if (action >= ActionColorBase && action < ActionColorBase + ColorNames.size())
+        if (!state->Color && item->GetEntry() == OriginalEntry() &&
+            action >= ActionColorBase && action < ActionColorBase + ColorNames.size())
         {
             uint8 const colorIndex = uint8(action - ActionColorBase);
             uint32 const newEntry = ColoredEntry(colorIndex);
 
             // Add the colored Digivice first so a full bag cannot eat the
-            // Original. AddItem returns bool in this fork (verified by
-            // Manager build 2026-12-25); fetch the item by entry after.
-            // TODO(verify-in-fork): DestroyItemCount must still work on the
-            // Original now that Digivice items carry the indestructible flag
-            // (item_template.Flags 32) in SQL. If core blocks scripted
-            // destruction too, the color swap needs a different removal path.
+            // Original. NO_USER_DESTROY only gates client deletion.
             if (!player->AddItem(newEntry, 1))
             {
                 CloseGossipMenuFor(player);
@@ -642,6 +787,7 @@ public:
             }
 
             player->DestroyItemCount(OriginalEntry(), 1, true);
+            state->ColorDelay = 0;
             state->Color = colorIndex + 1;
             SaveState(player, *state);
 
@@ -652,14 +798,15 @@ public:
             return;
         }
 
-        if (action == ActionPartnerAgumon)
+        if ((action == ActionPartnerAgumon || action == ActionPartnerPalmon) && !state->PartnerEntry && state->Color &&
+            item->GetEntry() == ColoredEntry(state->Color - 1))
         {
-            state->PartnerEntry = AgumonEntry();
+            state->PartnerEntry = action == ActionPartnerPalmon ? PalmonEntry() : AgumonEntry();
             state->Stage = 1;
             SaveState(player, *state);
-            LearnPartnerSpells(player);
+            Progress(player, *state);
             CloseGossipMenuFor(player);
-            SendMessage(player, "Agumon is now your partner!");
+            SendMessage(player, action == ActionPartnerPalmon ? "Palmon is now your partner!" : "Agumon is now your partner!");
             SummonPartner(player, *state);
             return;
         }
@@ -668,249 +815,223 @@ public:
     }
 };
 
-// ---------------------------------------------------------------------
-// Partner spell scripts. Bound by spell_script_names rows in
-// mod_digivice.sql. Every partner spell requires the owner to hold a
-// Digivice; Call/Dismiss are dummy-effect spells handled here, while
-// Revive/Mend/Feed/Pepper Breath/Claw/Mega Flame keep core spell effects
-// from their spell_dbc rows and only get the check-cast gate here.
-// TODO(verify-in-fork): SpellScript base class, PrepareSpellScript,
-// OnCheckCast/OnCast registration, GetCaster(), SpellCastResult values
-// (SPELL_CAST_OK / SPELL_FAILED_DONT_REPORT), Unit::ToPlayer(),
-// Unit::GetOwner() — all standard AzerothCore, none evidenced in this repo.
-// ---------------------------------------------------------------------
-class spell_digivice_base : public SpellScript
+// SummonProperties category PET in the locked Faction Free DBC. Guardians,
+// temporary minions and totems in the other categories keep their own slots.
+bool MainPetSpell(SpellInfo const* info)
 {
-protected:
-    // PrepareSpellScript cannot be used through an intermediate base class
-    // (it constructs SpellScript directly), so subclasses pass their script
-    // name through here and RegisterSpellScript still applies.
-    explicit spell_digivice_base(char const* name) : SpellScript(name) { }
-
-    // The player who must hold a Digivice: the caster, or the pet's owner
-    // when the partner casts from its pet bar.
-    Player* OwnerPlayer()
+    if (std::find(MainPetSummonSpells.begin(), MainPetSummonSpells.end(), info->Id) != MainPetSummonSpells.end())
+        return true;
+    for (auto const& effect : info->Effects)
     {
-        Unit* caster = GetCaster();
-        if (!caster)
-            return nullptr;
-        if (Player* player = caster->ToPlayer())
-            return player;
-        if (Unit* owner = caster->GetOwner())
-            return owner->ToPlayer();
-        return nullptr;
-    }
-
-    SpellCastResult CheckDigivice()
-    {
-        Player* player = OwnerPlayer();
-        if (!player)
-            return SPELL_FAILED_DONT_REPORT;
-        if (!HasDigivice(player))
+        switch (effect.Effect)
         {
-            SendMessage(player, "You must hold a Digivice to do that.");
-            return SPELL_FAILED_DONT_REPORT;
+            case SPELL_EFFECT_SUMMON_PET:
+            case SPELL_EFFECT_TAMECREATURE:
+            case SPELL_EFFECT_CREATE_TAMED_PET:
+                return true;
+            case SPELL_EFFECT_SUMMON:
+                switch (effect.MiscValueB)
+                {
+                    case 67: case 207: case 669: case 711: case 825: case 833:
+                    case 921: case 1161: case 1163: case 1342: case 1442: case 1561:
+                    case 1562: case 1721: case 1942: case 2002: case 7861:
+                        return true;
+                }
+                break;
         }
-        return SPELL_CAST_OK;
     }
-};
-
-class spell_digivice_call : public spell_digivice_base
-{
-public:
-    spell_digivice_call() : spell_digivice_base("spell_digivice_call") { }
-
-private:
-
-    SpellCastResult CheckCast()
-    {
-        if (SpellCastResult result = CheckDigivice(); result != SPELL_CAST_OK)
-            return result;
-
-        Player* player = OwnerPlayer();
-        State* state = LoadState(player);
-        if (!state || state->PartnerEntry == 0)
-        {
-            SendMessage(player, "You have no partner Digimon yet.");
-            return SPELL_FAILED_DONT_REPORT;
-        }
-        if (Pet* pet = player->GetPet(); pet && !IsPartnerEntry(pet->GetEntry()))
-        {
-            SendMessage(player,
-                "You already have a pet out. Dismiss it before calling your partner Digimon.");
-            return SPELL_FAILED_DONT_REPORT;
-        }
-        return SPELL_CAST_OK;
-    }
-
-    void HandleCast()
-    {
-        Player* player = OwnerPlayer();
-        if (State* state = LoadState(player))
-            SummonPartner(player, *state);
-    }
-
-    void Register() override
-    {
-        OnCheckCast += SpellCheckCastFn(spell_digivice_call::CheckCast);
-        OnCast += SpellCastFn(spell_digivice_call::HandleCast);
-    }
-};
-
-class spell_digivice_dismiss : public spell_digivice_base
-{
-public:
-    spell_digivice_dismiss() : spell_digivice_base("spell_digivice_dismiss") { }
-
-private:
-
-    SpellCastResult CheckCast()
-    {
-        if (SpellCastResult result = CheckDigivice(); result != SPELL_CAST_OK)
-            return result;
-        if (!IsPartnerOut(OwnerPlayer()))
-        {
-            SendMessage(OwnerPlayer(), "Your partner Digimon is not out.");
-            return SPELL_FAILED_DONT_REPORT;
-        }
-        return SPELL_CAST_OK;
-    }
-
-    void HandleCast()
-    {
-        DismissPartner(OwnerPlayer());
-    }
-
-    void Register() override
-    {
-        OnCheckCast += SpellCheckCastFn(spell_digivice_dismiss::CheckCast);
-        OnCast += SpellCastFn(spell_digivice_dismiss::HandleCast);
-    }
-};
-
-// Revive / Mend / Feed: core effects (summon-dead-pet / heal / feed-pet)
-// cloned in spell_dbc; this script only gates on Digivice + partner state.
-class spell_digivice_partner_care : public spell_digivice_base
-{
-public:
-    spell_digivice_partner_care() : spell_digivice_base("spell_digivice_partner_care") { }
-
-private:
-
-    SpellCastResult CheckCast()
-    {
-        if (SpellCastResult result = CheckDigivice(); result != SPELL_CAST_OK)
-            return result;
-
-        Player* player = OwnerPlayer();
-        Pet* pet = player->GetPet();
-        bool const partnerOut = pet && IsPartnerEntry(pet->GetEntry());
-
-        // TODO(verify-in-fork): GetSpellInfo()->Id access from SpellScript.
-        uint32 const spellId = GetSpellInfo()->Id;
-        if (spellId == SpellRevivePartner)
-        {
-            if (!partnerOut || pet->IsAlive())
-            {
-                SendMessage(player, "Your partner Digimon does not need reviving.");
-                return SPELL_FAILED_DONT_REPORT;
-            }
-        }
-        else if (!partnerOut || !pet->IsAlive())
-        {
-            SendMessage(player, "Your partner Digimon is not out.");
-            return SPELL_FAILED_DONT_REPORT;
-        }
-        return SPELL_CAST_OK;
-    }
-
-    void Register() override
-    {
-        OnCheckCast += SpellCheckCastFn(spell_digivice_partner_care::CheckCast);
-    }
-};
-
-// Pepper Breath / Claw / Mega Flame: damage effects live in spell_dbc.
-// Castable by the partner from its pet bar (owner must hold a Digivice);
-// stage gates keep Pepper Breath on Agumon and Mega Flame on Greymon.
-class spell_digivice_partner_attack : public spell_digivice_base
-{
-public:
-    spell_digivice_partner_attack() : spell_digivice_base("spell_digivice_partner_attack") { }
-
-private:
-
-    SpellCastResult CheckCast()
-    {
-        if (SpellCastResult result = CheckDigivice(); result != SPELL_CAST_OK)
-            return result;
-
-        Player* player = OwnerPlayer();
-        State* state = LoadState(player);
-        uint32 const spellId = GetSpellInfo()->Id;
-        if (state && spellId == SpellPepperBreath && state->Stage >= 2)
-        {
-            SendMessage(player, "Greymon uses Mega Flame now.");
-            return SPELL_FAILED_DONT_REPORT;
-        }
-        if (state && spellId == SpellMegaFlame && state->Stage < 2)
-        {
-            SendMessage(player, "Your partner has not evolved yet.");
-            return SPELL_FAILED_DONT_REPORT;
-        }
-        return SPELL_CAST_OK;
-    }
-
-    void Register() override
-    {
-        OnCheckCast += SpellCheckCastFn(spell_digivice_partner_attack::CheckCast);
-    }
-};
-
-// Reverse hard block: bound to the main-pet summon spells in
-// MainPetSummonSpells via spell_script_names. Additive rows — if the fork
-// already scripts one of those spells, both scripts run.
-// TODO(verify-in-fork): multiple spell_script_names rows per spell, and
-// whether any CoA custom class main-pet summon is missing from the list.
-class spell_digivice_main_pet_block : public SpellScript
-{
-    PrepareSpellScript(spell_digivice_main_pet_block);
-
-    SpellCastResult CheckCast()
-    {
-        Unit* caster = GetCaster();
-        Player* player = caster ? caster->ToPlayer() : nullptr;
-        if (player && IsPartnerOut(player))
-        {
-            SendMessage(player,
-                "Your partner Digimon is out. Dismiss it before summoning another pet.");
-            return SPELL_FAILED_DONT_REPORT;
-        }
-        return SPELL_CAST_OK;
-    }
-
-    void Register() override
-    {
-        OnCheckCast += SpellCheckCastFn(spell_digivice_main_pet_block::CheckCast);
-    }
-};
-
-// Non-deletable / non-storable: no veto hook for item destroy/bank/mail is
-// evidenced in this repo's plugin API, so enforcement is SQL-side for now
-// (bonding 1 = soulbound, Flags 32 = indestructible) and the bank/mail gap
-// is documented in PHASE1_PLUGIN_SQL.md. Do not invent a hook name here.
+    return false;
 }
+
+int32 FocusCost(uint32 id)
+{
+    return id == SpellClaw ? 25 : id == SpellMegaFlame ? 40 : 30;
+}
+
+// A single global hook also catches triggered custom-class pet summons.
+// No per-spell SQL binding is needed. Owner shortcuts delegate to the pet
+// so damage, range, cooldowns and the projectile all originate on the pet.
+class PartnerCasts : public AllSpellScript
+{
+public:
+    PartnerCasts() : AllSpellScript("DigiviceCasts",
+        {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_PREPARE}) { }
+
+    void OnSpellPrepare(Spell*, Unit* caster, SpellInfo const* info) override
+    {
+        // Chase and follow suspend while UNIT_STATE_CASTING is set. Stop the
+        // current spline immediately and let the core resume it on release/cancel.
+        if (caster && caster->IsPet() && IsPartnerEntry(caster->GetEntry()) &&
+            info->Id == AttackFor(caster->GetEntry()))
+            caster->StopMoving();
+    }
+
+    void OnSpellCheckCast(Spell* spell, bool strict, SpellCastResult& result) override
+    {
+        Unit* caster = spell->GetCaster();
+        if (!caster || result != SPELL_CAST_OK)
+            return;
+        uint32 id = spell->GetSpellInfo()->Id;
+        Player* owner = caster->ToPlayer();
+        if (id < SpellCallPartner || id > SpellPoisonIvy)
+        {
+            if (owner && !owner->GetPetGUID().IsEmpty() && MainPetSpell(spell->GetSpellInfo()) && IsPartnerOut(owner))
+            {
+                if (strict)
+                    SendMessage(owner, "Dismiss your partner Digimon before summoning a main pet.");
+                result = SPELL_FAILED_ALREADY_HAVE_SUMMON;
+            }
+            return;
+        }
+        if (!owner && caster->IsPet())
+            owner = caster->ToPet()->GetOwner();
+        State* state = owner ? LoadState(owner) : nullptr;
+        if (!state || !state->PartnerEntry || !HasDigivice(owner) || !owner->IsAlive() ||
+            !gConfig.GetConfigValue<bool>(Config::Enabled))
+        {
+            result = SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+            return;
+        }
+        Pet* pet = owner->GetPet();
+        if (caster != owner && (caster != pet || id < SpellPepperBreath))
+        {
+            result = SPELL_FAILED_BAD_TARGETS;
+            return;
+        }
+        if (id == SpellCallPartner || id == SpellRevivePartner)
+        {
+            if (!owner->GetPetGUID().IsEmpty() && (!pet || !IsPartnerEntry(pet->GetEntry()) || pet->IsAlive() || id != SpellRevivePartner))
+            {
+                if (strict)
+                    SendMessage(owner, "Dismiss your current pet first.");
+                result = SPELL_FAILED_ALREADY_HAVE_SUMMON;
+            }
+            else if (state->Fainted != (id == SpellRevivePartner))
+                result = state->Fainted ? SPELL_FAILED_TARGETS_DEAD : SPELL_FAILED_TARGET_NOT_DEAD;
+            return;
+        }
+        if (!pet || pet->GetEntry() != StageEntry(*state) || pet->isBeingLoaded() ||
+            (id != SpellDismissPartner && (!pet->IsAlive() || state->Fainted)))
+        {
+            result = SPELL_FAILED_NO_PET;
+            return;
+        }
+        if (id < SpellPepperBreath)
+            return;
+        if (id != SpellClaw && id != AttackFor(pet->GetEntry()))
+        {
+            if (strict)
+                SendMessage(owner, "This attack belongs to a different partner or evolution stage.");
+            result = SPELL_FAILED_DONT_REPORT;
+            return;
+        }
+        if (pet->GetPower(POWER_FOCUS) < FocusCost(id))
+        {
+            result = SPELL_FAILED_NO_POWER;
+            return;
+        }
+        if (caster == owner)
+        {
+            result = SPELL_FAILED_DONT_REPORT;
+            Unit* target = spell->m_targets.GetUnitTarget();
+            if (strict && target && pet->HasSpell(id) && owner->IsValidAttackTarget(target))
+                pet->CastSpell(target, id, false);
+        }
+    }
+
+    void OnSpellCast(Spell*, Unit* caster, SpellInfo const* info, bool) override
+    {
+        if (!caster || info->Id < SpellCallPartner || info->Id > SpellPoisonIvy)
+            return;
+        if (caster->IsPet() && info->Id >= SpellPepperBreath && IsPartnerEntry(caster->GetEntry()))
+        {
+            caster->ModifyPower(POWER_FOCUS, -FocusCost(info->Id));
+            return;
+        }
+        Player* owner = caster->ToPlayer();
+        State* state = owner ? LoadState(owner) : nullptr;
+        if (!state || !HasDigivice(owner))
+            return;
+        switch (info->Id)
+        {
+            case SpellCallPartner: SummonPartner(owner, *state); break;
+            case SpellRevivePartner: SummonPartner(owner, *state, true); break;
+            case SpellDismissPartner: DismissPartner(owner); break;
+        }
+    }
+};
+
+
+
+bool ContainsDevice(Item* item)
+{
+    if (!item)
+        return false;
+    if (item->GetEntry() >= ItemBase() && item->GetEntry() <= ItemBase() + ColorNames.size())
+        return true;
+    if (Bag* bag = item->ToBag())
+        for (uint32 i = 0; i < bag->GetBagSize(); ++i)
+            if (ContainsDevice(bag->GetItemByPos(i)))
+                return true;
+    return false;
+}
+
+class PartnerStorage : public ServerScript
+{
+public:
+    PartnerStorage() : ServerScript("DigiviceStorage", {SERVERHOOK_CAN_PACKET_RECEIVE}) { }
+    bool CanPacketReceive(WorldSession* session, WorldPacket const& packet) override
+    {
+        Player* player = session ? session->GetPlayer() : nullptr;
+        if (!player || packet.size() < 2)
+            return true;
+        uint8 const* b = packet.contents();
+        uint8 from = b[0], slot = b[1], to = INVENTORY_SLOT_BAG_0, dest = NULL_SLOT;
+        bool automatic = false;
+        switch (packet.GetOpcode())
+        {
+            case CMSG_AUTOBANK_ITEM:
+            case CMSG_AUTOSTORE_BANK_ITEM:
+                automatic = true;
+                break;
+            case CMSG_AUTOSTORE_BAG_ITEM:
+                if (packet.size() < 3) return true;
+                to = b[2];
+                break;
+            case CMSG_SWAP_INV_ITEM:
+                from = INVENTORY_SLOT_BAG_0; dest = b[0];
+                break;
+            case CMSG_SWAP_ITEM:
+                if (packet.size() < 4) return true;
+                to = b[0]; dest = b[1]; from = b[2]; slot = b[3];
+                break;
+            case CMSG_SPLIT_ITEM:
+                if (packet.size() < 4) return true;
+                to = b[2]; dest = b[3];
+                break;
+            default:
+                return true;
+        }
+        bool leaving = Player::IsBankPos(from, slot);
+        bool entering = automatic ? !leaving : Player::IsBankPos(to, dest);
+        if (leaving == entering || (leaving && dest == NULL_SLOT))
+            return true;
+        Item* item = leaving ? player->GetItemByPos(to, dest) : player->GetItemByPos(from, slot);
+        if (!ContainsDevice(item))
+            return true;
+        player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
+        SendMessage(player, "Keep your Digivice in your bags.");
+        return false;
+    }
+};
+} // namespace Digivice
 
 void AddSC_mod_digivice()
 {
     new Digivice::DigiviceWorldScript();
     new Digivice::DigivicePlayerScript();
     new Digivice::item_digivice();
-
-    // TODO(verify-in-fork): RegisterSpellScript macro in the plugin SDK.
-    RegisterSpellScript(Digivice::spell_digivice_call);
-    RegisterSpellScript(Digivice::spell_digivice_dismiss);
-    RegisterSpellScript(Digivice::spell_digivice_partner_care);
-    RegisterSpellScript(Digivice::spell_digivice_partner_attack);
-    RegisterSpellScript(Digivice::spell_digivice_main_pet_block);
+    new Digivice::PartnerDeath();
+    new Digivice::PartnerCasts();
+    new Digivice::PartnerStorage();
 }

@@ -40,35 +40,21 @@ Digivice.AgumonEntry = 977200
 # Default:     977201
 #
 Digivice.GreymonEntry = 977201
+Digivice.PalmonEntry = 977202
 
 #
 # Digivice.EvolutionLevel
 # Description: Owner level at which Agumon automatically and permanently
 #              evolves into Greymon.
-# Default:     21 (not 20: the level-20 spec window hid the evolution
-#              moment in Trey's 2026-12-26 in-game test)
+# Default:     21
 #
 Digivice.EvolutionLevel = 21
 
-#
-# Digivice.EvolutionStatMultiplier
-# Description: Champion (Greymon) stat multiplier vs Rookie (Agumon) at
-#              the same owner level: HP/armor/attack power in plugin,
-#              melee damage via creature_template DamageModifier in SQL.
-#              Trey's example: Agumon attack 30 -> Greymon 45.
-# Default:     1.5
-#
+# Champion HP, armor, attack power and base weapon damage.
 Digivice.EvolutionStatMultiplier = 1.5
 
 #
 # Digivice.PyromancerFireballSpellId
-# Description: TODO-verify. Donor spell whose visual/projectile Pepper
-#              Breath (977306) and Mega Flame (977308) clone. The exact
-#              Pyromancer fireball spell ID is not recorded in the repo, so
-#              this stays 0 = unset instead of inventing an ID. Once known,
-#              copy its SpellVisualID/Speed into the spell_dbc rows in
-#              mod_digivice.sql and the matching client Spell.dbc rows.
-#              Documentation/audit value only; gameplay code does not read it.
-# Default:     0
-#
-Digivice.PyromancerFireballSpellId = 0
+# Visual donor used in client and server spell data. Rebuild both after edits.
+# Pepper Breath uses Flare Bolt 502011 and Mega Flame uses rank 502019.
+Digivice.PyromancerFireballSpellId = 502011
