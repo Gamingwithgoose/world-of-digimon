@@ -298,9 +298,9 @@ public:
             uint32 const newEntry = ColoredEntry(colorIndex);
 
             // Add the colored Digivice first so a full bag cannot eat the
-            // Original. TODO(verify-in-fork): AddItem return type.
-            Item* colored = player->AddItem(newEntry, 1);
-            if (!colored)
+            // Original. AddItem returns bool in this fork (verified by
+            // Manager build 2026-12-25); fetch the item by entry after.
+            if (!player->AddItem(newEntry, 1))
             {
                 CloseGossipMenuFor(player);
                 SendMessage(player, "Free a bag slot first.");
@@ -312,7 +312,7 @@ public:
             SaveState(player, *state);
 
             if (state->PartnerEntry == 0)
-                ShowPartnerMenu(player, colored);
+                ShowPartnerMenu(player, player->GetItemByEntry(newEntry));
             else
                 CloseGossipMenuFor(player);
             return;
