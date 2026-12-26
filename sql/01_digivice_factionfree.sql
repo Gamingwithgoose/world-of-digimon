@@ -4,7 +4,7 @@
 -- =====================================================================
 -- PLACEHOLDER IDs — AUDIT BEFORE APPLYING. Every ID below must be verified
 -- free in acore_world_factionfree (and the client DBCs) before this runs:
---   items          977100 (Original grant) + 977101..977110 (ten colors)
+--   items          900401 (Original grant) + 900402..900411 (ten colors) [audited free 2026-12-25; 977100 block was occupied]
 --   npc_text       977100 (color menu), 977101 (partner menu)
 --   Agumon         creature_template 977200
 --   display ID     977200 (CreatureDisplayInfo — FILL AFTER DBC AUDIT)
@@ -20,7 +20,7 @@ USE `acore_world_factionfree`;
 -- Back up anything we are about to replace (no-op if IDs are truly free).
 CREATE TABLE IF NOT EXISTS `item_template_backup_20261225_digivice` LIKE `item_template`;
 INSERT IGNORE INTO `item_template_backup_20261225_digivice`
-  SELECT * FROM `item_template` WHERE `entry` BETWEEN 977100 AND 977110;
+  SELECT * FROM `item_template` WHERE `entry` BETWEEN 900401 AND 900411;
 
 CREATE TABLE IF NOT EXISTS `creature_template_backup_20261225_digivice` LIKE `creature_template`;
 INSERT IGNORE INTO `creature_template_backup_20261225_digivice`
@@ -38,17 +38,17 @@ INSERT INTO `item_template`
    `AllowableRace`, `ItemLevel`, `RequiredLevel`, `stackable`, `bonding`,
    `description`, `spellid_1`, `spelltrigger_1`, `ScriptName`, `VerifiedBuild`)
 VALUES
-(977100, 15, 0, 'Digivice', 977100, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'A strange device. Right-click to choose its color.', 483, 0, 'item_digivice', NULL),
-(977101, 15, 0, 'Digivice (Original)', 977101, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977102, 15, 0, 'Digivice (Orange)', 977102, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977103, 15, 0, 'Digivice (Blue)', 977103, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977104, 15, 0, 'Digivice (RedOrange)', 977104, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977105, 15, 0, 'Digivice (Purple)', 977105, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977106, 15, 0, 'Digivice (Green)', 977106, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977107, 15, 0, 'Digivice (Gray)', 977107, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977108, 15, 0, 'Digivice (Yellow)', 977108, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977109, 15, 0, 'Digivice (Pink)', 977109, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
-(977110, 15, 0, 'Digivice (Black)', 977110, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL)
+(900401, 15, 0, 'Digivice', 977100, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'A strange device. Right-click to choose its color.', 483, 0, 'item_digivice', NULL),
+(900402, 15, 0, 'Digivice (Original)', 977101, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900403, 15, 0, 'Digivice (Orange)', 977102, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900404, 15, 0, 'Digivice (Blue)', 977103, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900405, 15, 0, 'Digivice (RedOrange)', 977104, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900406, 15, 0, 'Digivice (Purple)', 977105, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900407, 15, 0, 'Digivice (Green)', 977106, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900408, 15, 0, 'Digivice (Gray)', 977107, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900409, 15, 0, 'Digivice (Yellow)', 977108, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900410, 15, 0, 'Digivice (Pink)', 977109, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL),
+(900411, 15, 0, 'Digivice (Black)', 977110, 3, 0, 1, 0, 0, 0, -1, -1, 1, 1, 1, 1, 'Your partner Digivice. Right-click to call your partner.', 483, 0, 'item_digivice', NULL)
 ON DUPLICATE KEY UPDATE
   `name` = VALUES(`name`), `displayid` = VALUES(`displayid`),
   `description` = VALUES(`description`), `spellid_1` = VALUES(`spellid_1`),

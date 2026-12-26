@@ -23,7 +23,7 @@ Digivice.Enable = 1
 #              Must match sql/01_digivice_factionfree.sql after the ID audit.
 # Default:     977100
 #
-Digivice.ItemEntryBase = 977100
+Digivice.ItemEntryBase = 900401
 
 #
 # Digivice.AgumonEntry
