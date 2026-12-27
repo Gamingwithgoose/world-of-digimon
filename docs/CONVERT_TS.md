@@ -21,7 +21,7 @@ Names use `D:\Games\TimeStranger-Extract` by default. Use `--source` to change i
 
 ## Output and animation
 
-The file stem supplies the name with its first letter capitalized. Each `client\<lowercase species>\` folder receives `<Name>.m2`, `<Name>00.skin`, `<Name>.blp` and a self-contained `<Name>.gltf`. Use `--output` to change the parent folder. Keep generated assets private. Portraits, MPQs and server files are untouched.
+The GLB stem matches the `SLUG` column in `digimon-list.txt`. The converter uses the `DIGIMON` row's `NAME` capitalization for filenames and embedded names. Unlisted stems retain the first-letter fallback. Each `client\<lowercase species>\` folder receives `<Name>.m2`, `<Name>00.skin`, `<Name>.blp` and a self-contained `<Name>.gltf`. Use `--output` to change the parent folder. Keep generated assets private. Portraits, MPQs and server files are untouched.
 
 Rig detection uses embedded `chr` IDs, joints and materials. The converter omits outlines, normalizes weights to 255 and maps forward to +X with ground at Z=0. MD20 v264 uses a type-0 `Creature\Digimon\<Name>\<Name>.blp` texture, no texture transforms, UV lookup `0xffff` and first BLP mip at byte 1172.
 

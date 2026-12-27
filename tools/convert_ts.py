@@ -14,6 +14,7 @@ import os
 import re
 from collections import Counter
 from datetime import datetime
+from functools import lru_cache
 import struct
 import sys
 from pathlib import Path
@@ -21,7 +22,7 @@ from types import SimpleNamespace
 
 try:
     import numpy as np
-    from PIL import Image, ImageDraw
+    from PIL import Image
 except ImportError as exc:
     raise SystemExit(f"{exc}. Install dependencies with python -m pip install numpy Pillow") from exc
 
@@ -357,7 +358,7 @@ def rig(n, source):
                     normal = v("NORMAL")
                     # Some exports contain zero normals. Rebuild only those from
                     # incident triangles before normalization, including degenerate faces.
-                    missing = ~normal.any(axis=1)
+                    missing = ~np.isfinite(normal).all(axis=1) | (np.linalg.norm(normal, axis=1) < 1e-8)
                     if missing.any():
                         faces = tri.reshape(-1, 3)
                         x, y, z = pos[faces].transpose(1, 0, 2)
@@ -368,16 +369,30 @@ def rig(n, source):
                     local = v("JOINTS_0")
                     weights = v("WEIGHTS_0")
                     local[weights == 0] = 0
+                    # The extractor stores the iris on UV1, the expression on UV2.
+                    # Some materials supply only one of the two layers.
+                    layers = []
+                    for sampler, coord in (
+                        ("OverlayNormalSampler", "TEXCOORD_1"),
+                        ("OverlayColorSampler3", "TEXCOORD_2"),
+                    ):
+                        label_id = (slots.get(sampler) or "").lower()
+                        if (
+                            coord in a
+                            and label_id.endswith(("p01", "b01", "01p"))
+                            and label_id in source.images
+                        ):
+                            layers.append((source.images[label_id], v(coord)))
                     yield SimpleNamespace(
                         image=image,
                         highlight=label in ("eye_l", "eye_r"),
-                        overlay=source.images.get((slots.get("OverlayColorSampler3") or "").lower()),
+                        layers=layers,
+                        expression="TEXCOORD_2" in a and bool(slots.get("OverlayColorSampler3")),
                         pos=pos,
                         nor=normal,
                         j=palettes[skin][local],
                         w=weights,
                         uv=uv,
-                        uv2=v("TEXCOORD_2") if "TEXCOORD_2" in a else None,
                         tri=tri.reshape(-1, 3),
                     )
 
@@ -483,136 +498,283 @@ def skinmat(m, pos, j, w):
     return arr
 
 
-def eye_background(tex, parts):
-    """Resample diffuse UVs into the open-eye UV2 tile under translucent overlays."""
-    pixels = np.asarray(tex)
-    tile = np.full((256, 512, 3), 255, dtype=np.uint8)
-    for part in parts:
-        for tri in part.tri - part.tri.min():
-            dst = part.uv2[tri].astype(float) * 1024
-            axes = (dst[1:] - dst[0]).T
-            if abs(np.linalg.det(axes)) < 1e-8:
-                continue
-            left, top = np.maximum(0, np.floor(dst.min(0)).astype(int))
-            right, bottom = np.minimum((512, 256), np.ceil(dst.max(0)).astype(int))
-            if left >= right or top >= bottom:
-                continue
-            y, x = np.mgrid[top:bottom, left:right]
-            coords = np.stack((x, y), axis=-1) + 0.5
-            ab = (coords - dst[0]) @ np.linalg.inv(axes).T
-            inside = (ab >= -1e-6).all(axis=-1) & (ab.sum(axis=-1) <= 1.000001)
-            src = part.uv[tri]
-            uv = src[0] + ab[inside] @ (src[1:] - src[0])
-            u, v = np.clip((uv * tex.size).astype(int), 0, np.array(tex.size) - 1).T
-            tile[y[inside], x[inside]] = pixels[v, u]
-    return Image.fromarray(tile).convert("RGBA")
+def sample_rgba(pixels, uv):
+    """Bilinear repeat sampling in normalized glTF texture coordinates."""
+    h, w = pixels.shape[:2]
+    xy = uv * [w, h] - 0.5
+    floor = np.floor(xy)
+    x, y = floor.astype(np.int64).T
+    fx, fy = (xy - floor).T[:, :, None]
+    a, b = x % w, (x + 1) % w
+    c, d = y % h, (y + 1) % h
+    return ((1 - fx) * pixels[c, a] + fx * pixels[c, b]) * (1 - fy) + (
+        (1 - fx) * pixels[d, a] + fx * pixels[d, b]
+    ) * fy
+
+
+def eye_highlights(source, parts):
+    """Use the original open-expression positions in the source eye UV space."""
+    glint_id = source.images.get(source.prefix + "e01h")
+    if glint_id is None:
+        return None
+    # The old placement was authored for a single diffuse and the 1024
+    # expression sheet. Keep other layouts' eye colors without an added glint.
+    diffuse = source.images.get(source.prefix + "a01", parts[0].image)
+    if any(p.image != diffuse and not p.highlight for p in parts):
+        return None
+    glint = source.image(glint_id).convert("RGBA")
+    high = Image.new("RGBA", (1024, 1024))
+    for left, center in [(True, 128), (False, 384)]:
+        if source.prefix + "p01" in source.images:
+            tile = glint.crop((37 if left else 135, 40, 132 if left else 230, 164))
+            high.paste(tile.resize((105, 136)), (center - 55, 74))
+        else:
+            high.paste(glint.resize((124, 124)), (center - 68, 69))
+    return np.asarray(high)
+
+
+def bake_eye(p, pixels, glint):
+    """Flatten the open expression in its own UV chart, retaining the diffuse beneath it."""
+    # Layer UVs belong to the source material, not to a common fixed 512x256 crop.
+    layer, coords = p.layers[-1]
+    lo, hi = coords.min(0), coords.max(0)
+    span = np.maximum(hi - lo, 1e-6)
+    wh = np.clip(np.ceil(span * np.array(pixels(layer).shape[1::-1])), 32, 512).astype(int)
+    w, h = wh
+    dest = (coords - lo) / span * (wh - 1) + 0.5
+    tile = np.zeros((h, w, 3), dtype=np.uint8)
+    coverage = np.zeros((h, w), dtype=bool)
+    diffuse = pixels(p.image)
+    layers = [(pixels(i), uv) for i, uv in p.layers]
+    for tri in p.tri - p.tri.min():
+        dst = dest[tri]
+        axes = (dst[1:] - dst[0]).T
+        if abs(np.linalg.det(axes)) < 1e-8:
+            continue
+        x0, y0 = np.floor(dst.min(0)).astype(int)
+        x1, y1 = np.ceil(dst.max(0)).astype(int)
+        y, x = np.mgrid[y0:y1, x0:x1]
+        ab = (np.stack((x, y), axis=-1) + 0.5 - dst[0]) @ np.linalg.inv(axes).T
+        inside = (ab >= -1e-6).all(-1) & (ab.sum(-1) <= 1.000001)
+        if not inside.any():
+            continue
+        uvw = ab[inside]
+
+        def fetch(image, uv):
+            t = uv[tri]
+            return sample_rgba(image, t[0] + uvw @ (t[1:] - t[0]))
+
+        rgb = fetch(diffuse, p.uv)[:, :3]
+        for image, uv in layers:
+            overlay = fetch(image, uv)
+            rgb += (overlay[:, :3] - rgb) * (overlay[:, 3:] / 255.0)
+        tile[y[inside], x[inside]] = np.rint(rgb).clip(0, 255).astype("u1")
+        coverage[y[inside], x[inside]] = True
+    if not coverage.any():
+        return None
+    if glint is not None and p.expression and pixels(layer).shape[:2] == (1024, 1024):
+        # Sample only the original open-eye UV rectangle. Resizing a whole half
+        # sheet to fit each chart also painted highlights from other expressions.
+        y, x = np.nonzero(coverage)
+        uv = lo + np.column_stack((x, y)) * span / (wh - 1)
+        inside = (uv[:, 0] < 0.5) & (uv[:, 1] < 0.25) & (uv >= 0).all(axis=1)
+        x, y = x[inside], y[inside]
+        light = sample_rgba(glint, uv[inside])
+        rgb = tile[y, x].astype(float)
+        rgb += (light[:, :3] - rgb) * (light[:, 3:] / 255.0)
+        tile[y, x] = np.rint(rgb).clip(0, 255).astype("u1")
+    # Continue edge colors into the unused part of the UV chart. Filtering and
+    # BC1 blocks can sample beyond the triangle even at the highest mip level.
+    for _ in range(8):
+        border = np.pad(coverage, 1)
+        colors = np.pad(tile, ((1, 1), (1, 1), (0, 0)))
+        for i, j in ((0, 1), (2, 1), (1, 0), (1, 2)):
+            take = border[i : i + h, j : j + w] & ~coverage
+            tile[take] = colors[i : i + h, j : j + w][take]
+            coverage[take] = True
+    p.uv = dest / wh
+    return Image.fromarray(tile)
+
+
+def atlas_layout(tiles, side, pad):
+    """Shelf-pack maps at a common reduction factor, reserving a gutter on every side."""
+    order = sorted(range(len(tiles)), key=lambda k: tiles[k][1], reverse=True)
+    scale = min(1.0, (side - 2 * pad) / max(max(wh) for wh in tiles))
+    while scale > 0.001:
+        x = y = row = 0
+        boxes = [None] * len(tiles)
+        for i in order:
+            w, h = np.maximum(1, np.rint(tiles[i] * scale).astype(int))
+            if x + w + 2 * pad > side:
+                x = 0
+                y += row
+                row = 0
+            if y + h + 2 * pad > side:
+                break
+            boxes[i] = (x + pad, y + pad, int(w), int(h))
+            x += w + 2 * pad
+            row = max(row, h + 2 * pad)
+        else:
+            return boxes
+        scale *= 0.95
+    raise ValueError("Cannot fit material tiles in one BLP")
 
 
 def surface(r, source):
-    """Pack material diffuse maps and bake compatible open-eye overlays."""
+    """Use actual material slots and a padded, non-overlapping texture atlas."""
 
+    @lru_cache(maxsize=None)
     def img(index):
         if isinstance(index, tuple):
-            return Image.new("RGB", (4, 4), index)
-        return source.image(index)
+            return Image.new("RGBA", (4, 4), index)
+        return source.image(index).convert("RGBA")
 
-    ids = source.images
-    diffuse = ids.get(source.prefix + "a01", r.parts[0].image)
-    tex = img(diffuse).convert("RGB")
-    eye_parts = [p for p in r.parts if p.uv2 is not None and p.overlay is not None]
-    glint_id = ids.get(source.prefix + "e01h")
-    iris_id = ids.get(source.prefix + "p01")
-    eyes = img(eye_parts[0].overlay).convert("RGBA") if eye_parts else None
-    bake = (
-        eyes is not None
-        and eyes.size == (1024, 1024)
-        and glint_id is not None
-        and all(p.image == diffuse or p.highlight for p in r.parts)
-        and tex.width == tex.height
-        and tex.width >= 512
-    )
-    if bake:
-        if iris_id is not None:
-            iris = img(iris_id).convert("RGBA")
-            eyes = Image.alpha_composite(
-                iris.resize(eyes.size) if iris.size != eyes.size else iris, eyes
-            )
-        glint = img(glint_id).convert("RGBA")
-        high = Image.new("RGBA", (1024, 1024))
-        for left, center in [(True, 128), (False, 384)]:
-            if iris_id is not None:
-                tile = glint.crop((37 if left else 135, 40, 132 if left else 230, 164))
-                high.paste(tile.resize((105, 136)), (center - 55, 74))
-            else:
-                high.paste(glint.resize((124, 124)), (center - 68, 69))
-        eyes = Image.alpha_composite(eyes, high).crop((0, 0, 512, 256))
-        # pack the open-eye tiles into unused texels
-        size = tex.width
-        occ = Image.new("L", (size, size))
-        dr = ImageDraw.Draw(occ)
-        for p in r.parts:
-            if p.highlight or (p.uv2 is not None and p.overlay is not None):
-                continue
-            for face in (p.uv * size).astype(int)[p.tri - p.tri.min()]:
-                dr.polygon(face.ravel().tolist(), fill=1)
-        a = np.asarray(occ).astype(int).cumsum(0).cumsum(1)
-        for ww in (512, 384, 320, 256, 192, 160, 128):
-            hh = ww // 2
-            w = ww + 12
-            h = hh + 12
-            if w >= size:
-                continue
-            ar = a[h:, w:] - a[:-h, w:] - a[h:, :-w] + a[:-h, :-w]
-            if ar.min() == 0:
-                y, x = np.unravel_index(ar.argmin(), ar.shape)
-                y += 7
-                x += 7
-                tile = eyes.convert("RGB").resize((ww, hh), Image.Resampling.LANCZOS)
-                break
-        else:
-            # A dense body atlas needs a separate region. Keep the original
-            # diffuse at native resolution and remap only its UVs into the upper left.
-            tile = Image.alpha_composite(eye_background(tex, eye_parts), eyes).convert("RGB")
-            ww, hh = tile.size
-            x, y = 8, size + 8
-            size *= 2
-            atlas = Image.new("RGB", (size, size))
-            atlas.paste(tex, (0, 0))
-            tex = atlas
-            for p in r.parts:
-                p.uv = p.uv * 0.5
-            source.log(f"Reserved {ww}x{hh} open-eye tile in {size}x{size} atlas")
-        tex.paste(tile, (int(x), int(y)))
-        for p in eye_parts:
-            p.uv = (p.uv2 * 2 * ww + [x, y]) / size
+    @lru_cache(maxsize=None)
+    def pixels(index):
+        return np.asarray(img(index))
+
+    eye_tiles = {}
+    glint = eye_highlights(source, r.parts)
+    for i, p in enumerate(r.parts):
+        if p.layers and not p.highlight:
+            tile = bake_eye(p, pixels, glint)
+            if tile is not None:
+                eye_tiles[i] = tile
+    groups = {}
+    for i, p in enumerate(r.parts):
+        if p.highlight and eye_tiles:
+            continue
+        key = ("eye", i) if i in eye_tiles else ("body", p.image)
+        groups.setdefault(key, []).append(p)
+    if eye_tiles:
         r.idx = np.concatenate([p.tri for p in r.parts if not p.highlight])
+
+    if len(groups) == 1 and not eye_tiles:
+        # Hardware wrapping is exact and avoids any atlas resampling.
+        tex = img(next(iter(groups))[1]).convert("RGB")
+        if tex.width != tex.height or tex.width & (tex.width - 1):
+            size = min(4096, 1 << (max(tex.size) - 1).bit_length())
+            tex = tex.resize((size, size))
     else:
-        tiles = list(dict.fromkeys(p.image for p in r.parts))
-        if len(tiles) == 1:
-            if tiles[0] != diffuse:
-                tex = img(tiles[0]).convert("RGB")
-        else:
-            grid = 1 << (math.ceil(math.sqrt(len(tiles))) - 1).bit_length()
-            side = min(4096, grid * (1 << (max(tex.size) - 1).bit_length()))
-            cell = side // grid
-            tex = Image.new("RGB", (side, side))
-            for i, idx in enumerate(tiles):
-                tex.paste(
-                    img(idx).convert("RGB").resize((cell, cell)), (i % grid * cell, i // grid * cell)
-                )
-            for p in r.parts:
-                i = tiles.index(p.image)
-                uv = np.where((p.uv < 0) | (p.uv > 1), p.uv % 1, p.uv)
-                p.uv = (uv + [i % grid, i // grid]) / grid
-    if tex.width != tex.height or tex.width & (tex.width - 1):
-        side = min(4096, 1 << (max(tex.size) - 1).bit_length())
-        tex = tex.resize((side, side))
+        charts = []
+        sizes = []
+        for (kind, k), parts in groups.items():
+            if kind == "eye":
+                texture = eye_tiles[k]
+                lo = np.zeros(2)
+                extent = np.ones(2)
+            else:
+                texture = img(k).convert("RGB")
+                # Translate whole primitives by integer UV periods. Per-vertex
+                # modulo folds triangles across seams and corrupts painted patterns.
+                for p in parts:
+                    p.uv = p.uv.astype(float) - np.floor(p.uv.min(0))
+                uv = np.concatenate([p.uv for p in parts])
+                lo = uv.min(0)
+                extent = np.maximum(uv.max(0) - lo, 1 / np.array(texture.size))
+                for p in parts:
+                    p.uv = (p.uv - lo) / extent
+            sizes.append(np.maximum(4, np.ceil(extent * texture.size)).astype(int))
+            charts.append((texture, lo, extent, parts, kind))
+        pad = 8
+        area = sum(int(np.prod(size)) for size in sizes)
+        side = 4096 if area > 6 * 1024**2 else (2048 if area > 1024**2 * 0.85 else 1024)
+        tex = Image.new("RGB", (side, side))
+        for (texture, lo, extent, parts, kind), (x, y, w, h) in zip(
+            charts, atlas_layout(sizes, side, pad)
+        ):
+            if kind == "eye":
+                resized = texture.resize((w, h), Image.Resampling.LANCZOS)
+                data = np.pad(np.asarray(resized), ((pad, pad), (pad, pad), (0, 0)), mode="edge")
+            else:
+                # Sample a continuous repeated window with both U and V gutters.
+                period = np.maximum(1, np.rint([w, h] / extent)).astype(int)
+                period = np.minimum(period, texture.size)
+                sample = texture.resize(tuple(period), Image.Resampling.LANCZOS)
+
+                def indices(n, axis):
+                    u = (np.arange(-pad, n + pad) + 0.5) / n
+                    return (
+                        np.floor((lo[axis] + u * extent[axis]) * period[axis]).astype(int)
+                        % period[axis]
+                    )
+
+                data = np.asarray(sample)[indices(h, 1)[:, None], indices(w, 0)]
+            tex.paste(Image.fromarray(data), (x - pad, y - pad))
+            for p in parts:
+                p.uv = (p.uv * [w, h] + [x, y]) / side
     r.tex = np.ascontiguousarray(np.asarray(tex))
     r.uv = np.concatenate([p.uv for p in r.parts]).astype(float)
+    r.eye_count = len(eye_tiles)
+    r.material_count = len(groups) - len(eye_tiles)
+    pixels.cache_clear()
+    img.cache_clear()
+
+
+def repair_surface(r):
+    """Repair shared lighting seams without joining open edges or animated layers."""
+    t = r.idx
+    # Only treat vertices as coincident when their skinning is also identical.
+    keys = np.concatenate([r.pos, r.j, r.w], axis=1)
+    _, ids = np.unique(keys, axis=0, return_inverse=True)
+    ids = ids.ravel()
+    corners = ids[t]
+    ordered = np.take_along_axis(corners, (corners.argmin(1)[:, None] + np.arange(3)) % 3, axis=1)
+    _, first = np.unique(ordered, axis=0, return_index=True)
+    r.duplicates = len(t) - len(first)
+    t = r.idx = t[np.sort(first)]
+    # Compare *paired* edges with opposite winding on the same smooth surface.
+    # Do not weld hard creases, intersecting parts or back-to-back sheets.
+    edges = np.stack([t, np.roll(t, -1, axis=1)], axis=-1).reshape(-1, 2)
+    vi = ids[edges]
+    reverse = vi[:, 0] > vi[:, 1]
+    edges[reverse] = edges[reverse, ::-1]
+    vi[reverse] = vi[reverse, ::-1]
+    code = vi[:, 0].astype(np.int64) * len(ids) + vi[:, 1]
+    order = code.argsort()
+    pairs = np.diff(code[order]) == 0
+    ok = pairs & ~np.r_[False, pairs[:-1]] & ~np.r_[pairs[1:], False]
+    a, b = order[:-1][ok], order[1:][ok]
+    p = r.pos[t]
+    cross = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    face = cross / np.maximum(1e-12, np.linalg.norm(cross, axis=1, keepdims=True))
+    smooth = (reverse[a] != reverse[b]) & ((face[a // 3] * face[b // 3]).sum(1) > 0.85)
+    a, b = a[smooth], b[smooth]
+    diff = (r.nor[edges[a]] * r.nor[edges[b]]).sum(-1)
+    bad = diff < 0.85
+    r.seams = int(bad.sum())
+    if r.seams:
+        # Union only affected split normals. Average adjacent geometric normals
+        # as a fallback when the authored pair cancels out.
+        groups = {}
+
+        def root(i):
+            while i != groups.get(i, i):
+                i = groups[i]
+            return i
+
+        for left, right in zip(edges[a][bad], edges[b][bad]):
+            i, j = root(left), root(right)
+            if i != j:
+                groups[i] = j
+        fixes = {}
+        for i in groups:
+            j = root(i)
+            fixes.setdefault(j, [j]).append(i)
+        normals = np.zeros_like(r.nor)
+        np.add.at(normals, t, face[:, None, :])
+        for indices in fixes.values():
+            avg = normals[indices].sum(0)
+            length = np.linalg.norm(avg)
+            if length > 1e-8:
+                r.nor[indices] = avg / length
+    if not np.isfinite(r.nor).all() or not np.allclose(np.linalg.norm(r.nor, axis=1), 1, atol=1e-5):
+        raise ValueError("Invalid vertex normals after repair")
 
 
 def prepare_mesh(r, source):
     surface(r, source)
+    repair_surface(r)
     keep, ix = np.unique(r.idx, return_inverse=True)
     if len(keep) > 65535:
         raise ValueError("More than 65535 vertices in one SKIN")
@@ -911,7 +1073,7 @@ def build(r, cs, files):
     seq_lookup_off = blob.alloc(struct.pack("<64h", *lookup))
     key_bone_off = blob.alloc(struct.pack("<27h", 0, *([-1] * 26)))
 
-    vert_raw = b""
+    vert_raw = bytearray()
     for i in range(len(dg.pos)):
         u, v = dg.uv[i]
         vert_raw += struct.pack("<fff", *dg.pos[i])
@@ -919,11 +1081,10 @@ def build(r, cs, files):
         vert_raw += struct.pack("<fff", *dg.nor[i])
         vert_raw += struct.pack("<ffff", u, v, u, v)
     assert len(vert_raw) == 48 * len(dg.pos)
-    verts_off = blob.alloc(vert_raw)
+    verts_off = blob.alloc(bytes(vert_raw))
 
-    tex_off = blob.alloc(
-        struct.pack("<II", 0, int(r.uv[:, 0].min() < 0)) + arr(len(texname), texname_off)
-    )
+    wrap = sum(1 << axis for axis in range(2) if (r.uv[:, axis] < 0).any() or (r.uv[:, axis] > 1).any())
+    tex_off = blob.alloc(struct.pack("<II", 0, wrap) + arr(len(texname), texname_off))
     mat_off = blob.alloc(struct.pack("<HH", 0, 0))  # culled, opaque
     bone_combo_off = blob.alloc(struct.pack("<%dH" % NB, *range(NB)))
     tex_combo_off = blob.alloc(struct.pack("<H", 0))
@@ -1155,6 +1316,35 @@ def discover(source, onerror):
                 yield Path(root) / name
 
 
+@lru_cache(maxsize=None)
+def species_names(path):
+    """Read the extractor's fixed-width NAME and SLUG columns, excluding NPC and boss variants."""
+    if not path.is_file():
+        return {}
+    header, *rows = path.read_text(encoding="utf-8-sig").splitlines()
+    a, b, c = (header.index(column) for column in ("NAME", "SLUG", "ID"))
+    names = {}
+    for row in rows:
+        if row[:a].strip() != "DIGIMON":
+            continue
+        slug = row[b:c].strip().casefold()
+        # Some form names contain a colon, which Windows reserves for streams.
+        name = row[a:b].strip().replace(":", " -")
+        if not name or name.endswith((".", " ")) or re.search(r'[<>"/\\|?*\x00-\x1f]', name):
+            raise ValueError(f"Invalid species name {name!r} in {path}")
+        if names.setdefault(slug, name) != name:
+            raise ValueError(f"Conflicting names for {slug} in {path}")
+    return names
+
+
+def canonical_name(stem, source, glb):
+    for folder in (glb.parent, source, SOURCE):
+        name = species_names(folder / "digimon-list.txt").get(stem.casefold())
+        if name:
+            return name
+    return stem[:1].upper() + stem[1:]
+
+
 def run(args, stream):
     counts = Counter()
     output = args.output.resolve()
@@ -1182,8 +1372,9 @@ def run(args, stream):
     if args.mass:
         report(f"\n{datetime.now().isoformat(timespec='seconds')} {args.source} -> {output}")
     for path, stem in selections():
-        name = stem[:1].upper() + stem[1:]
+        name = stem
         try:
+            name = canonical_name(stem, args.source, path)
             if not stem or stem.endswith((".", " ")) or re.search(r'[<>:"/\\|?*\x00-\x1f]', stem):
                 raise ValueError("Invalid species name")
             folder = output / stem.lower()
