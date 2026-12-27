@@ -483,6 +483,31 @@ def skinmat(m, pos, j, w):
     return arr
 
 
+def eye_background(tex, parts):
+    """Resample diffuse UVs into the open-eye UV2 tile under translucent overlays."""
+    pixels = np.asarray(tex)
+    tile = np.full((256, 512, 3), 255, dtype=np.uint8)
+    for part in parts:
+        for tri in part.tri - part.tri.min():
+            dst = part.uv2[tri].astype(float) * 1024
+            axes = (dst[1:] - dst[0]).T
+            if abs(np.linalg.det(axes)) < 1e-8:
+                continue
+            left, top = np.maximum(0, np.floor(dst.min(0)).astype(int))
+            right, bottom = np.minimum((512, 256), np.ceil(dst.max(0)).astype(int))
+            if left >= right or top >= bottom:
+                continue
+            y, x = np.mgrid[top:bottom, left:right]
+            coords = np.stack((x, y), axis=-1) + 0.5
+            ab = (coords - dst[0]) @ np.linalg.inv(axes).T
+            inside = (ab >= -1e-6).all(axis=-1) & (ab.sum(axis=-1) <= 1.000001)
+            src = part.uv[tri]
+            uv = src[0] + ab[inside] @ (src[1:] - src[0])
+            u, v = np.clip((uv * tex.size).astype(int), 0, np.array(tex.size) - 1).T
+            tile[y[inside], x[inside]] = pixels[v, u]
+    return Image.fromarray(tile).convert("RGBA")
+
+
 def surface(r, source):
     """Pack material diffuse maps and bake compatible open-eye overlays."""
 
@@ -520,7 +545,7 @@ def surface(r, source):
                 high.paste(tile.resize((105, 136)), (center - 55, 74))
             else:
                 high.paste(glint.resize((124, 124)), (center - 68, 69))
-        eyes = Image.alpha_composite(eyes, high).convert("RGB")
+        eyes = Image.alpha_composite(eyes, high).crop((0, 0, 512, 256))
         # pack the open-eye tiles into unused texels
         size = tex.width
         occ = Image.new("L", (size, size))
@@ -539,17 +564,25 @@ def surface(r, source):
                 continue
             ar = a[h:, w:] - a[:-h, w:] - a[h:, :-w] + a[:-h, :-w]
             if ar.min() == 0:
+                y, x = np.unravel_index(ar.argmin(), ar.shape)
+                y += 7
+                x += 7
+                tile = eyes.convert("RGB").resize((ww, hh), Image.Resampling.LANCZOS)
                 break
         else:
-            bake = False
-            source.log("No spare eye tile, using diffuse materials")
-    if bake:
-        y, x = np.unravel_index(ar.argmin(), ar.shape)
-        y += 7
-        x += 7
-        tex.paste(
-            eyes.crop((0, 0, 512, 256)).resize((ww, hh), Image.Resampling.LANCZOS), (int(x), int(y))
-        )
+            # A dense body atlas needs a separate region. Keep the original
+            # diffuse at native resolution and remap only its UVs into the upper left.
+            tile = Image.alpha_composite(eye_background(tex, eye_parts), eyes).convert("RGB")
+            ww, hh = tile.size
+            x, y = 8, size + 8
+            size *= 2
+            atlas = Image.new("RGB", (size, size))
+            atlas.paste(tex, (0, 0))
+            tex = atlas
+            for p in r.parts:
+                p.uv = p.uv * 0.5
+            source.log(f"Reserved {ww}x{hh} open-eye tile in {size}x{size} atlas")
+        tex.paste(tile, (int(x), int(y)))
         for p in eye_parts:
             p.uv = (p.uv2 * 2 * ww + [x, y]) / size
         r.idx = np.concatenate([p.tri for p in r.parts if not p.highlight])
