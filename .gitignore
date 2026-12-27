@@ -1,1 +1,7 @@
-AGENTS.md
+client/
+*.MPQ
+*.mpq
+*.blp
+*.m2
+*.skin
+mpq-backups/
