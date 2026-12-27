@@ -50,6 +50,8 @@
 #include "SpellScript.h"
 
 #include <array>
+#include <charconv>
+#include "WorldPacket.h"
 #include <cmath>
 #include <string>
 #include <unordered_map>
@@ -169,6 +171,7 @@ struct State
     uint8 Level = 1;          // Digimon's OWN level (not owner's)
     uint32 Exp = 0;           // progress toward next Digimon level
     bool Loaded = false;
+    uint32 FollowTimer = 0;
 };
 
 // Keyed by character GUID counter. Loaded on login, written through on change.
@@ -306,26 +309,13 @@ constexpr float FollowAngleRightBehind = -2.356f; // -3pi/4: right-rear (stock p
 
 void ApplyFollowPosition(Player* player, Pet* pet, State const& state)
 {
-    // TODO(verify-in-fork): MotionMaster::MoveFollow(Unit*, float dist,
-    // float angle) signature, and whether core PetAI re-issues its own
-    // default follow (left side) and overrides this. If PetAI overrides,
-    // the offset must move into a pet AI/update hook instead.
-    // TODO(verify-in-fork): Creature::SetFollowAngle/SetFollowDistance -
-    // PetAI re-issues MoveFollow with these, so setting them is what makes
-    // right-rear stick (lost in partner-wiring rewrite, restored here).
-    pet->SetFollowAngle(FollowAngleRightBehind);
-    pet->SetFollowDistance(FollowDistance(state));
     pet->GetMotionMaster()->MoveFollow(player, FollowDistance(state),
         FollowAngleRightBehind);
 }
 
-// Champion stat multiplier. Base stats are captured per pet GUID before
-// scaling so re-applying (level sync) never compounds. TODO(verify-in-
-// fork): SetMaxHealth/SetArmor/SetBaseAttackPower APIs and whether
-// SetLevel/InitializeStatsForLevel recomputes (and thus resets) these;
-// if it does, this must run after every stat recompute, which the
-// summon + level-sync call sites below cover.
-struct BaseStats { uint32 MaxHealth; uint32 Armor; float AttackPower; };
+// Capture the original multiplier once per pet. Preserve other sources
+// of attack power by applying the stage factor to the SDK's TOTAL_PCT.
+struct BaseStats { uint32 MaxHealth; uint32 Armor; float AttackPowerFactor; };
 std::unordered_map<uint32, BaseStats> gBaseStats;
 
 void ApplyStageStats(Player* player, Pet* pet, State const& state)
@@ -338,13 +328,13 @@ void ApplyStageStats(Player* player, Pet* pet, State const& state)
     auto it = gBaseStats.find(guid);
     if (it == gBaseStats.end())
         it = gBaseStats.emplace(guid, BaseStats{ pet->GetMaxHealth(),
-            pet->GetArmor(), pet->GetTotalAttackPowerValue(BASE_ATTACK) }).first;
+            pet->GetArmor(), pet->GetPctModifierValue(UNIT_MOD_ATTACK_POWER, TOTAL_PCT) }).first;
     BaseStats const& base = it->second;
     float const healthPct = pet->GetHealthPct();
     pet->SetMaxHealth(uint32(base.MaxHealth * mult));
     pet->SetHealth(uint32(pet->GetMaxHealth() * healthPct / 100.0f));
     pet->SetArmor(uint32(base.Armor * mult));
-    pet->SetBaseAttackPower(base.AttackPower * mult);
+    pet->SetStatPctModifier(UNIT_MOD_ATTACK_POWER, TOTAL_PCT, base.AttackPowerFactor * mult);
 }
 
 // Manual digivolve/de-digivolve via DigiviceUI addon messages.
@@ -513,19 +503,21 @@ bool GrantPartner(Player* player, State& state, uint32 entry)
 }
 void SendAddon(Player* player, std::string const& msg);
 void SendState(Player* player, State const& state);
-// DigiviceUI addon protocol (prefix DIGIVICE, whisper-to-self stub):
-// PARTNER_SELECT:<entry> DIGIVOLVE:<entry> DE_DIGIVOLVE:<entry>
-// TODO(verify-in-fork): chat/addon hook name+signature that receives
-// client addon whispers; wire HandleAddonMessage from that hook.
+// DigiviceUI sends DIGIVICE-prefixed addon whispers to the player.
 void HandleAddonMessage(Player* player, std::string const& rawMsg)
 {
-    std::string msg = rawMsg;
-    if (auto tab = msg.find('\t'); tab != std::string::npos) msg = msg.substr(tab + 1); // strip DIGIVICE prefix
+    constexpr std::string_view prefix = "DIGIVICE\t";
+    if (!rawMsg.starts_with(prefix)) return;
+    std::string const msg = rawMsg.substr(prefix.size());
     State* state = LoadState(player);
     if (!state || !CanUse(player)) return;
     auto arg = [&]() -> uint32 {
         auto pos = msg.find(':');
-        return pos == std::string::npos ? 0 : uint32(std::stoul(msg.substr(pos + 1)));
+        if (pos == std::string::npos) return 0;
+        uint32 entry = 0;
+        auto end = msg.data() + msg.size();
+        auto result = std::from_chars(msg.data() + pos + 1, end, entry);
+        return result.ec == std::errc{} && result.ptr == end ? entry : 0;
     };
     if (msg.rfind("PARTNER_SELECT:", 0) == 0) GrantPartner(player, *state, arg());
     else if (msg.rfind("DIGIVOLVE:", 0) == 0) EvolveTo(player, *state, arg(), false);
@@ -566,9 +558,9 @@ void ShowColorMenu(Player* player, Item* item)
 
 void SendAddon(Player* player, std::string const& msg)
 {
-    // TODO(verify-in-fork): ChatHandler::SendAddonMessage(prefix,msg,type,receiver)
-    // standard AzerothCore; CHAT_MSG_WHISPER + LANG_ADDON on the wire.
-    ChatHandler(player->GetSession()).SendAddonMessage("DIGIVICE", msg, CHAT_MSG_WHISPER, player);
+    WorldPacket packet;
+    ChatHandler::BuildChatPacket(packet, CHAT_MSG_WHISPER, LANG_ADDON, player, player, "DIGIVICE\t" + msg);
+    player->GetSession()->SendPacket(&packet);
 }
 void SendState(Player* player, State const& state)
 {
@@ -602,15 +594,12 @@ public:
     DigivicePlayerScript() : PlayerScript("DigivicePlayerScript", {
         PLAYERHOOK_ON_LOGIN,
         PLAYERHOOK_ON_LOGOUT,
-        // TODO(verify-in-fork): hook enum + OnLevelChanged signature
-        // (standard AzerothCore: PLAYERHOOK_ON_LEVEL_CHANGED,
-        // void OnLevelChanged(Player*, uint8 oldLevel)).
         PLAYERHOOK_ON_LEVEL_CHANGED,
-        PLAYERHOOK_ON_CHAT,
+        PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT,
         PLAYERHOOK_ON_UPDATE
     }) { }
 
-    void OnLogin(Player* player) override
+    void OnPlayerLogin(Player* player) override
     {
         if (!gConfig.GetConfigValue<bool>(Config::Enabled))
             return;
@@ -656,35 +645,33 @@ public:
         }
     }
 
-    // Addon whisper hook. TODO(verify-in-fork): OnChat overloads +
-    // PLAYERHOOK_ON_CHAT + LANG_ADDON enumerator in this fork.
-    void OnChat(Player* player, uint32 /*type*/, uint32 lang, std::string& msg, Player* /*receiver*/) override
+    bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 lang, std::string& msg, Player* receiver) override
     {
-        if (lang == LANG_ADDON) HandleAddonMessage(player, msg);
+        if (type == CHAT_MSG_WHISPER && lang == LANG_ADDON && receiver == player &&
+            gConfig.GetConfigValue<bool>(Config::Enabled))
+            HandleAddonMessage(player, msg);
+        return true;
     }
-    void OnChat(Player* player, uint32 /*type*/, uint32 lang, std::string& msg) override
-    {
-        if (lang == LANG_ADDON) HandleAddonMessage(player, msg);
-    }
-    // Re-assert right-rear follow (PetAI default is left-rear).
-    void OnUpdate(Player* player, uint32 diff) override
-    {
-        _followTimer += diff;
-        if (_followTimer < 1000) return;
-        _followTimer = 0;
-        State* state = LoadState(player);
-        Pet* pet = player->GetPet();
-        if (state && pet && IsPartnerEntry(pet->GetEntry()) && pet->IsAlive() && !pet->IsInCombat())
-            ApplyFollowPosition(player, pet, *state);
-    }
-    uint32 _followTimer = 0;
 
-    void OnLogout(Player* player) override
+    void OnPlayerUpdate(Player* player, uint32 diff) override
+    {
+        auto it = gStates.find(player->GetGUID().GetCounter());
+        if (it == gStates.end() || !it->second.PartnerEntry) return;
+        State& state = it->second;
+        state.FollowTimer += diff;
+        if (state.FollowTimer < 1000) return;
+        state.FollowTimer = 0;
+        Pet* pet = player->GetPet();
+        if (pet && IsPartnerEntry(pet->GetEntry()) && pet->IsAlive() && !pet->IsInCombat())
+            ApplyFollowPosition(player, pet, state);
+    }
+
+    void OnPlayerLogout(Player* player) override
     {
         gStates.erase(player->GetGUID().GetCounter());
     }
 
-    void OnLevelChanged(Player* player, uint8 /*oldLevel*/) override
+    void OnPlayerLevelChanged(Player* player, uint8 /*oldLevel*/) override
     {
         if (!gConfig.GetConfigValue<bool>(Config::Enabled))
             return;
@@ -810,19 +797,12 @@ public:
 // Digivice; Call/Dismiss are dummy-effect spells handled here, while
 // Revive/Mend/Feed/Pepper Breath/Claw/Mega Flame keep core spell effects
 // from their spell_dbc rows and only get the check-cast gate here.
-// TODO(verify-in-fork): SpellScript base class, PrepareSpellScript,
-// OnCheckCast/OnCast registration, GetCaster(), SpellCastResult values
-// (SPELL_CAST_OK / SPELL_FAILED_DONT_REPORT), Unit::ToPlayer(),
-// Unit::GetOwner() — all standard AzerothCore, none evidenced in this repo.
+// The SDK defines handler types in each concrete PrepareSpellScript.
+// Registration below supplies the unqualified name used in the world DB.
 // ---------------------------------------------------------------------
 class spell_digivice_base : public SpellScript
 {
 protected:
-    // PrepareSpellScript cannot be used through an intermediate base class
-    // (it constructs SpellScript directly), so subclasses pass their script
-    // name through here and RegisterSpellScript still applies.
-    explicit spell_digivice_base(char const* name) : SpellScript(name) { }
-
     // The player who must hold a Digivice: the caster, or the pet's owner
     // when the partner casts from its pet bar.
     Player* OwnerPlayer()
@@ -853,8 +833,7 @@ protected:
 
 class spell_digivice_call : public spell_digivice_base
 {
-public:
-    spell_digivice_call() : spell_digivice_base("spell_digivice_call") { }
+    PrepareSpellScript(spell_digivice_call);
 
 private:
 
@@ -895,8 +874,7 @@ private:
 
 class spell_digivice_dismiss : public spell_digivice_base
 {
-public:
-    spell_digivice_dismiss() : spell_digivice_base("spell_digivice_dismiss") { }
+    PrepareSpellScript(spell_digivice_dismiss);
 
 private:
 
@@ -928,8 +906,7 @@ private:
 // cloned in spell_dbc; this script only gates on Digivice + partner state.
 class spell_digivice_partner_care : public spell_digivice_base
 {
-public:
-    spell_digivice_partner_care() : spell_digivice_base("spell_digivice_partner_care") { }
+    PrepareSpellScript(spell_digivice_partner_care);
 
 private:
 
@@ -971,8 +948,7 @@ private:
 // stage gates keep Pepper Breath on Agumon and Mega Flame on Greymon.
 class spell_digivice_partner_attack : public spell_digivice_base
 {
-public:
-    spell_digivice_partner_attack() : spell_digivice_base("spell_digivice_partner_attack") { }
+    PrepareSpellScript(spell_digivice_partner_attack);
 
 private:
 
@@ -1043,10 +1019,9 @@ void AddSC_mod_digivice()
     new Digivice::DigivicePlayerScript();
     new Digivice::item_digivice();
 
-    // TODO(verify-in-fork): RegisterSpellScript macro in the plugin SDK.
-    RegisterSpellScript(Digivice::spell_digivice_call);
-    RegisterSpellScript(Digivice::spell_digivice_dismiss);
-    RegisterSpellScript(Digivice::spell_digivice_partner_care);
-    RegisterSpellScript(Digivice::spell_digivice_partner_attack);
-    RegisterSpellScript(Digivice::spell_digivice_main_pet_block);
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_call, "spell_digivice_call");
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_dismiss, "spell_digivice_dismiss");
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_partner_care, "spell_digivice_partner_care");
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_partner_attack, "spell_digivice_partner_attack");
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_main_pet_block, "spell_digivice_main_pet_block");
 }
