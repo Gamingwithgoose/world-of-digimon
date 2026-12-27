@@ -314,13 +314,9 @@ void ApplyFollowPosition(Player* player, Pet* pet, State const& state)
         FollowAngleRightBehind);
 }
 
-// Champion stat multiplier. Base stats are captured per pet GUID before
-// scaling so re-applying (level sync) never compounds. TODO(verify-in-
-// fork): SetMaxHealth/SetArmor/SetBaseAttackPower APIs and whether
-// SetLevel/InitializeStatsForLevel recomputes (and thus resets) these;
-// if it does, this must run after every stat recompute, which the
-// summon + level-sync call sites below cover.
-struct BaseStats { uint32 MaxHealth; uint32 Armor; float AttackPower; };
+// Capture the original multiplier once per pet. Preserve other sources
+// of attack power by applying the stage factor to the SDK's TOTAL_PCT.
+struct BaseStats { uint32 MaxHealth; uint32 Armor; float AttackPowerFactor; };
 std::unordered_map<uint32, BaseStats> gBaseStats;
 
 void ApplyStageStats(Player* player, Pet* pet, State const& state)
@@ -333,13 +329,13 @@ void ApplyStageStats(Player* player, Pet* pet, State const& state)
     auto it = gBaseStats.find(guid);
     if (it == gBaseStats.end())
         it = gBaseStats.emplace(guid, BaseStats{ pet->GetMaxHealth(),
-            pet->GetArmor(), pet->GetTotalAttackPowerValue(BASE_ATTACK) }).first;
+            pet->GetArmor(), pet->GetPctModifierValue(UNIT_MOD_ATTACK_POWER, TOTAL_PCT) }).first;
     BaseStats const& base = it->second;
     float const healthPct = pet->GetHealthPct();
     pet->SetMaxHealth(uint32(base.MaxHealth * mult));
     pet->SetHealth(uint32(pet->GetMaxHealth() * healthPct / 100.0f));
     pet->SetArmor(uint32(base.Armor * mult));
-    pet->SetBaseAttackPower(base.AttackPower * mult);
+    pet->SetStatPctModifier(UNIT_MOD_ATTACK_POWER, TOTAL_PCT, base.AttackPowerFactor * mult);
 }
 
 // Manual digivolve/de-digivolve via DigiviceUI addon messages.
@@ -574,13 +570,10 @@ public:
     DigivicePlayerScript() : PlayerScript("DigivicePlayerScript", {
         PLAYERHOOK_ON_LOGIN,
         PLAYERHOOK_ON_LOGOUT,
-        // TODO(verify-in-fork): hook enum + OnLevelChanged signature
-        // (standard AzerothCore: PLAYERHOOK_ON_LEVEL_CHANGED,
-        // void OnLevelChanged(Player*, uint8 oldLevel)).
         PLAYERHOOK_ON_LEVEL_CHANGED
     }) { }
 
-    void OnLogin(Player* player) override
+    void OnPlayerLogin(Player* player) override
     {
         if (!gConfig.GetConfigValue<bool>(Config::Enabled))
             return;
@@ -615,12 +608,12 @@ public:
             SendMessage(player, "A Digivice has appeared in your bags.");
     }
 
-    void OnLogout(Player* player) override
+    void OnPlayerLogout(Player* player) override
     {
         gStates.erase(player->GetGUID().GetCounter());
     }
 
-    void OnLevelChanged(Player* player, uint8 /*oldLevel*/) override
+    void OnPlayerLevelChanged(Player* player, uint8 /*oldLevel*/) override
     {
         if (!gConfig.GetConfigValue<bool>(Config::Enabled))
             return;
@@ -746,19 +739,12 @@ public:
 // Digivice; Call/Dismiss are dummy-effect spells handled here, while
 // Revive/Mend/Feed/Pepper Breath/Claw/Mega Flame keep core spell effects
 // from their spell_dbc rows and only get the check-cast gate here.
-// TODO(verify-in-fork): SpellScript base class, PrepareSpellScript,
-// OnCheckCast/OnCast registration, GetCaster(), SpellCastResult values
-// (SPELL_CAST_OK / SPELL_FAILED_DONT_REPORT), Unit::ToPlayer(),
-// Unit::GetOwner() — all standard AzerothCore, none evidenced in this repo.
+// The SDK defines handler types in each concrete PrepareSpellScript.
+// Registration below supplies the unqualified name used in the world DB.
 // ---------------------------------------------------------------------
 class spell_digivice_base : public SpellScript
 {
 protected:
-    // PrepareSpellScript cannot be used through an intermediate base class
-    // (it constructs SpellScript directly), so subclasses pass their script
-    // name through here and RegisterSpellScript still applies.
-    explicit spell_digivice_base(char const* name) : SpellScript(name) { }
-
     // The player who must hold a Digivice: the caster, or the pet's owner
     // when the partner casts from its pet bar.
     Player* OwnerPlayer()
@@ -789,8 +775,7 @@ protected:
 
 class spell_digivice_call : public spell_digivice_base
 {
-public:
-    spell_digivice_call() : spell_digivice_base("spell_digivice_call") { }
+    PrepareSpellScript(spell_digivice_call);
 
 private:
 
@@ -831,8 +816,7 @@ private:
 
 class spell_digivice_dismiss : public spell_digivice_base
 {
-public:
-    spell_digivice_dismiss() : spell_digivice_base("spell_digivice_dismiss") { }
+    PrepareSpellScript(spell_digivice_dismiss);
 
 private:
 
@@ -864,8 +848,7 @@ private:
 // cloned in spell_dbc; this script only gates on Digivice + partner state.
 class spell_digivice_partner_care : public spell_digivice_base
 {
-public:
-    spell_digivice_partner_care() : spell_digivice_base("spell_digivice_partner_care") { }
+    PrepareSpellScript(spell_digivice_partner_care);
 
 private:
 
@@ -907,8 +890,7 @@ private:
 // stage gates keep Pepper Breath on Agumon and Mega Flame on Greymon.
 class spell_digivice_partner_attack : public spell_digivice_base
 {
-public:
-    spell_digivice_partner_attack() : spell_digivice_base("spell_digivice_partner_attack") { }
+    PrepareSpellScript(spell_digivice_partner_attack);
 
 private:
 
@@ -979,10 +961,9 @@ void AddSC_mod_digivice()
     new Digivice::DigivicePlayerScript();
     new Digivice::item_digivice();
 
-    // TODO(verify-in-fork): RegisterSpellScript macro in the plugin SDK.
-    RegisterSpellScript(Digivice::spell_digivice_call);
-    RegisterSpellScript(Digivice::spell_digivice_dismiss);
-    RegisterSpellScript(Digivice::spell_digivice_partner_care);
-    RegisterSpellScript(Digivice::spell_digivice_partner_attack);
-    RegisterSpellScript(Digivice::spell_digivice_main_pet_block);
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_call, "spell_digivice_call");
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_dismiss, "spell_digivice_dismiss");
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_partner_care, "spell_digivice_partner_care");
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_partner_attack, "spell_digivice_partner_attack");
+    RegisterSpellScriptWithArgs(Digivice::spell_digivice_main_pet_block, "spell_digivice_main_pet_block");
 }
