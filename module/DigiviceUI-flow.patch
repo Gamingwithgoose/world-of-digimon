@@ -1,0 +1,11 @@
+--- a/DigiviceUI.lua
++++ b/DigiviceUI.lua
+@@ -502,7 +502,7 @@
+ events:RegisterEvent("CHAT_MSG_ADDON")
+ events:SetScript("OnEvent", function(_, _, prefix, msg)
+   if prefix ~= "DIGIVICE" then return end
+-  local cmd, arg = msg:match("^(%u+):?(.*)$")
++  local cmd, arg = msg:match("^([%u_]+):?(.*)$")
+   if cmd == "OPEN_PARTNER" then D.ShowPartnerGrid()
+   elseif cmd == "OPEN_EVOLUTION" then D.ShowEvolution()
+   elseif cmd == "STATE" then

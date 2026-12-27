@@ -567,12 +567,11 @@ void SendState(Player* player, State const& state)
     SendAddon(player, "STATE:" + std::to_string(StageEntry(state)) + "," +
         std::to_string(uint32(state.Level)) + ",80");
 }
-void ShowPartnerMenu(Player* player, Item* /*item*/)
+void OpenDigiviceWindow(Player* player, State const& state)
 {
-    // DigiviceUI grid, NOT gossip list (Trey 2026-12-27).
     CloseGossipMenuFor(player);
-    if (State* state = LoadState(player)) SendState(player, *state);
-    SendAddon(player, "OPEN_PARTNER");
+    SendState(player, state);
+    SendAddon(player, state.PartnerEntry ? "OPEN_EVOLUTION" : "OPEN_PARTNER");
 }
 
 class DigiviceWorldScript : public WorldScript
@@ -620,7 +619,7 @@ public:
                     ShowColorMenu(player, item); // auto-open color selector
             }
             else
-                ShowPartnerMenu(player, nullptr); // auto-open partner grid
+                OpenDigiviceWindow(player, *state); // auto-open partner grid
             return;
         }
 
@@ -718,19 +717,7 @@ public:
             return true;
         }
 
-        if (state->PartnerEntry == 0)
-        {
-            ShowPartnerMenu(player, item);
-            return true;
-        }
-
-        // Toggle summon/dismiss. (Later, once Call/Dismiss spells are in
-        // everyday use, right-click becomes a gossip menu for branched
-        // evolutions etc. — decided 2026-12-26, not Phase 1.)
-        if (IsPartnerOut(player))
-            DismissPartner(player);
-        else
-            SummonPartner(player, *state);
+        OpenDigiviceWindow(player, *state);
         return true;
     }
 
@@ -773,7 +760,7 @@ public:
             SaveState(player, *state);
 
             if (state->PartnerEntry == 0)
-                ShowPartnerMenu(player, player->GetItemByEntry(newEntry));
+                OpenDigiviceWindow(player, *state);
             else
                 CloseGossipMenuFor(player);
             return;
