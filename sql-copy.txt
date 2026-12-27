@@ -1,0 +1,70 @@
+WORLD OF DIGIMON - SQL COPY/PASTE FOR HEIDISQL
+==============================================
+Generated from verified SQL in repo. Regenerate whenever SQL changes
+(see docs\TOOLING.md) so this file cannot drift.
+
+WARNINGS
+- Run HeidiSQL ON KANTO (MySQL is local there, port 3308).
+- FACTION FREE ONLY. Never main Descension acore_world.
+- HeidiSQL session database PERSISTS after USE. Every block below starts
+  with explicit USE. Check the schema name before pressing run.
+- Never let CoA Server Manager apply plugin SQL (maps to main realm).
+- Order: 1) Travel Permit base (only if permit broken/fresh)
+         2) mod_digivice.sql   3) mod_digivice_palmon.sql
+  Reapply mod_digivice.sql after any permit SQL that restores spell 483.
+  Digivice use spell is 977300, permit instant spell is 93216, NEVER 483.
+- STOP if audit block shows missing tables / zero cast-icon-visual values.
+
+------------------------------------------------------------
+BLOCK 0 - AUDIT FIRST (paste, run, read results)
+------------------------------------------------------------
+USE acore_world_factionfree;
+SHOW TABLES LIKE '%pet%';
+SHOW TABLES LIKE '%spell%';
+SHOW TABLES LIKE '%creature%dbc%';
+SELECT ID, CastingTimeIndex, SpellIconID, SpellVisualID_1, Name_Lang_enUS
+  FROM spell_dbc WHERE ID BETWEEN 977300 AND 977309;
+SELECT entry, name, family FROM creature_template
+  WHERE entry IN (977200,977201,977202);
+SELECT CreatureID, CreatureDisplayID, DisplayScale
+  FROM creature_template_model WHERE CreatureID IN (977200,977201,977202);
+SELECT entry, name, spellid_1, ScriptName FROM item_template
+  WHERE entry BETWEEN 900401 AND 900411 OR entry = 977028;
+
+Expected: petcreateinfo_spells ABSENT in this fork (Error 1146 on
+2026-12-26) - fixed SQL no longer references it. Poison Ivy 977309
+CastingTimeIndex must map to 1633ms cast (not instant index 1),
+SpellIconID/SpellVisualID_1 must be non-zero verified values matching
+client Spell.dbc/SpellIcon rows in the MPQ. If zero, fix from donor
+audit before applying Block 3.
+
+------------------------------------------------------------
+BLOCK 1 - TRAVEL PERMIT BASE (only if needed)
+------------------------------------------------------------
+Apply mod-travel-permit repo SQL first, Faction Free only, then
+reapply Block 2 so permit spell ends at 93216 (never 483).
+
+------------------------------------------------------------
+BLOCK 2 - MAIN DIGIVICE SQL
+------------------------------------------------------------
+Open and paste ENTIRE file:
+  data\sql\db-world\base\mod_digivice.sql
+It pins acore_world_factionfree, then switches USE to
+acore_characters_factionfree for mod_digivice_state at the end.
+Idempotent. Known issue in older copy: petcreateinfo_spells insert
+must be removed (table absent) - see docs\TOOLING.md verification.
+
+------------------------------------------------------------
+BLOCK 3 - PALMON SQL
+------------------------------------------------------------
+Open and paste ENTIRE file:
+  data\sql\db-world\base\mod_digivice_palmon.sql
+Idempotent, safe rerun after partial apply. Does not overwrite
+CastingTimeIndex/SpellVisualID_1/SpellIconID on duplicate rows, so
+Codex-verified live values survive.
+
+------------------------------------------------------------
+AFTER APPLYING
+------------------------------------------------------------
+Restart Faction Free with 06 batch. Check Server.log plugin load +
+stream rows, Errors.log for 977028/977200/977202. Then in-game test.

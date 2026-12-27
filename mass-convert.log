@@ -1,0 +1,507 @@
+
+2026-12-26T17:46:37 D:\Games\TimeStranger-Extract -> C:\Users\maver\OneDrive\Documents\GitHub\world-of-digimon\client
+FAIL Aegiochusmon (D:\Games\TimeStranger-Extract\aegiochusmon.glb) - KeyError: 'TEXCOORD_0'
+FAIL Aegiomon (D:\Games\TimeStranger-Extract\aegiomon.glb) - IndexError: index 100 is out of bounds for axis 0 with size 100
+SUCCESS Aeroveedramon (D:\Games\TimeStranger-Extract\aeroveedramon.glb) - chr400, 10,738 vertices, 17,200 triangles, 35 bones, 9 actions
+SKIP Agumon (D:\Games\TimeStranger-Extract\agumon.glb) - C:\Users\maver\OneDrive\Documents\GitHub\world-of-digimon\client\agumon exists
+SUCCESS Agunimon (D:\Games\TimeStranger-Extract\agunimon.glb) - chr676, 16,348 vertices, 17,626 triangles, 51 bones, 9 actions
+SUCCESS Airdramon (D:\Games\TimeStranger-Extract\airdramon.glb) - chr011, 5,006 vertices, 6,212 triangles, 34 bones, 9 actions
+SUCCESS Aldamon (D:\Games\TimeStranger-Extract\aldamon.glb) - chr669, 20,086 vertices, 23,558 triangles, 98 bones, 9 actions
+FAIL Alphamon (D:\Games\TimeStranger-Extract\alphamon.glb) - AssertionError: 
+SUCCESS Ancientwisemon (D:\Games\TimeStranger-Extract\ancientwisemon.glb) - chr338, 12,854 vertices, 18,550 triangles, 58 bones, 9 actions
+SUCCESS Andromon (D:\Games\TimeStranger-Extract\andromon.glb) - chr342, 23,984 vertices, 27,504 triangles, 57 bones, 9 actions
+SUCCESS Angemon (D:\Games\TimeStranger-Extract\angemon.glb) - chr087, 13,024 vertices, 16,919 triangles, 101 bones, 9 actions
+SUCCESS Angewomon (D:\Games\TimeStranger-Extract\angewomon.glb) - chr148, 22,997 vertices, 30,667 triangles, 92 bones, 9 actions
+SUCCESS Ankylomon (D:\Games\TimeStranger-Extract\ankylomon.glb) - chr711, 6,408 vertices, 8,062 triangles, 32 bones, 9 actions
+SUCCESS Antylamon (D:\Games\TimeStranger-Extract\antylamon.glb) - chr731, 6,064 vertices, 8,820 triangles, 60 bones, 9 actions
+FAIL Apocalymon (D:\Games\TimeStranger-Extract\apocalymon.glb) - AssertionError: 
+SUCCESS Apollomon (D:\Games\TimeStranger-Extract\apollomon.glb) - chr173, 16,557 vertices, 19,880 triangles, 108 bones, 9 actions
+SUCCESS Aquilamon (D:\Games\TimeStranger-Extract\aquilamon.glb) - chr015, 7,955 vertices, 11,710 triangles, 25 bones, 9 actions
+SUCCESS Armadillomon (D:\Games\TimeStranger-Extract\armadillomon.glb) - chr707, 3,315 vertices, 4,332 triangles, 29 bones, 9 actions
+SUCCESS Armageddemon (D:\Games\TimeStranger-Extract\armageddemon.glb) - chr106, 11,776 vertices, 18,472 triangles, 38 bones, 9 actions
+SUCCESS Arukenimon (D:\Games\TimeStranger-Extract\arukenimon.glb) - chr199, 11,171 vertices, 17,585 triangles, 68 bones, 9 actions
+SUCCESS Astamon (D:\Games\TimeStranger-Extract\astamon.glb) - chr237, 18,520 vertices, 25,258 triangles, 105 bones, 9 actions
+SUCCESS Avengekidmon (D:\Games\TimeStranger-Extract\avengekidmon.glb) - chr616, 23,011 vertices, 26,579 triangles, 99 bones, 9 actions
+WARN Bacchusmon fallback bs01 -> bs02
+SUCCESS Bacchusmon (D:\Games\TimeStranger-Extract\bacchusmon.glb) - chr179, 16,187 vertices, 23,344 triangles, 85 bones, 9 actions
+SUCCESS Bakemon (D:\Games\TimeStranger-Extract\bakemon.glb) - chr013, 4,084 vertices, 6,414 triangles, 11 bones, 9 actions
+SUCCESS Banchogolemon (D:\Games\TimeStranger-Extract\banchogolemon.glb) - chr487, 25,560 vertices, 30,245 triangles, 92 bones, 9 actions
+SUCCESS Bancholeomon (D:\Games\TimeStranger-Extract\bancholeomon.glb) - chr049, 18,576 vertices, 27,372 triangles, 98 bones, 9 actions
+FAIL Bancholillymon (D:\Games\TimeStranger-Extract\bancholillymon.glb) - AssertionError: 
+SUCCESS Banchomamemon (D:\Games\TimeStranger-Extract\banchomamemon.glb) - chr488, 20,857 vertices, 29,848 triangles, 115 bones, 9 actions
+SUCCESS Banchostingmon (D:\Games\TimeStranger-Extract\banchostingmon.glb) - chr485, 28,450 vertices, 31,658 triangles, 144 bones, 9 actions
+WARN Baohuckmon No spare eye tile, using diffuse materials
+SUCCESS Baohuckmon (D:\Games\TimeStranger-Extract\baohuckmon.glb) - chr115, 15,236 vertices, 13,918 triangles, 48 bones, 9 actions
+SUCCESS Barbamon (D:\Games\TimeStranger-Extract\barbamon.glb) - chr036, 24,729 vertices, 29,855 triangles, 45 bones, 9 actions
+SUCCESS Bearmon (D:\Games\TimeStranger-Extract\bearmon.glb) - chr234, 8,334 vertices, 10,674 triangles, 38 bones, 9 actions
+SUCCESS Beelstarmon (D:\Games\TimeStranger-Extract\beelstarmon.glb) - chr195, 33,366 vertices, 32,868 triangles, 187 bones, 9 actions
+SUCCESS Beelzemon (D:\Games\TimeStranger-Extract\beelzemon.glb) - chr035, 31,936 vertices, 33,923 triangles, 71 bones, 9 actions
+SUCCESS Beowolfmon (D:\Games\TimeStranger-Extract\beowolfmon.glb) - chr670, 20,589 vertices, 21,155 triangles, 68 bones, 9 actions
+SUCCESS Betamon (D:\Games\TimeStranger-Extract\betamon.glb) - chr389, 1,772 vertices, 2,674 triangles, 17 bones, 9 actions
+SUCCESS Bigmamemon (D:\Games\TimeStranger-Extract\bigmamemon.glb) - chr028, 7,977 vertices, 10,536 triangles, 23 bones, 9 actions
+SUCCESS Birdramon (D:\Games\TimeStranger-Extract\birdramon.glb) - chr308, 4,982 vertices, 7,056 triangles, 36 bones, 9 actions
+SUCCESS Biyomon (D:\Games\TimeStranger-Extract\biyomon.glb) - chr307, 2,697 vertices, 3,948 triangles, 26 bones, 9 actions
+SUCCESS Blackgatomon (D:\Games\TimeStranger-Extract\blackgatomon.glb) - chr092, 3,264 vertices, 4,956 triangles, 41 bones, 9 actions
+SUCCESS Blackkingnumemon (D:\Games\TimeStranger-Extract\blackkingnumemon.glb) - chr455, 4,744 vertices, 7,206 triangles, 16 bones, 9 actions
+SUCCESS Blimpmon (D:\Games\TimeStranger-Extract\blimpmon.glb) - chr463, 18,822 vertices, 25,440 triangles, 40 bones, 9 actions
+SUCCESS Blitzgreymon (D:\Games\TimeStranger-Extract\blitzgreymon.glb) - chr689, 15,892 vertices, 20,296 triangles, 45 bones, 9 actions
+SUCCESS Bluemeramon (D:\Games\TimeStranger-Extract\bluemeramon.glb) - chr010, 4,429 vertices, 6,700 triangles, 54 bones, 9 actions
+SUCCESS Boltmon (D:\Games\TimeStranger-Extract\boltmon.glb) - chr431, 17,285 vertices, 21,318 triangles, 64 bones, 9 actions
+SUCCESS Botamon (D:\Games\TimeStranger-Extract\botamon.glb) - chr317, 344 vertices, 560 triangles, 6 bones, 9 actions
+SUCCESS Brachiomon (D:\Games\TimeStranger-Extract\brachiomon.glb) - chr724, 4,536 vertices, 6,770 triangles, 26 bones, 9 actions
+FAIL Breakdramon (D:\Games\TimeStranger-Extract\breakdramon.glb) - AssertionError: 
+SUCCESS Bukamon (D:\Games\TimeStranger-Extract\bukamon.glb) - chr514, 1,103 vertices, 1,599 triangles, 20 bones, 9 actions
+SUCCESS Buraimon (D:\Games\TimeStranger-Extract\buraimon.glb) - chr574, 12,756 vertices, 19,478 triangles, 101 bones, 9 actions
+SUCCESS Burninggreymon (D:\Games\TimeStranger-Extract\burninggreymon.glb) - chr679, 15,656 vertices, 20,880 triangles, 66 bones, 9 actions
+SUCCESS Butenmon (D:\Games\TimeStranger-Extract\butenmon.glb) - chr575, 23,156 vertices, 29,974 triangles, 91 bones, 9 actions
+SUCCESS Callismon (D:\Games\TimeStranger-Extract\callismon.glb) - chr492, 28,542 vertices, 29,612 triangles, 61 bones, 9 actions
+SUCCESS Calmaramon (D:\Games\TimeStranger-Extract\calmaramon.glb) - chr163, 37,003 vertices, 30,937 triangles, 175 bones, 9 actions
+SUCCESS Cannonbeemon (D:\Games\TimeStranger-Extract\cannonbeemon.glb) - chr727, 8,964 vertices, 8,777 triangles, 26 bones, 9 actions
+SUCCESS Catchmamemon (D:\Games\TimeStranger-Extract\catchmamemon.glb) - chr044, 5,879 vertices, 8,156 triangles, 39 bones, 9 actions
+SUCCESS Centarumon (D:\Games\TimeStranger-Extract\centarumon.glb) - chr372, 7,786 vertices, 10,433 triangles, 89 bones, 9 actions
+SUCCESS Cerberusmon (D:\Games\TimeStranger-Extract\cerberusmon.glb) - chr223, 10,847 vertices, 14,902 triangles, 43 bones, 9 actions
+SUCCESS Ceresmon (D:\Games\TimeStranger-Extract\ceresmon.glb) - chr176, 33,130 vertices, 30,454 triangles, 47 bones, 9 actions
+SUCCESS Chaosdramon (D:\Games\TimeStranger-Extract\chaosdramon.glb) - chr422, 16,286 vertices, 16,483 triangles, 50 bones, 9 actions
+SUCCESS Chaosgallantmon (D:\Games\TimeStranger-Extract\chaosgallantmon.glb) - chr126, 19,573 vertices, 26,592 triangles, 39 bones, 9 actions
+SUCCESS Chaosmon (D:\Games\TimeStranger-Extract\chaosmon.glb) - chr772, 12,644 vertices, 17,670 triangles, 63 bones, 9 actions
+SUCCESS Cherrymon (D:\Games\TimeStranger-Extract\cherrymon.glb) - chr379, 14,550 vertices, 24,661 triangles, 48 bones, 9 actions
+SUCCESS Chirinmon (D:\Games\TimeStranger-Extract\chirinmon.glb) - chr084, 11,783 vertices, 16,872 triangles, 47 bones, 9 actions
+SUCCESS Choromon (D:\Games\TimeStranger-Extract\choromon.glb) - chr241, 1,459 vertices, 2,146 triangles, 8 bones, 9 actions
+SUCCESS Chuumon (D:\Games\TimeStranger-Extract\chuumon.glb) - chr020, 4,598 vertices, 6,530 triangles, 59 bones, 9 actions
+SUCCESS Clavisangemon (D:\Games\TimeStranger-Extract\clavisangemon.glb) - chr613, 23,093 vertices, 27,714 triangles, 80 bones, 9 actions
+SUCCESS Clockmon (D:\Games\TimeStranger-Extract\clockmon.glb) - chr398, 11,414 vertices, 13,883 triangles, 34 bones, 9 actions
+WARN Coelamon No spare eye tile, using diffuse materials
+SUCCESS Coelamon (D:\Games\TimeStranger-Extract\coelamon.glb) - chr130, 5,659 vertices, 8,933 triangles, 39 bones, 9 actions
+SUCCESS Coronamon (D:\Games\TimeStranger-Extract\coronamon.glb) - chr136, 7,637 vertices, 10,738 triangles, 92 bones, 9 actions
+WARN Crabmon No spare eye tile, using diffuse materials
+SUCCESS Crabmon (D:\Games\TimeStranger-Extract\crabmon.glb) - chr103, 4,522 vertices, 6,092 triangles, 42 bones, 9 actions
+SUCCESS Craniamon (D:\Games\TimeStranger-Extract\craniamon.glb) - chr734, 10,398 vertices, 11,938 triangles, 64 bones, 9 actions
+SUCCESS Creepymon (D:\Games\TimeStranger-Extract\creepymon.glb) - chr038, 16,419 vertices, 22,464 triangles, 72 bones, 9 actions
+SUCCESS Crescemon (D:\Games\TimeStranger-Extract\crescemon.glb) - chr004, 13,996 vertices, 18,143 triangles, 88 bones, 9 actions
+SUCCESS Cresgarurumon (D:\Games\TimeStranger-Extract\cresgarurumon.glb) - chr690, 18,026 vertices, 22,623 triangles, 88 bones, 9 actions
+FAIL Crowmon (D:\Games\TimeStranger-Extract\crowmon.glb) - AssertionError: 
+SUCCESS Cyberdramon (D:\Games\TimeStranger-Extract\cyberdramon.glb) - chr719, 15,834 vertices, 23,865 triangles, 55 bones, 9 actions
+SUCCESS Cyclonemon (D:\Games\TimeStranger-Extract\cyclonemon.glb) - chr452, 8,347 vertices, 11,434 triangles, 31 bones, 9 actions
+SUCCESS Darkdramon (D:\Games\TimeStranger-Extract\darkdramon.glb) - chr771, 15,087 vertices, 17,740 triangles, 48 bones, 9 actions
+SUCCESS Darksuperstarmon (D:\Games\TimeStranger-Extract\darksuperstarmon.glb) - chr079, 7,853 vertices, 10,036 triangles, 29 bones, 9 actions
+SUCCESS Datamon (D:\Games\TimeStranger-Extract\datamon.glb) - chr576, 4,289 vertices, 3,462 triangles, 37 bones, 9 actions
+SUCCESS Deltamon (D:\Games\TimeStranger-Extract\deltamon.glb) - chr228, 11,285 vertices, 15,965 triangles, 44 bones, 9 actions
+SUCCESS Demidevimon (D:\Games\TimeStranger-Extract\demidevimon.glb) - chr097, 5,240 vertices, 7,214 triangles, 21 bones, 9 actions
+SUCCESS Deputymon (D:\Games\TimeStranger-Extract\deputymon.glb) - chr456, 9,282 vertices, 10,900 triangles, 44 bones, 9 actions
+SUCCESS Deramon (D:\Games\TimeStranger-Extract\deramon.glb) - chr378, 8,192 vertices, 12,323 triangles, 15 bones, 9 actions
+SUCCESS Devimon (D:\Games\TimeStranger-Extract\devimon.glb) - chr093, 12,389 vertices, 14,756 triangles, 52 bones, 9 actions
+SUCCESS Diaboromon (D:\Games\TimeStranger-Extract\diaboromon.glb) - chr632, 16,107 vertices, 21,842 triangles, 33 bones, 9 actions
+SUCCESS Dianamon (D:\Games\TimeStranger-Extract\dianamon.glb) - chr733, 15,570 vertices, 18,574 triangles, 97 bones, 9 actions
+SUCCESS Digitamamon (D:\Games\TimeStranger-Extract\digitamamon.glb) - chr374, 3,880 vertices, 5,143 triangles, 26 bones, 9 actions
+WARN Digmon No spare eye tile, using diffuse materials
+SUCCESS Digmon (D:\Games\TimeStranger-Extract\digmon.glb) - chr144, 6,688 vertices, 9,556 triangles, 41 bones, 9 actions
+SUCCESS Dinobeemon (D:\Games\TimeStranger-Extract\dinobeemon.glb) - chr023, 13,035 vertices, 17,749 triangles, 48 bones, 9 actions
+SUCCESS Dinohyumon (D:\Games\TimeStranger-Extract\dinohyumon.glb) - chr474, 18,737 vertices, 25,143 triangles, 69 bones, 9 actions
+SUCCESS Divermon (D:\Games\TimeStranger-Extract\divermon.glb) - chr606, 9,013 vertices, 13,399 triangles, 56 bones, 9 actions
+WARN Dobermon No spare eye tile, using diffuse materials
+SUCCESS Dobermon (D:\Games\TimeStranger-Extract\dobermon.glb) - chr222, 4,797 vertices, 7,100 triangles, 46 bones, 9 actions
+SUCCESS Dodomon (D:\Games\TimeStranger-Extract\dodomon.glb) - chr316, 2,138 vertices, 3,504 triangles, 6 bones, 9 actions
+SUCCESS Dokugumon (D:\Games\TimeStranger-Extract\dokugumon.glb) - chr592, 16,404 vertices, 22,562 triangles, 43 bones, 9 actions
+SUCCESS Dorimon (D:\Games\TimeStranger-Extract\dorimon.glb) - chr466, 2,831 vertices, 4,338 triangles, 12 bones, 9 actions
+WARN Dorugamon No spare eye tile, using diffuse materials
+SUCCESS Dorugamon (D:\Games\TimeStranger-Extract\dorugamon.glb) - chr396, 6,561 vertices, 9,872 triangles, 36 bones, 9 actions
+SUCCESS Dorugoramon (D:\Games\TimeStranger-Extract\dorugoramon.glb) - chr019, 16,644 vertices, 20,686 triangles, 66 bones, 9 actions
+SUCCESS Dorugreymon (D:\Games\TimeStranger-Extract\dorugreymon.glb) - chr407, 14,246 vertices, 21,211 triangles, 43 bones, 9 actions
+WARN Dorumon No spare eye tile, using diffuse materials
+SUCCESS Dorumon (D:\Games\TimeStranger-Extract\dorumon.glb) - chr112, 6,378 vertices, 9,766 triangles, 30 bones, 9 actions
+WARN Dracmon No spare eye tile, using diffuse materials
+SUCCESS Dracmon (D:\Games\TimeStranger-Extract\dracmon.glb) - chr457, 5,340 vertices, 8,002 triangles, 47 bones, 9 actions
+SUCCESS Dracomon (D:\Games\TimeStranger-Extract\dracomon.glb) - chr208, 5,220 vertices, 7,064 triangles, 50 bones, 9 actions
+SUCCESS Dragomon (D:\Games\TimeStranger-Extract\dragomon.glb) - chr129, 11,875 vertices, 16,830 triangles, 77 bones, 9 actions
+WARN Drimogemon No spare eye tile, using diffuse materials
+SUCCESS Drimogemon (D:\Games\TimeStranger-Extract\drimogemon.glb) - chr373, 12,793 vertices, 15,418 triangles, 20 bones, 9 actions
+SUCCESS Duramon (D:\Games\TimeStranger-Extract\duramon.glb) - chr699, 11,430 vertices, 12,502 triangles, 32 bones, 9 actions
+SUCCESS Durandamon (D:\Games\TimeStranger-Extract\durandamon.glb) - chr700, 34,804 vertices, 18,146 triangles, 19 bones, 9 actions
+SUCCESS Dynasmon (D:\Games\TimeStranger-Extract\dynasmon.glb) - chr738, 19,462 vertices, 21,976 triangles, 56 bones, 9 actions
+SUCCESS Eaglemon (D:\Games\TimeStranger-Extract\eaglemon.glb) - chr197, 10,772 vertices, 12,072 triangles, 72 bones, 9 actions
+SUCCESS Ebemon (D:\Games\TimeStranger-Extract\ebemon.glb) - chr451, 9,736 vertices, 13,063 triangles, 27 bones, 9 actions
+SUCCESS Elecmon (D:\Games\TimeStranger-Extract\elecmon.glb) - chr564, 2,463 vertices, 3,522 triangles, 20 bones, 9 actions
+SUCCESS Emperorgreymon (D:\Games\TimeStranger-Extract\emperorgreymon.glb) - chr677, 9,802 vertices, 10,164 triangles, 42 bones, 9 actions
+SUCCESS Enbarrmon (D:\Games\TimeStranger-Extract\enbarrmon.glb) - chr920, 12,471 vertices, 16,472 triangles, 55 bones, 9 actions
+SUCCESS Etemon (D:\Games\TimeStranger-Extract\etemon.glb) - chr311, 14,296 vertices, 22,816 triangles, 57 bones, 9 actions
+FAIL Examon (D:\Games\TimeStranger-Extract\examon.glb) - AssertionError: 
+SUCCESS Extyrannomon (D:\Games\TimeStranger-Extract\extyrannomon.glb) - chr001, 3,605 vertices, 4,478 triangles, 25 bones, 9 actions
+SUCCESS Exveemon (D:\Games\TimeStranger-Extract\exveemon.glb) - chr365, 9,837 vertices, 16,004 triangles, 54 bones, 9 actions
+SUCCESS Falcomon (D:\Games\TimeStranger-Extract\falcomon.glb) - chr705, 3,292 vertices, 4,310 triangles, 35 bones, 9 actions
+FAIL Firamon (D:\Games\TimeStranger-Extract\firamon.glb) - AssertionError: 
+SUCCESS Flamedramon (D:\Games\TimeStranger-Extract\flamedramon.glb) - chr716, 6,574 vertices, 7,378 triangles, 37 bones, 9 actions
+SUCCESS Flaremon (D:\Games\TimeStranger-Extract\flaremon.glb) - chr138, 14,481 vertices, 20,347 triangles, 113 bones, 9 actions
+SUCCESS Floramon (D:\Games\TimeStranger-Extract\floramon.glb) - chr611, 2,510 vertices, 3,212 triangles, 29 bones, 9 actions
+SUCCESS Flymon (D:\Games\TimeStranger-Extract\flymon.glb) - chr586, 7,636 vertices, 10,868 triangles, 45 bones, 9 actions
+SUCCESS Frigimon (D:\Games\TimeStranger-Extract\frigimon.glb) - chr370, 3,740 vertices, 6,446 triangles, 23 bones, 9 actions
+SUCCESS Fugamon (D:\Games\TimeStranger-Extract\fugamon.glb) - chr394, 10,029 vertices, 14,052 triangles, 52 bones, 9 actions
+SUCCESS Funbeemon (D:\Games\TimeStranger-Extract\funbeemon.glb) - chr042, 4,615 vertices, 6,700 triangles, 34 bones, 9 actions
+SUCCESS Gabumon (D:\Games\TimeStranger-Extract\gabumon.glb) - chr151, 4,235 vertices, 5,766 triangles, 28 bones, 9 actions
+SUCCESS Gaiomon (D:\Games\TimeStranger-Extract\gaiomon.glb) - chr744, 24,342 vertices, 29,396 triangles, 38 bones, 9 actions
+SUCCESS Gallantmon (D:\Games\TimeStranger-Extract\gallantmon.glb) - chr126, 19,571 vertices, 26,588 triangles, 39 bones, 9 actions
+FAIL Gankoomon (D:\Games\TimeStranger-Extract\gankoomon.glb) - AssertionError: 
+WARN Gaogamon No spare eye tile, using diffuse materials
+SUCCESS Gaogamon (D:\Games\TimeStranger-Extract\gaogamon.glb) - chr068, 9,266 vertices, 12,229 triangles, 43 bones, 9 actions
+WARN Gaomon No spare eye tile, using diffuse materials
+SUCCESS Gaomon (D:\Games\TimeStranger-Extract\gaomon.glb) - chr055, 4,572 vertices, 6,244 triangles, 26 bones, 9 actions
+SUCCESS Garbagemon (D:\Games\TimeStranger-Extract\garbagemon.glb) - chr380, 10,498 vertices, 13,204 triangles, 57 bones, 9 actions
+WARN Gargomon No spare eye tile, using diffuse materials
+SUCCESS Gargomon (D:\Games\TimeStranger-Extract\gargomon.glb) - chr710, 11,030 vertices, 12,906 triangles, 45 bones, 9 actions
+SUCCESS Garudamon (D:\Games\TimeStranger-Extract\garudamon.glb) - chr309, 11,053 vertices, 16,388 triangles, 41 bones, 9 actions
+SUCCESS Garurumon (D:\Games\TimeStranger-Extract\garurumon.glb) - chr012, 3,914 vertices, 5,388 triangles, 33 bones, 9 actions
+SUCCESS Gatomon (D:\Games\TimeStranger-Extract\gatomon.glb) - chr092, 3,344 vertices, 5,020 triangles, 41 bones, 9 actions
+WARN Gawappamon No spare eye tile, using diffuse materials
+SUCCESS Gawappamon (D:\Games\TimeStranger-Extract\gawappamon.glb) - chr051, 5,004 vertices, 6,314 triangles, 48 bones, 9 actions
+SUCCESS Gazimon (D:\Games\TimeStranger-Extract\gazimon.glb) - chr569, 2,690 vertices, 3,474 triangles, 27 bones, 9 actions
+SUCCESS Gekomon (D:\Games\TimeStranger-Extract\gekomon.glb) - chr399, 2,860 vertices, 3,813 triangles, 23 bones, 9 actions
+WARN Geogreymon fallback bn01 -> bind pose
+WARN Geogreymon fallback br01 -> bind pose
+WARN Geogreymon fallback ba01 -> bind pose
+WARN Geogreymon fallback bd01 -> bind pose
+WARN Geogreymon fallback bd02 -> bind pose
+WARN Geogreymon fallback bs01 -> bind pose
+WARN Geogreymon fallback bv01 -> bind pose
+SUCCESS Geogreymon (D:\Games\TimeStranger-Extract\geogreymon.glb) - chr054, 6,779 vertices, 10,130 triangles, 45 bones, 9 actions
+SUCCESS Geremon (D:\Games\TimeStranger-Extract\geremon.glb) - chr070, 5,056 vertices, 6,376 triangles, 24 bones, 9 actions
+WARN Gigadramon fallback bn01 -> bind pose
+WARN Gigadramon fallback br01 -> bind pose
+WARN Gigadramon fallback ba01 -> bind pose
+WARN Gigadramon fallback bd01 -> bind pose
+WARN Gigadramon fallback bd02 -> bind pose
+WARN Gigadramon fallback bs01 -> bind pose
+WARN Gigadramon fallback bv01 -> bind pose
+SUCCESS Gigadramon (D:\Games\TimeStranger-Extract\gigadramon.glb) - chr402, 10,466 vertices, 15,300 triangles, 33 bones, 9 actions
+SUCCESS Ginryumon (D:\Games\TimeStranger-Extract\ginryumon.glb) - chr191, 14,303 vertices, 16,201 triangles, 71 bones, 9 actions
+SUCCESS Gizamon (D:\Games\TimeStranger-Extract\gizamon.glb) - chr594, 3,171 vertices, 4,696 triangles, 25 bones, 9 actions
+WARN Goblimon No spare eye tile, using diffuse materials
+SUCCESS Goblimon (D:\Games\TimeStranger-Extract\goblimon.glb) - chr111, 10,272 vertices, 7,430 triangles, 33 bones, 9 actions
+SUCCESS Goldnumemon (D:\Games\TimeStranger-Extract\goldnumemon.glb) - chr113, 15,626 vertices, 22,488 triangles, 32 bones, 9 actions
+SUCCESS Goldramon (D:\Games\TimeStranger-Extract\goldramon.glb) - chr048, 18,539 vertices, 26,140 triangles, 80 bones, 9 actions
+WARN Golemon No spare eye tile, using diffuse materials
+SUCCESS Golemon (D:\Games\TimeStranger-Extract\golemon.glb) - chr005, 14,057 vertices, 20,286 triangles, 51 bones, 9 actions
+SUCCESS Gomamon (D:\Games\TimeStranger-Extract\gomamon.glb) - chr343, 3,136 vertices, 4,414 triangles, 23 bones, 9 actions
+SUCCESS Gotsumon (D:\Games\TimeStranger-Extract\gotsumon.glb) - chr595, 3,164 vertices, 2,640 triangles, 26 bones, 9 actions
+SUCCESS Gracenovamon (D:\Games\TimeStranger-Extract\gracenovamon.glb) - chr604, 30,252 vertices, 28,390 triangles, 135 bones, 9 actions
+SUCCESS Grademon (D:\Games\TimeStranger-Extract\grademon.glb) - chr026, 11,609 vertices, 14,188 triangles, 77 bones, 9 actions
+SUCCESS Grandracmon (D:\Games\TimeStranger-Extract\grandracmon.glb) - chr032, 14,443 vertices, 20,062 triangles, 87 bones, 9 actions
+SUCCESS Grankuwagamon (D:\Games\TimeStranger-Extract\grankuwagamon.glb) - chr423, 12,384 vertices, 15,822 triangles, 33 bones, 9 actions
+SUCCESS Grapleomon (D:\Games\TimeStranger-Extract\grapleomon.glb) - chr403, 18,078 vertices, 23,980 triangles, 68 bones, 9 actions
+SUCCESS Greatgrizzlymon (D:\Games\TimeStranger-Extract\greatgrizzlymon.glb) - chr491, 15,038 vertices, 22,781 triangles, 68 bones, 9 actions
+SKIP Greymon (D:\Games\TimeStranger-Extract\greymon.glb) - C:\Users\maver\OneDrive\Documents\GitHub\world-of-digimon\client\greymon exists
+SUCCESS Grizzlymon (D:\Games\TimeStranger-Extract\grizzlymon.glb) - chr235, 7,806 vertices, 11,958 triangles, 29 bones, 9 actions
+SUCCESS Groundlocomon (D:\Games\TimeStranger-Extract\groundlocomon.glb) - chr704, 19,318 vertices, 20,465 triangles, 44 bones, 9 actions
+SUCCESS Groundramon (D:\Games\TimeStranger-Extract\groundramon.glb) - chr211, 6,906 vertices, 9,097 triangles, 70 bones, 9 actions
+WARN Growlmon No spare eye tile, using diffuse materials
+SUCCESS Growlmon (D:\Games\TimeStranger-Extract\growlmon.glb) - chr078, 7,937 vertices, 12,530 triangles, 38 bones, 9 actions
+SUCCESS Gryphonmon (D:\Games\TimeStranger-Extract\gryphonmon.glb) - chr083, 13,289 vertices, 19,122 triangles, 57 bones, 9 actions
+SUCCESS Guardromon (D:\Games\TimeStranger-Extract\guardromon.glb) - chr341, 5,392 vertices, 6,530 triangles, 22 bones, 9 actions
+WARN Guilmon No spare eye tile, using diffuse materials
+SUCCESS Guilmon (D:\Games\TimeStranger-Extract\guilmon.glb) - chr090, 4,956 vertices, 7,978 triangles, 35 bones, 9 actions
+SUCCESS Gundramon (D:\Games\TimeStranger-Extract\gundramon.glb) - chr194, 27,678 vertices, 25,389 triangles, 59 bones, 9 actions
+SUCCESS Hagurumon (D:\Games\TimeStranger-Extract\hagurumon.glb) - chr009, 2,743 vertices, 2,798 triangles, 10 bones, 9 actions
+SUCCESS Halsemon (D:\Games\TimeStranger-Extract\halsemon.glb) - chr141, 6,315 vertices, 9,698 triangles, 46 bones, 9 actions
+SUCCESS Hawkmon (D:\Games\TimeStranger-Extract\hawkmon.glb) - chr706, 2,998 vertices, 4,183 triangles, 30 bones, 9 actions
+SUCCESS Herculeskabuterimon (D:\Games\TimeStranger-Extract\herculeskabuterimon.glb) - chr306, 15,334 vertices, 21,130 triangles, 32 bones, 9 actions
+SUCCESS Hiandromon (D:\Games\TimeStranger-Extract\hiandromon.glb) - chr426, 17,819 vertices, 19,894 triangles, 31 bones, 9 actions
+SUCCESS Hippogryphonmon (D:\Games\TimeStranger-Extract\hippogryphonmon.glb) - chr082, 10,622 vertices, 16,012 triangles, 53 bones, 9 actions
+SUCCESS Hisyaryumon (D:\Games\TimeStranger-Extract\hisyaryumon.glb) - chr192, 12,996 vertices, 14,493 triangles, 73 bones, 9 actions
+SUCCESS Huckmon (D:\Games\TimeStranger-Extract\huckmon.glb) - chr687, 3,882 vertices, 4,418 triangles, 31 bones, 9 actions
+WARN Hyogamon No spare eye tile, using diffuse materials
+SUCCESS Hyogamon (D:\Games\TimeStranger-Extract\hyogamon.glb) - chr394, 10,559 vertices, 14,706 triangles, 52 bones, 9 actions
+SUCCESS Hyokomon (D:\Games\TimeStranger-Extract\hyokomon.glb) - chr573, 4,335 vertices, 6,574 triangles, 28 bones, 9 actions
+SUCCESS Icedevimon (D:\Games\TimeStranger-Extract\icedevimon.glb) - chr093, 12,389 vertices, 14,756 triangles, 52 bones, 9 actions
+SUCCESS Iceleomon (D:\Games\TimeStranger-Extract\iceleomon.glb) - chr072, 13,716 vertices, 20,967 triangles, 70 bones, 9 actions
+SUCCESS Icemon (D:\Games\TimeStranger-Extract\icemon.glb) - chr758, 3,478 vertices, 3,160 triangles, 26 bones, 9 actions
+SUCCESS Ikkakumon (D:\Games\TimeStranger-Extract\ikkakumon.glb) - chr344, 7,007 vertices, 10,106 triangles, 25 bones, 9 actions
+WARN Impmon No spare eye tile, using diffuse materials
+SUCCESS Impmon (D:\Games\TimeStranger-Extract\impmon.glb) - chr081, 4,303 vertices, 6,954 triangles, 32 bones, 9 actions
+SUCCESS Infermon (D:\Games\TimeStranger-Extract\infermon.glb) - chr627, 11,476 vertices, 15,804 triangles, 38 bones, 9 actions
+FAIL Jesmon (D:\Games\TimeStranger-Extract\jesmon.glb) - AssertionError: 
+SUCCESS Jewelbeemon (D:\Games\TimeStranger-Extract\jewelbeemon.glb) - chr484, 14,572 vertices, 17,828 triangles, 75 bones, 9 actions
+SUCCESS Jumbogamemon (D:\Games\TimeStranger-Extract\jumbogamemon.glb) - chr098, 11,962 vertices, 12,724 triangles, 34 bones, 9 actions
+SUCCESS Junomon (D:\Games\TimeStranger-Extract\junomon.glb) - chr170, 23,387 vertices, 31,039 triangles, 154 bones, 9 actions
+WARN Jupitermon fallback bs01 -> bs02
+SUCCESS Jupitermon (D:\Games\TimeStranger-Extract\jupitermon.glb) - chr168, 20,251 vertices, 23,828 triangles, 107 bones, 9 actions
+SUCCESS Justimon (D:\Games\TimeStranger-Extract\justimon.glb) - chr737, 24,655 vertices, 26,294 triangles, 70 bones, 9 actions
+SUCCESS Kabuterimon (D:\Games\TimeStranger-Extract\kabuterimon.glb) - chr304, 9,279 vertices, 13,316 triangles, 38 bones, 9 actions
+SUCCESS Kamemon (D:\Games\TimeStranger-Extract\kamemon.glb) - chr052, 4,272 vertices, 3,384 triangles, 28 bones, 9 actions
+SUCCESS Kapurimon (D:\Games\TimeStranger-Extract\kapurimon.glb) - chr242, 3,126 vertices, 5,114 triangles, 7 bones, 9 actions
+SUCCESS Kendogarurumon (D:\Games\TimeStranger-Extract\kendogarurumon.glb) - chr681, 13,711 vertices, 14,644 triangles, 43 bones, 9 actions
+SUCCESS Kentaurosmon (D:\Games\TimeStranger-Extract\kentaurosmon.glb) - chr086, 27,093 vertices, 29,989 triangles, 85 bones, 9 actions
+SUCCESS Keramon (D:\Games\TimeStranger-Extract\keramon.glb) - chr626, 4,519 vertices, 6,464 triangles, 31 bones, 9 actions
+SUCCESS Kimeramon (D:\Games\TimeStranger-Extract\kimeramon.glb) - chr229, 19,143 vertices, 21,705 triangles, 97 bones, 9 actions
+SUCCESS Kingetemon (D:\Games\TimeStranger-Extract\kingetemon.glb) - chr127, 8,014 vertices, 12,392 triangles, 69 bones, 9 actions
+SUCCESS Kiwimon (D:\Games\TimeStranger-Extract\kiwimon.glb) - chr610, 11,132 vertices, 15,320 triangles, 42 bones, 9 actions
+SUCCESS Knightmon (D:\Games\TimeStranger-Extract\knightmon.glb) - chr718, 9,907 vertices, 11,625 triangles, 32 bones, 9 actions
+WARN Kokuwamon No spare eye tile, using diffuse materials
+SUCCESS Kokuwamon (D:\Games\TimeStranger-Extract\kokuwamon.glb) - chr609, 7,728 vertices, 8,173 triangles, 31 bones, 9 actions
+SUCCESS Koromon (D:\Games\TimeStranger-Extract\koromon.glb) - chr322, 866 vertices, 1,382 triangles, 6 bones, 9 actions
+SUCCESS Kotemon (D:\Games\TimeStranger-Extract\kotemon.glb) - chr219, 6,485 vertices, 8,794 triangles, 49 bones, 9 actions
+SUCCESS Kudamon (D:\Games\TimeStranger-Extract\kudamon.glb) - chr053, 1,770 vertices, 2,442 triangles, 29 bones, 9 actions
+SUCCESS Kuramon (D:\Games\TimeStranger-Extract\kuramon.glb) - chr629, 582 vertices, 936 triangles, 4 bones, 9 actions
+SUCCESS Kurisarimon (D:\Games\TimeStranger-Extract\kurisarimon.glb) - chr630, 5,728 vertices, 7,650 triangles, 32 bones, 9 actions
+SUCCESS Kuwagamon (D:\Games\TimeStranger-Extract\kuwagamon.glb) - chr367, 7,524 vertices, 10,524 triangles, 33 bones, 9 actions
+SUCCESS Kuzuhamon (D:\Games\TimeStranger-Extract\kuzuhamon.glb) - chr425, 12,533 vertices, 18,642 triangles, 88 bones, 9 actions
+SUCCESS Kyubimon (D:\Games\TimeStranger-Extract\kyubimon.glb) - chr395, 8,375 vertices, 12,058 triangles, 65 bones, 9 actions
+SUCCESS Ladydevimon (D:\Games\TimeStranger-Extract\ladydevimon.glb) - chr107, 27,971 vertices, 28,999 triangles, 55 bones, 9 actions
+SUCCESS Lalamon (D:\Games\TimeStranger-Extract\lalamon.glb) - chr056, 1,466 vertices, 1,553 triangles, 10 bones, 9 actions
+SUCCESS Lanamon (D:\Games\TimeStranger-Extract\lanamon.glb) - chr162, 16,461 vertices, 23,902 triangles, 86 bones, 9 actions
+SUCCESS Lekismon (D:\Games\TimeStranger-Extract\lekismon.glb) - chr003, 8,757 vertices, 12,624 triangles, 87 bones, 9 actions
+SUCCESS Leomon (D:\Games\TimeStranger-Extract\leomon.glb) - chr072, 13,714 vertices, 20,967 triangles, 70 bones, 9 actions
+SUCCESS Leopardmon (D:\Games\TimeStranger-Extract\leopardmon.glb) - chr739, 20,040 vertices, 25,933 triangles, 79 bones, 9 actions
+SUCCESS Leviamon (D:\Games\TimeStranger-Extract\leviamon.glb) - chr037, 19,382 vertices, 26,894 triangles, 35 bones, 9 actions
+WARN Lighdramon No spare eye tile, using diffuse materials
+SUCCESS Lighdramon (D:\Games\TimeStranger-Extract\lighdramon.glb) - chr139, 7,878 vertices, 11,559 triangles, 33 bones, 9 actions
+SUCCESS Lilamon (D:\Games\TimeStranger-Extract\lilamon.glb) - chr073, 4,392 vertices, 5,136 triangles, 34 bones, 9 actions
+FAIL Lilithmon (D:\Games\TimeStranger-Extract\lilithmon.glb) - AssertionError: 
+SKIP Lillymon (D:\Games\TimeStranger-Extract\lillymon.glb) - C:\Users\maver\OneDrive\Documents\GitHub\world-of-digimon\client\lillymon exists
+SUCCESS Loaderleomon (D:\Games\TimeStranger-Extract\loaderleomon.glb) - chr479, 22,183 vertices, 20,442 triangles, 66 bones, 9 actions
+SUCCESS Lobomon (D:\Games\TimeStranger-Extract\lobomon.glb) - chr680, 19,156 vertices, 20,343 triangles, 69 bones, 9 actions
+SUCCESS Locomon (D:\Games\TimeStranger-Extract\locomon.glb) - chr198, 26,984 vertices, 29,602 triangles, 58 bones, 9 actions
+WARN Lopmon No spare eye tile, using diffuse materials
+SUCCESS Lopmon (D:\Games\TimeStranger-Extract\lopmon.glb) - chr701, 4,823 vertices, 6,264 triangles, 33 bones, 9 actions
+SUCCESS Lordknightmon (D:\Games\TimeStranger-Extract\lordknightmon.glb) - chr703, 14,557 vertices, 15,466 triangles, 64 bones, 9 actions
+SUCCESS Lotosmon (D:\Games\TimeStranger-Extract\lotosmon.glb) - chr742, 24,267 vertices, 32,904 triangles, 64 bones, 9 actions
+WARN Lucemon No spare eye tile, using diffuse materials
+SUCCESS Lucemon (D:\Games\TimeStranger-Extract\lucemon.glb) - chr390, 6,269 vertices, 8,823 triangles, 92 bones, 9 actions
+WARN Lunamon No spare eye tile, using diffuse materials
+SUCCESS Lunamon (D:\Games\TimeStranger-Extract\lunamon.glb) - chr002, 5,630 vertices, 8,405 triangles, 33 bones, 9 actions
+SUCCESS Machgaogamon (D:\Games\TimeStranger-Extract\machgaogamon.glb) - chr074, 19,209 vertices, 23,151 triangles, 36 bones, 9 actions
+SUCCESS Machinedramon (D:\Games\TimeStranger-Extract\machinedramon.glb) - chr385, 26,351 vertices, 29,464 triangles, 34 bones, 9 actions
+SUCCESS Magnaangemon (D:\Games\TimeStranger-Extract\magnaangemon.glb) - chr101, 24,457 vertices, 29,471 triangles, 96 bones, 9 actions
+SUCCESS Magnadramon (D:\Games\TimeStranger-Extract\magnadramon.glb) - chr453, 15,297 vertices, 24,173 triangles, 64 bones, 9 actions
+SUCCESS Magnagarurumon (D:\Games\TimeStranger-Extract\magnagarurumon.glb) - chr678, 19,907 vertices, 24,268 triangles, 68 bones, 9 actions
+SUCCESS Magnakidmon (D:\Games\TimeStranger-Extract\magnakidmon.glb) - chr616, 23,639 vertices, 26,049 triangles, 99 bones, 9 actions
+SUCCESS Magnamon (D:\Games\TimeStranger-Extract\magnamon.glb) - chr382, 12,052 vertices, 15,148 triangles, 44 bones, 9 actions
+SUCCESS Malomyotismon (D:\Games\TimeStranger-Extract\malomyotismon.glb) - chr233, 16,509 vertices, 24,474 triangles, 70 bones, 9 actions
+WARN Mamemon No spare eye tile, using diffuse materials
+SUCCESS Mamemon (D:\Games\TimeStranger-Extract\mamemon.glb) - chr412, 2,321 vertices, 3,272 triangles, 18 bones, 9 actions
+SUCCESS Mammothmon (D:\Games\TimeStranger-Extract\mammothmon.glb) - chr588, 7,970 vertices, 11,144 triangles, 31 bones, 9 actions
+SUCCESS Marineangemon (D:\Games\TimeStranger-Extract\marineangemon.glb) - chr024, 2,328 vertices, 3,182 triangles, 16 bones, 9 actions
+SUCCESS Marsmon (D:\Games\TimeStranger-Extract\marsmon.glb) - chr174, 14,888 vertices, 21,578 triangles, 89 bones, 9 actions
+SUCCESS Mastemon (D:\Games\TimeStranger-Extract\mastemon.glb) - chr748, 28,347 vertices, 29,857 triangles, 104 bones, 9 actions
+WARN Masterblimpmon fallback bn01 -> bind pose
+WARN Masterblimpmon fallback br01 -> bind pose
+WARN Masterblimpmon fallback ba01 -> bind pose
+WARN Masterblimpmon fallback bd01 -> bind pose
+WARN Masterblimpmon fallback bd02 -> bind pose
+WARN Masterblimpmon fallback bs01 -> bind pose
+WARN Masterblimpmon fallback bv01 -> bind pose
+SUCCESS Masterblimpmon (D:\Games\TimeStranger-Extract\masterblimpmon.glb) - chr465, 21,511 vertices, 28,411 triangles, 39 bones, 9 actions
+SUCCESS Matadormon (D:\Games\TimeStranger-Extract\matadormon.glb) - chr031, 6,445 vertices, 7,562 triangles, 63 bones, 9 actions
+SUCCESS Medievalgallantmon (D:\Games\TimeStranger-Extract\medievalgallantmon.glb) - chr603, 23,448 vertices, 28,435 triangles, 87 bones, 9 actions
+SUCCESS Megadramon (D:\Games\TimeStranger-Extract\megadramon.glb) - chr301, 11,828 vertices, 17,732 triangles, 33 bones, 9 actions
+SUCCESS Megagargomon (D:\Games\TimeStranger-Extract\megagargomon.glb) - chr741, 25,140 vertices, 27,820 triangles, 50 bones, 9 actions
+SUCCESS Megakabuterimon (D:\Games\TimeStranger-Extract\megakabuterimon.glb) - chr305, 14,804 vertices, 18,692 triangles, 31 bones, 9 actions
+SUCCESS Megaseadramon (D:\Games\TimeStranger-Extract\megaseadramon.glb) - chr132, 9,939 vertices, 15,288 triangles, 25 bones, 9 actions
+SUCCESS Megidramon (D:\Games\TimeStranger-Extract\megidramon.glb) - chr047, 15,920 vertices, 20,188 triangles, 57 bones, 9 actions
+WARN Mekanorimon No spare eye tile, using diffuse materials
+SUCCESS Mekanorimon (D:\Games\TimeStranger-Extract\mekanorimon.glb) - chr615, 13,122 vertices, 14,952 triangles, 48 bones, 9 actions
+SUCCESS Meramon (D:\Games\TimeStranger-Extract\meramon.glb) - chr010, 4,429 vertices, 6,700 triangles, 54 bones, 9 actions
+FAIL Merukimon (D:\Games\TimeStranger-Extract\merukimon.glb) - AssertionError: 
+SUCCESS Mervamon (D:\Games\TimeStranger-Extract\mervamon.glb) - chr181, 22,713 vertices, 29,066 triangles, 117 bones, 9 actions
+SUCCESS Metaletemon (D:\Games\TimeStranger-Extract\metaletemon.glb) - chr312, 15,882 vertices, 25,530 triangles, 57 bones, 9 actions
+SUCCESS Metalgarurumon (D:\Games\TimeStranger-Extract\metalgarurumon.glb) - chr135, 14,220 vertices, 16,686 triangles, 53 bones, 9 actions
+SUCCESS Metalgreymon (D:\Games\TimeStranger-Extract\metalgreymon.glb) - chr302, 13,930 vertices, 18,681 triangles, 73 bones, 9 actions
+SUCCESS Metalmamemon (D:\Games\TimeStranger-Extract\metalmamemon.glb) - chr413, 7,677 vertices, 8,806 triangles, 18 bones, 9 actions
+SUCCESS Metalseadramon (D:\Games\TimeStranger-Extract\metalseadramon.glb) - chr132, 21,004 vertices, 29,127 triangles, 23 bones, 9 actions
+SUCCESS Metaltyrannomon (D:\Games\TimeStranger-Extract\metaltyrannomon.glb) - chr364, 10,039 vertices, 14,390 triangles, 33 bones, 9 actions
+SUCCESS Meteormon (D:\Games\TimeStranger-Extract\meteormon.glb) - chr595, 3,206 vertices, 2,640 triangles, 26 bones, 9 actions
+SUCCESS Millenniummon (D:\Games\TimeStranger-Extract\millenniummon.glb) - chr230, 15,932 vertices, 22,364 triangles, 103 bones, 9 actions
+SUCCESS Minervamon (D:\Games\TimeStranger-Extract\minervamon.glb) - chr747, 14,184 vertices, 20,954 triangles, 89 bones, 9 actions
+WARN Minotarumon No spare eye tile, using diffuse materials
+FAIL Minotarumon (D:\Games\TimeStranger-Extract\minotarumon.glb) - AssertionError: 
+SUCCESS Miragegaogamon (D:\Games\TimeStranger-Extract\miragegaogamon.glb) - chr095, 9,115 vertices, 8,146 triangles, 28 bones, 9 actions
+SUCCESS Mistymon (D:\Games\TimeStranger-Extract\mistymon.glb) - chr602, 21,470 vertices, 27,230 triangles, 84 bones, 9 actions
+WARN Mojyamon No spare eye tile, using diffuse materials
+SUCCESS Mojyamon (D:\Games\TimeStranger-Extract\mojyamon.glb) - chr371, 8,157 vertices, 13,184 triangles, 53 bones, 9 actions
+SUCCESS Monochromon (D:\Games\TimeStranger-Extract\monochromon.glb) - chr369, 7,486 vertices, 10,650 triangles, 21 bones, 9 actions
+WARN Monodramon No spare eye tile, using diffuse materials
+SUCCESS Monodramon (D:\Games\TimeStranger-Extract\monodramon.glb) - chr458, 4,217 vertices, 6,548 triangles, 34 bones, 9 actions
+SUCCESS Monzaemon (D:\Games\TimeStranger-Extract\monzaemon.glb) - chr061, 3,591 vertices, 5,738 triangles, 18 bones, 9 actions
+SUCCESS Motimon (D:\Games\TimeStranger-Extract\motimon.glb) - chr388, 1,214 vertices, 1,882 triangles, 10 bones, 9 actions
+SUCCESS Muchomon (D:\Games\TimeStranger-Extract\muchomon.glb) - chr623, 4,577 vertices, 7,732 triangles, 37 bones, 9 actions
+SUCCESS Mudfrigimon (D:\Games\TimeStranger-Extract\mudfrigimon.glb) - chr370, 3,740 vertices, 6,446 triangles, 23 bones, 9 actions
+SUCCESS Mummymon (D:\Games\TimeStranger-Extract\mummymon.glb) - chr226, 13,259 vertices, 18,754 triangles, 78 bones, 9 actions
+WARN Mushroomon No spare eye tile, using diffuse materials
+SUCCESS Mushroomon (D:\Games\TimeStranger-Extract\mushroomon.glb) - chr607, 5,573 vertices, 7,782 triangles, 25 bones, 9 actions
+SUCCESS Musyamon (D:\Games\TimeStranger-Extract\musyamon.glb) - chr220, 12,397 vertices, 15,578 triangles, 80 bones, 9 actions
+SUCCESS Myotismon (D:\Games\TimeStranger-Extract\myotismon.glb) - chr085, 9,040 vertices, 12,517 triangles, 90 bones, 9 actions
+SUCCESS Nanimon (D:\Games\TimeStranger-Extract\nanimon.glb) - chr375, 7,747 vertices, 11,287 triangles, 24 bones, 9 actions
+SUCCESS Nefertimon (D:\Games\TimeStranger-Extract\nefertimon.glb) - chr147, 11,512 vertices, 17,070 triangles, 53 bones, 9 actions
+SUCCESS Neptunemon (D:\Games\TimeStranger-Extract\neptunemon.glb) - chr075, 12,153 vertices, 17,945 triangles, 104 bones, 9 actions
+SUCCESS Numemon (D:\Games\TimeStranger-Extract\numemon.glb) - chr070, 4,144 vertices, 6,296 triangles, 24 bones, 9 actions
+SUCCESS Nyaromon (D:\Games\TimeStranger-Extract\nyaromon.glb) - chr515, 1,772 vertices, 2,950 triangles, 8 bones, 9 actions
+SUCCESS Octomon (D:\Games\TimeStranger-Extract\octomon.glb) - chr240, 14,132 vertices, 17,500 triangles, 128 bones, 9 actions
+WARN Ogremon No spare eye tile, using diffuse materials
+SUCCESS Ogremon (D:\Games\TimeStranger-Extract\ogremon.glb) - chr394, 10,848 vertices, 15,220 triangles, 52 bones, 9 actions
+SUCCESS Okuwamon (D:\Games\TimeStranger-Extract\okuwamon.glb) - chr401, 12,032 vertices, 19,558 triangles, 35 bones, 9 actions
+SUCCESS Omnimon (D:\Games\TimeStranger-Extract\omnimon.glb) - chr088, 16,223 vertices, 18,437 triangles, 55 bones, 9 actions
+SUCCESS Omnishoutmon (D:\Games\TimeStranger-Extract\omnishoutmon.glb) - chr683, 8,880 vertices, 8,888 triangles, 27 bones, 9 actions
+SUCCESS Ophanimon (D:\Games\TimeStranger-Extract\ophanimon.glb) - chr421, 19,515 vertices, 23,853 triangles, 90 bones, 9 actions
+SUCCESS Orochimon (D:\Games\TimeStranger-Extract\orochimon.glb) - chr149, 20,333 vertices, 27,270 triangles, 102 bones, 9 actions
+WARN Otamamon No spare eye tile, using diffuse materials
+SUCCESS Otamamon (D:\Games\TimeStranger-Extract\otamamon.glb) - chr582, 3,748 vertices, 6,028 triangles, 14 bones, 9 actions
+SUCCESS Ouryumon (D:\Games\TimeStranger-Extract\ouryumon.glb) - chr193, 17,331 vertices, 20,644 triangles, 70 bones, 9 actions
+FAIL Pabumon (D:\Games\TimeStranger-Extract\pabumon.glb) - AssertionError: 
+SUCCESS Pagumon (D:\Games\TimeStranger-Extract\pagumon.glb) - chr567, 1,712 vertices, 2,798 triangles, 8 bones, 9 actions
+SUCCESS Paildramon (D:\Games\TimeStranger-Extract\paildramon.glb) - chr408, 14,177 vertices, 16,760 triangles, 35 bones, 9 actions
+SKIP Palmon (D:\Games\TimeStranger-Extract\palmon.glb) - C:\Users\maver\OneDrive\Documents\GitHub\world-of-digimon\client\palmon exists
+SUCCESS Pandamon (D:\Games\TimeStranger-Extract\pandamon.glb) - chr041, 3,726 vertices, 6,218 triangles, 20 bones, 9 actions
+SUCCESS Parallelmon (D:\Games\TimeStranger-Extract\parallelmon.glb) - chr449, 18,170 vertices, 29,712 triangles, 65 bones, 9 actions
+SUCCESS Parrotmon (D:\Games\TimeStranger-Extract\parrotmon.glb) - chr414, 15,087 vertices, 23,712 triangles, 63 bones, 9 actions
+SUCCESS Patamon (D:\Games\TimeStranger-Extract\patamon.glb) - chr096, 3,248 vertices, 3,904 triangles, 24 bones, 9 actions
+SUCCESS Peckmon (D:\Games\TimeStranger-Extract\peckmon.glb) - chr702, 12,843 vertices, 17,932 triangles, 52 bones, 9 actions
+SUCCESS Pegasusmon (D:\Games\TimeStranger-Extract\pegasusmon.glb) - chr146, 13,473 vertices, 17,204 triangles, 56 bones, 9 actions
+WARN Penmon fallback bn01 -> bind pose
+WARN Penmon fallback br01 -> bind pose
+WARN Penmon fallback ba01 -> bind pose
+WARN Penmon fallback bd01 -> bind pose
+WARN Penmon fallback bd02 -> bind pose
+WARN Penmon fallback bs01 -> bind pose
+WARN Penmon fallback bv01 -> bind pose
+SUCCESS Penmon (D:\Games\TimeStranger-Extract\penmon.glb) - chr622, 4,341 vertices, 7,288 triangles, 37 bones, 9 actions
+SUCCESS Phantomon (D:\Games\TimeStranger-Extract\phantomon.glb) - chr584, 12,531 vertices, 15,287 triangles, 41 bones, 9 actions
+SUCCESS Pharaohmon (D:\Games\TimeStranger-Extract\pharaohmon.glb) - chr227, 10,683 vertices, 14,409 triangles, 88 bones, 9 actions
+SUCCESS Phoenixmon (D:\Games\TimeStranger-Extract\phoenixmon.glb) - chr310, 10,902 vertices, 14,770 triangles, 38 bones, 9 actions
+SUCCESS Piedmon (D:\Games\TimeStranger-Extract\piedmon.glb) - chr427, 10,405 vertices, 14,423 triangles, 70 bones, 9 actions
+SUCCESS Pilevolcanomon (D:\Games\TimeStranger-Extract\pilevolcanomon.glb) - chr060, 16,821 vertices, 16,994 triangles, 68 bones, 9 actions
+SUCCESS Piximon (D:\Games\TimeStranger-Extract\piximon.glb) - chr410, 7,577 vertices, 11,092 triangles, 27 bones, 9 actions
+SUCCESS Platinumnumemon (D:\Games\TimeStranger-Extract\platinumnumemon.glb) - chr113, 15,456 vertices, 22,372 triangles, 32 bones, 9 actions
+WARN Platinumsukamon fallback bs01 -> ba01
+FAIL Platinumsukamon (D:\Games\TimeStranger-Extract\platinumsukamon.glb) - AssertionError: 
+SUCCESS Plesiomon (D:\Games\TimeStranger-Extract\plesiomon.glb) - chr450, 7,186 vertices, 10,588 triangles, 34 bones, 9 actions
+WARN Plutomon fallback bv01 -> bs01
+SUCCESS Plutomon (D:\Games\TimeStranger-Extract\plutomon.glb) - chr180, 30,374 vertices, 25,834 triangles, 152 bones, 9 actions
+FAIL Poyomon (D:\Games\TimeStranger-Extract\poyomon.glb) - AssertionError: 
+SUCCESS Princemamemon (D:\Games\TimeStranger-Extract\princemamemon.glb) - chr429, 13,081 vertices, 9,955 triangles, 30 bones, 9 actions
+SUCCESS Pukumon (D:\Games\TimeStranger-Extract\pukumon.glb) - chr196, 6,731 vertices, 9,010 triangles, 47 bones, 9 actions
+SUCCESS Pumpkinmon (D:\Games\TimeStranger-Extract\pumpkinmon.glb) - chr596, 2,708 vertices, 4,018 triangles, 23 bones, 9 actions
+SUCCESS Punimon (D:\Games\TimeStranger-Extract\punimon.glb) - chr437, 674 vertices, 1,090 triangles, 9 bones, 9 actions
+WARN Puppetmon No spare eye tile, using diffuse materials
+SUCCESS Puppetmon (D:\Games\TimeStranger-Extract\puppetmon.glb) - chr428, 12,233 vertices, 14,628 triangles, 57 bones, 9 actions
+SUCCESS Rapidmon (D:\Games\TimeStranger-Extract\rapidmon.glb) - chr722, 8,302 vertices, 10,770 triangles, 34 bones, 9 actions
+WARN Raptordramon No spare eye tile, using diffuse materials
+SUCCESS Raptordramon (D:\Games\TimeStranger-Extract\raptordramon.glb) - chr025, 18,088 vertices, 18,121 triangles, 49 bones, 9 actions
+SUCCESS Raremon (D:\Games\TimeStranger-Extract\raremon.glb) - chr590, 8,374 vertices, 13,930 triangles, 20 bones, 9 actions
+SUCCESS Ravemon (D:\Games\TimeStranger-Extract\ravemon.glb) - chr740, 8,555 vertices, 9,361 triangles, 46 bones, 9 actions
+SUCCESS Renamon (D:\Games\TimeStranger-Extract\renamon.glb) - chr391, 5,592 vertices, 8,868 triangles, 31 bones, 9 actions
+SUCCESS Reppamon (D:\Games\TimeStranger-Extract\reppamon.glb) - chr077, 6,379 vertices, 9,052 triangles, 40 bones, 9 actions
+SUCCESS Rizegreymon (D:\Games\TimeStranger-Extract\rizegreymon.glb) - chr071, 18,612 vertices, 18,818 triangles, 49 bones, 9 actions
+SKIP Rosemon (D:\Games\TimeStranger-Extract\rosemon.glb) - C:\Users\maver\OneDrive\Documents\GitHub\world-of-digimon\client\rosemon exists
+SUCCESS Rusttyrannomon (D:\Games\TimeStranger-Extract\rusttyrannomon.glb) - chr383, 37,090 vertices, 29,477 triangles, 37 bones, 9 actions
+WARN Ryudamon No spare eye tile, using diffuse materials
+SUCCESS Ryudamon (D:\Games\TimeStranger-Extract\ryudamon.glb) - chr190, 8,272 vertices, 8,304 triangles, 46 bones, 9 actions
+SUCCESS Saberleomon (D:\Games\TimeStranger-Extract\saberleomon.glb) - chr424, 16,187 vertices, 25,816 triangles, 50 bones, 9 actions
+SUCCESS Sakuyamon (D:\Games\TimeStranger-Extract\sakuyamon.glb) - chr425, 12,533 vertices, 18,642 triangles, 88 bones, 9 actions
+SUCCESS Salamon (D:\Games\TimeStranger-Extract\salamon.glb) - chr361, 2,189 vertices, 3,300 triangles, 23 bones, 9 actions
+SUCCESS Sangloupmon (D:\Games\TimeStranger-Extract\sangloupmon.glb) - chr030, 6,912 vertices, 7,616 triangles, 43 bones, 9 actions
+SUCCESS Saviorhuckmon (D:\Games\TimeStranger-Extract\saviorhuckmon.glb) - chr116, 20,502 vertices, 19,824 triangles, 50 bones, 9 actions
+SUCCESS Scorpiomon (D:\Games\TimeStranger-Extract\scorpiomon.glb) - chr605, 11,700 vertices, 16,996 triangles, 65 bones, 9 actions
+SUCCESS Seadramon (D:\Games\TimeStranger-Extract\seadramon.glb) - chr132, 5,520 vertices, 8,076 triangles, 23 bones, 9 actions
+SUCCESS Seraphimon (D:\Games\TimeStranger-Extract\seraphimon.glb) - chr315, 15,302 vertices, 18,874 triangles, 69 bones, 9 actions
+SUCCESS Shakkoumon (D:\Games\TimeStranger-Extract\shakkoumon.glb) - chr723, 10,762 vertices, 14,698 triangles, 31 bones, 9 actions
+WARN Shamamon No spare eye tile, using diffuse materials
+SUCCESS Shamamon (D:\Games\TimeStranger-Extract\shamamon.glb) - chr111, 5,268 vertices, 7,430 triangles, 33 bones, 9 actions
+SUCCESS Sharkmon (D:\Games\TimeStranger-Extract\sharkmon.glb) - chr907, 23,122 vertices, 29,898 triangles, 83 bones, 9 actions
+FAIL Shaujinmon (D:\Games\TimeStranger-Extract\shaujinmon.glb) - AssertionError: 
+SUCCESS Shellmon (D:\Games\TimeStranger-Extract\shellmon.glb) - chr368, 9,282 vertices, 14,486 triangles, 21 bones, 9 actions
+SUCCESS Shellnumemon (D:\Games\TimeStranger-Extract\shellnumemon.glb) - chr455, 2,379 vertices, 3,570 triangles, 16 bones, 9 actions
+SUCCESS Shinegreymon (D:\Games\TimeStranger-Extract\shinegreymon.glb) - chr094, 25,681 vertices, 27,531 triangles, 62 bones, 9 actions
+SUCCESS Shogungekomon (D:\Games\TimeStranger-Extract\shogungekomon.glb) - chr376, 9,703 vertices, 12,932 triangles, 34 bones, 9 actions
+SUCCESS Shoutmon (D:\Games\TimeStranger-Extract\shoutmon.glb) - chr682, 5,877 vertices, 7,534 triangles, 30 bones, 9 actions
+SUCCESS Shurimon (D:\Games\TimeStranger-Extract\shurimon.glb) - chr142, 7,801 vertices, 10,418 triangles, 55 bones, 9 actions
+SUCCESS Silphymon (D:\Games\TimeStranger-Extract\silphymon.glb) - chr720, 10,746 vertices, 16,149 triangles, 50 bones, 9 actions
+FAIL Sirenmon (D:\Games\TimeStranger-Extract\sirenmon.glb) - AssertionError: 
+SUCCESS Skullbaluchimon (D:\Games\TimeStranger-Extract\skullbaluchimon.glb) - chr239, 13,919 vertices, 19,861 triangles, 47 bones, 9 actions
+SUCCESS Skullgreymon (D:\Games\TimeStranger-Extract\skullgreymon.glb) - chr404, 5,855 vertices, 8,042 triangles, 46 bones, 9 actions
+SUCCESS Skullmammothmon (D:\Games\TimeStranger-Extract\skullmammothmon.glb) - chr461, 19,341 vertices, 29,868 triangles, 32 bones, 9 actions
+SUCCESS Skullmeramon (D:\Games\TimeStranger-Extract\skullmeramon.glb) - chr406, 17,598 vertices, 20,567 triangles, 68 bones, 9 actions
+SUCCESS Skullsatamon (D:\Games\TimeStranger-Extract\skullsatamon.glb) - chr006, 15,099 vertices, 17,951 triangles, 89 bones, 9 actions
+SUCCESS Skullseadramon (D:\Games\TimeStranger-Extract\skullseadramon.glb) - chr908, 19,694 vertices, 25,284 triangles, 79 bones, 9 actions
+SUCCESS Slashangemon (D:\Games\TimeStranger-Extract\slashangemon.glb) - chr614, 19,814 vertices, 22,068 triangles, 52 bones, 9 actions
+SUCCESS Slayerdramon (D:\Games\TimeStranger-Extract\slayerdramon.glb) - chr213, 24,201 vertices, 25,927 triangles, 79 bones, 9 actions
+SUCCESS Snimon (D:\Games\TimeStranger-Extract\snimon.glb) - chr597, 11,459 vertices, 16,356 triangles, 34 bones, 9 actions
+SUCCESS Snowgoblimon (D:\Games\TimeStranger-Extract\snowgoblimon.glb) - chr111, 4,930 vertices, 7,289 triangles, 33 bones, 9 actions
+WARN Solarmon fallback bn01 -> bind pose
+WARN Solarmon fallback br01 -> bind pose
+WARN Solarmon fallback ba01 -> bind pose
+WARN Solarmon fallback bd01 -> bind pose
+WARN Solarmon fallback bd02 -> bind pose
+WARN Solarmon fallback bs01 -> bind pose
+WARN Solarmon fallback bv01 -> bind pose
+WARN Solarmon No spare eye tile, using diffuse materials
+SUCCESS Solarmon (D:\Games\TimeStranger-Extract\solarmon.glb) - chr728, 3,130 vertices, 3,194 triangles, 10 bones, 9 actions
+SUCCESS Sorcermon (D:\Games\TimeStranger-Extract\sorcermon.glb) - chr377, 9,794 vertices, 14,090 triangles, 63 bones, 9 actions
+SUCCESS Starmon (D:\Games\TimeStranger-Extract\starmon.glb) - chr014, 11,607 vertices, 12,232 triangles, 25 bones, 9 actions
+SUCCESS Stingmon (D:\Games\TimeStranger-Extract\stingmon.glb) - chr091, 9,092 vertices, 10,578 triangles, 35 bones, 9 actions
+SUCCESS Strikedramon (D:\Games\TimeStranger-Extract\strikedramon.glb) - chr016, 18,520 vertices, 21,661 triangles, 48 bones, 9 actions
+WARN Submarimon No spare eye tile, using diffuse materials
+SUCCESS Submarimon (D:\Games\TimeStranger-Extract\submarimon.glb) - chr145, 5,467 vertices, 8,442 triangles, 23 bones, 9 actions
+WARN Sukamon fallback bs01 -> ba01
+WARN Sukamon No spare eye tile, using diffuse materials
+FAIL Sukamon (D:\Games\TimeStranger-Extract\sukamon.glb) - AssertionError: 
+SUCCESS Sunflowmon (D:\Games\TimeStranger-Extract\sunflowmon.glb) - chr058, 2,398 vertices, 3,356 triangles, 26 bones, 9 actions
+SUCCESS Superstarmon (D:\Games\TimeStranger-Extract\superstarmon.glb) - chr079, 7,887 vertices, 10,036 triangles, 29 bones, 9 actions
+SUCCESS Susanomon (D:\Games\TimeStranger-Extract\susanomon.glb) - chr104, 20,043 vertices, 22,179 triangles, 66 bones, 9 actions
+FAIL Syakomon (D:\Games\TimeStranger-Extract\syakomon.glb) - AssertionError: 
+SUCCESS Tanemon (D:\Games\TimeStranger-Extract\tanemon.glb) - chr512, 1,826 vertices, 2,552 triangles, 11 bones, 9 actions
+SUCCESS Tankdramon (D:\Games\TimeStranger-Extract\tankdramon.glb) - chr770, 11,207 vertices, 11,974 triangles, 52 bones, 9 actions
+SUCCESS Tankmon (D:\Games\TimeStranger-Extract\tankmon.glb) - chr621, 6,868 vertices, 7,608 triangles, 18 bones, 9 actions
+SUCCESS Taomon (D:\Games\TimeStranger-Extract\taomon.glb) - chr405, 9,290 vertices, 13,556 triangles, 44 bones, 9 actions
+SUCCESS Tapirmon (D:\Games\TimeStranger-Extract\tapirmon.glb) - chr231, 5,065 vertices, 8,046 triangles, 58 bones, 9 actions
+SUCCESS Tentomon (D:\Games\TimeStranger-Extract\tentomon.glb) - chr303, 5,421 vertices, 7,742 triangles, 35 bones, 9 actions
+WARN Terriermon No spare eye tile, using diffuse materials
+SUCCESS Terriermon (D:\Games\TimeStranger-Extract\terriermon.glb) - chr701, 4,515 vertices, 6,118 triangles, 33 bones, 9 actions
+SUCCESS Tigervespamon (D:\Games\TimeStranger-Extract\tigervespamon.glb) - chr745, 17,506 vertices, 19,954 triangles, 38 bones, 9 actions
+SUCCESS Titamon (D:\Games\TimeStranger-Extract\titamon.glb) - chr440, 19,492 vertices, 25,758 triangles, 95 bones, 9 actions
+SKIP Togemon (D:\Games\TimeStranger-Extract\togemon.glb) - C:\Users\maver\OneDrive\Documents\GitHub\world-of-digimon\client\togemon exists
+SUCCESS Tokomon (D:\Games\TimeStranger-Extract\tokomon.glb) - chr325, 2,426 vertices, 3,364 triangles, 13 bones, 9 actions
+SUCCESS Toyagumon (D:\Games\TimeStranger-Extract\toyagumon.glb) - chr708, 8,900 vertices, 11,326 triangles, 21 bones, 9 actions
+SUCCESS Triceramon (D:\Games\TimeStranger-Extract\triceramon.glb) - chr033, 5,384 vertices, 8,452 triangles, 51 bones, 9 actions
+SUCCESS Tsumemon (D:\Games\TimeStranger-Extract\tsumemon.glb) - chr631, 1,029 vertices, 1,548 triangles, 17 bones, 9 actions
+SUCCESS Tsunomon (D:\Games\TimeStranger-Extract\tsunomon.glb) - chr438, 756 vertices, 1,002 triangles, 5 bones, 9 actions
+WARN Turuiemon No spare eye tile, using diffuse materials
+SUCCESS Turuiemon (D:\Games\TimeStranger-Extract\turuiemon.glb) - chr102, 7,011 vertices, 9,984 triangles, 48 bones, 9 actions
+SUCCESS Tuskmon (D:\Games\TimeStranger-Extract\tuskmon.glb) - chr598, 9,418 vertices, 15,966 triangles, 42 bones, 9 actions
+WARN Tyrannomon No spare eye tile, using diffuse materials
+SUCCESS Tyrannomon (D:\Games\TimeStranger-Extract\tyrannomon.glb) - chr363, 3,653 vertices, 5,010 triangles, 29 bones, 9 actions
+SUCCESS Tyrantkabuterimon (D:\Games\TimeStranger-Extract\tyrantkabuterimon.glb) - chr128, 12,115 vertices, 14,696 triangles, 85 bones, 9 actions
+FAIL Ulforceveedramon (D:\Games\TimeStranger-Extract\ulforceveedramon.glb) - AssertionError: 
+FAIL Ultimatebrachiomon (D:\Games\TimeStranger-Extract\ultimatebrachiomon.glb) - AssertionError: 
+SUCCESS Unimon (D:\Games\TimeStranger-Extract\unimon.glb) - chr548, 10,256 vertices, 13,304 triangles, 42 bones, 9 actions
+SUCCESS Vademon (D:\Games\TimeStranger-Extract\vademon.glb) - chr411, 2,024 vertices, 2,930 triangles, 34 bones, 9 actions
+SUCCESS Valkyrimon (D:\Games\TimeStranger-Extract\valkyrimon.glb) - chr773, 26,473 vertices, 29,249 triangles, 95 bones, 9 actions
+SUCCESS Varodurumon (D:\Games\TimeStranger-Extract\varodurumon.glb) - chr117, 13,749 vertices, 20,088 triangles, 72 bones, 9 actions
+SUCCESS Veedramon (D:\Games\TimeStranger-Extract\veedramon.glb) - chr397, 4,422 vertices, 6,836 triangles, 32 bones, 9 actions
+SUCCESS Veemon (D:\Games\TimeStranger-Extract\veemon.glb) - chr114, 3,215 vertices, 4,318 triangles, 51 bones, 9 actions
+SUCCESS Vegiemon (D:\Games\TimeStranger-Extract\vegiemon.glb) - chr314, 1,517 vertices, 1,962 triangles, 22 bones, 9 actions
+SUCCESS Venommyotismon (D:\Games\TimeStranger-Extract\venommyotismon.glb) - chr600, 24,431 vertices, 29,895 triangles, 83 bones, 9 actions
+FAIL Venusmon (D:\Games\TimeStranger-Extract\venusmon.glb) - AssertionError: 
+SUCCESS Vikemon (D:\Games\TimeStranger-Extract\vikemon.glb) - chr346, 13,283 vertices, 18,034 triangles, 58 bones, 9 actions
+SUCCESS Volcanomon (D:\Games\TimeStranger-Extract\volcanomon.glb) - chr059, 9,478 vertices, 11,537 triangles, 56 bones, 9 actions
+SUCCESS Vulcanusmon (D:\Games\TimeStranger-Extract\vulcanusmon.glb) - chr178, 29,213 vertices, 33,723 triangles, 104 bones, 9 actions
+WARN Wanyamon No spare eye tile, using diffuse materials
+SUCCESS Wanyamon (D:\Games\TimeStranger-Extract\wanyamon.glb) - chr321, 2,448 vertices, 3,076 triangles, 9 bones, 9 actions
+SUCCESS Wargreymon (D:\Games\TimeStranger-Extract\wargreymon.glb) - chr027, 20,116 vertices, 28,635 triangles, 32 bones, 9 actions
+SUCCESS Wargrowlmon (D:\Games\TimeStranger-Extract\wargrowlmon.glb) - chr134, 13,730 vertices, 17,498 triangles, 39 bones, 9 actions
+SUCCESS Waruseadramon (D:\Games\TimeStranger-Extract\waruseadramon.glb) - chr132, 10,273 vertices, 15,660 triangles, 25 bones, 9 actions
+SUCCESS Waspmon (D:\Games\TimeStranger-Extract\waspmon.glb) - chr454, 11,055 vertices, 9,768 triangles, 27 bones, 9 actions
+SUCCESS Wendigomon (D:\Games\TimeStranger-Extract\wendigomon.glb) - chr100, 8,818 vertices, 12,689 triangles, 59 bones, 9 actions
+WARN Weregarurumon No spare eye tile, using diffuse materials
+SUCCESS Weregarurumon (D:\Games\TimeStranger-Extract\weregarurumon.glb) - chr140, 14,163 vertices, 17,850 triangles, 54 bones, 9 actions
+SUCCESS Whamon (D:\Games\TimeStranger-Extract\whamon.glb) - chr021, 7,686 vertices, 13,570 triangles, 29 bones, 9 actions
+SUCCESS Wingdramon (D:\Games\TimeStranger-Extract\wingdramon.glb) - chr210, 8,450 vertices, 12,289 triangles, 57 bones, 9 actions
+SUCCESS Wisemon (D:\Games\TimeStranger-Extract\wisemon.glb) - chr726, 8,462 vertices, 12,926 triangles, 47 bones, 9 actions
+SUCCESS Witchmon (D:\Games\TimeStranger-Extract\witchmon.glb) - chr601, 13,797 vertices, 20,104 triangles, 113 bones, 9 actions
+WARN Wizardmon No spare eye tile, using diffuse materials
+SUCCESS Wizardmon (D:\Games\TimeStranger-Extract\wizardmon.glb) - chr377, 9,714 vertices, 14,572 triangles, 63 bones, 9 actions
+SUCCESS Woodmon (D:\Games\TimeStranger-Extract\woodmon.glb) - chr393, 3,148 vertices, 4,490 triangles, 33 bones, 9 actions
+SUCCESS Wormmon (D:\Games\TimeStranger-Extract\wormmon.glb) - chr392, 2,775 vertices, 4,052 triangles, 29 bones, 9 actions
+SUCCESS Yokomon (D:\Games\TimeStranger-Extract\yokomon.glb) - chr510, 3,841 vertices, 6,213 triangles, 8 bones, 9 actions
+SUCCESS Zanbamon (D:\Games\TimeStranger-Extract\zanbamon.glb) - chr225, 23,644 vertices, 28,049 triangles, 118 bones, 9 actions
+SUCCESS Zombieplutomon (D:\Games\TimeStranger-Extract\zombieplutomon.glb) - chr916, 24,338 vertices, 30,018 triangles, 158 bones, 9 actions
+SUCCESS Zubaeagermon (D:\Games\TimeStranger-Extract\zubaeagermon.glb) - chr698, 6,890 vertices, 8,760 triangles, 41 bones, 9 actions
+SUCCESS Zubamon (D:\Games\TimeStranger-Extract\zubamon.glb) - chr697, 8,713 vertices, 8,726 triangles, 43 bones, 9 actions
+SUCCESS Zudomon (D:\Games\TimeStranger-Extract\zudomon.glb) - chr345, 10,180 vertices, 13,980 triangles, 34 bones, 9 actions
+Converted 389, skipped 6, failed 24.
