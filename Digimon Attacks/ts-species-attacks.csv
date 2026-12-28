@@ -1,0 +1,592 @@
+species,signature_id,signature_en,learn1_id,learn1_en,learn1_level,learn2_id,learn2_en,learn2_level
+Ex-Tyranomon,20011,Pretty Attack,30292,Nightmare II,30,30182,Awesome Quake II,40
+Lunamon,20021,Tearing Shot,0,,0,0,,1
+Lekismon,20031,Moon Night Bomb,30112,Frozen Bullet II,25,0,,1
+Crescemon,20041,Lunatic Dance,31012,X-Heal,30,32091,Magic Field,40
+Golemon,20051,Crimson Curse,32081,Guard Field,25,0,,1
+Skullsatamon,20061,Nail Bone,30302,Hell Crusher II,30,32231,Speed Break,40
+Hagurumon,20091,Cog Crusher,0,,0,0,,1
+Meramon,20101,Burning Fist,30022,Burst Flame II,25,0,,1
+Airdramon,20111,Spinning Needle,32141,Guard Bind,25,0,,1
+Garurumon,20121,Fox Fire,32121,Critical Field,25,0,,1
+Bakemon,20131,Death Charm,33011,Venom Trap,25,0,,1
+Starmon,20141,Meteor Shower,34011,Hate Charge,25,0,,1
+Aquilamon,20151,Glide Horn,30312,Heavy Strike II,25,0,,1
+Strikedramon,20161,Fang Strike,30242,Full Metal Pile II,25,0,,1
+Minotaurmon,20171,Darkside Quake,30185,Stone Cleave II,25,0,,1
+Dorugoramon,20191,Brave Metal,32071,Attack Field,35,30333,Void Ray III,45
+Tyumon,20201,Cheese Bomb,0,,0,0,,1
+Whamon,20211,Tidal Wave,32201,Guard Break,30,30102,Icicle Edge II,40
+Dinobeemon,20231,Hell Masquerade,30092,Rune Forest II,30,32111,Speed Field,40
+Marineangemon,20241,Ocean Love,31032,X-Revive,35,30263,Holy Light III,45
+Raptordramon,20251,Ambush Crunch,32121,Critical Field,25,0,,1
+Grademon,20261,Cross Blade,32061,Critical Charge,30,34021,Acceleration Boost,40
+Wargreymon,20271,Terra Force,32071,Attack Field,35,30253,Saint Knuckle III,45
+Bigmamemon,20281,Big Smiley Bomber,30022,Burst Flame II,30,34011,Hate Charge,40
+Sangloupmon,20301,Sticker Blade,30292,Nightmare II,25,0,,1
+Matadrmon,20311,Earth-Shattering Stomp,32061,Critical Charge,30,33041,Idle Bubble,40
+Granddracumon,20321,Crystal Revolution,30303,Hell Crusher III,35,31032,X-Revive,45
+Triceramon,20331,Tri-Horn Attack,30182,Awesome Quake II,30,30313,Heavy Strike III,40
+Lilithmon,20341,Phantom Pain,30293,Nightmare III,35,31061,Restore,45
+Beelzebumon,20351,Double Impact,30033,Magma Fall III,35,32121,Critical Field,45
+Barbamon,20361,Pandemonium Lost,33061,Character Reversal,35,30333,Void Ray III,45
+Leviamon,20371,Biting Crush,30063,Ocean Wave III,35,30123,Lethal Blizzard III,45
+Demon,20381,Flame Inferno,33011,Venom Trap,35,30283,Shadow Fang III,45
+Lucemon_Fm,20391,Dead or Alive,31061,Restore,30,31022,X-Aura,40
+Belphemon_Rm,20401,Gift of Darkness,30033,Magma Fall III,35,30313,Heavy Strike III,45
+Pandamon,20411,Animal Nail,32111,Speed Field,30,32061,Critical Charge,40
+Funbeemon,20421,Gear Stinger,0,,0,0,,1
+Blacktailmon,20431,Lightning Paw,34031,Spell Boost,25,0,,1
+Catchmamemon,20441,Miracle Bomb activated!,30232,Thruster Metal II,30,32041,Mental Charge,40
+Chronomon,20451,Holy Flare,34061,Magic Reflect,35,30273,Shine Burst III,45
+Chronomon_Destroy,20461,Holy Flare,30113,Frozen Bullet III,35,30306,Soul Fear III,45
+Megidramon,20471,Megiddo Flame,30223,Crush Blade III,35,32071,Attack Field,45
+Goddramon,20481,God Flame,30193,Wind Claw III,35,31061,Restore,45
+Bancholeomon,20491,Flashy Boss Punch,32111,Speed Field,35,34081,Status Barrier,45
+Agumon,20501,Pepper Breath,0,,0,0,,1
+Gawappamon,20511,DJ Shooter,33051,Texture Blow,25,0,,1
+Kamemon,20521,Pointer Arrow,0,,0,0,,1
+Kudamon,20531,Blinding Ray,0,,0,0,,1
+Geogreymon,20541,Mega Burst,34011,Hate Charge,25,0,,1
+Gaomon,20551,Double Backhand,0,,0,0,,1
+Lalamon,20561,Seed Blast,0,,0,0,,1
+Rosemon,20571,Thorn Whip,34051,Attack Reflect,35,30323,Power Energy III,45
+Sunflowmon,20581,Sunshine Beam,30262,Holy Light II,25,0,,1
+Volcamon,20591,Big Bang Voice,34071,Curse Barrier,30,30012,Wolkenapalm II,40
+Pilevolcamon,20601,Volcanic Driver,32061,Critical Charge,35,34021,Acceleration Boost,45
+Monzaemon,20611,Hearts Attack,34011,Hate Charge,30,31032,X-Revive,40
+Gaogamon,20681,Spiral Blow,32111,Speed Field,25,0,,1
+Platinumnumemon,20691,Platinum Excrement,30233,Thruster Metal III,35,32191,Attack Break,45
+Numemon,20701,Poop Toss,34041,Reset Body,25,0,,1
+Rizegreymon,20711,Trident Revolver,30222,Crush Blade II,30,30023,Burst Flame III,40
+Leomon,20721,Fist of the Beast King,30312,Heavy Strike II,25,0,,1
+Lilamon,20731,Lila Shower,31042,Normalize,30,30262,Holy Light II,40
+Machgaogamon,20741,Winning Knuckle,30222,Crush Blade II,30,34081,Status Barrier,40
+Neptunemon,20751,Vortex Penetration,32091,Magic Field,35,30153,Thunder Fall III,45
+Shawujinmon,20761,Kouyoujou: Hydro Descent,32081,Guard Field,30,33061,Character Reversal,40
+Reppamon,20771,Rolling Tackle,34071,Curse Barrier,25,0,,1
+Growmon,20781,Exhaust Flame,33031,Ripping Net,25,0,,1
+Superstarmon,20791,Haley Storm,30272,Shine Burst II,30,32071,Attack Field,40
+Mercurymon,20801,Thousand Fists,30163,Comet Hammer III,35,32071,Attack Field,45
+Impmon,20811,Summon,0,,0,0,,1
+Hippogriffomon,20821,Heat Wave,31041,Meditator,30,30202,Sonic Shot II,40
+Griffomon,20831,Supersonic Voice,30313,Heavy Strike III,35,32231,Speed Break,45
+Tyilinmon,20841,Wind Cutter Sword,31051,Dispel,30,31012,X-Heal,40
+Vamdemon,20851,Night Raid,33011,Venom Trap,30,34061,Magic Reflect,40
+Sleipmon,20861,Bifrost,30273,Shine Burst III,35,30123,Lethal Blizzard III,45
+Angemon,20871,Heaven's Knuckle,31041,Meditator,25,0,,1
+Omegamon,20881,Transcendent Sword,32111,Speed Field,35,31061,Restore,45
+Guilmon,20901,Rock Breaker,0,,0,0,,1
+Stingmon,20911,Spiking Strike,30092,Rune Forest II,25,0,,1
+Tailmon,20921,Lightning Paw,31031,Revive,25,0,,1
+Devimon,20931,Death Claw,32221,Mental Break,25,0,,1
+Shinegreymon,20941,GeoGrey Sword,30253,Saint Knuckle III,35,30163,Comet Hammer III,45
+Miragegaogamon,20951,Full Moon Blaster,30213,Gale Storm III,35,34071,Curse Barrier,45
+Patamon,20961,Air Shot,0,,0,0,,1
+Picodevimon,20971,Demi Darts,0,,0,0,,1
+Jumbogamemon,20981,Megaton Hydro Laser,32081,Guard Field,35,34061,Magic Reflect,45
+Wendimon,21001,Howling Destroyer,33031,Ripping Net,25,0,,1
+Holyangemon,21011,Heaven's Gate,31021,Aura,30,34051,Attack Reflect,40
+Turuiemon,21021,Gauntlet Claw,34021,Acceleration Boost,25,0,,1
+Ganimon,21031,Scissors Execution,0,,0,0,,1
+Susanoomon,21041,Ama no Habakiri,30023,Burst Flame III,35,32091,Magic Field,45
+Dukemon_Cm,21051,Quo Vadis,30013,Wolkenapalm III,35,30233,Thruster Metal III,45
+Armagemon,21061,Ultimate Flare,32191,Attack Break,35,32211,Magic Break,45
+Ladydevimon,21071,Darkness Wave,32031,Magic Charge,30,34031,Spell Boost,40
+Goburimon,21111,Goblin Strike,0,,0,0,,1
+Dorumon,21121,Metal Cannon,0,,0,0,,1
+Goldnumemon,21131,Goldurian Rush,30252,Saint Knuckle II,25,0,,1
+V-Mon,21141,Veemon Headbutt,0,,0,0,,1
+Baohuckmon,21151,Fif Cross,30242,Full Metal Pile II,25,0,,1
+Saviorhuckmon,21161,Trident Saber,32011,Attack Charge,30,30333,Void Ray III,40
+Valdurmon,21171,Aurora Undulation,34051,Attack Reflect,35,34031,Spell Boost,45
+Chaosmonvaldurarm,21181,Bancho Blade,31061,Restore,35,31012,X-Heal,45
+Dukemon,21261,Lightning Joust,30223,Crush Blade III,35,34081,Status Barrier,45
+Kingetemon,21272,,33031,Ripping Net,35,30283,Shadow Fang III,45
+Tyrantkabuterimon,21281,Shine of Bee,32201,Guard Break,35,30093,Rune Forest III,45
+Dagomon,21291,Forbidden Trident,33011,Venom Trap,30,30062,Ocean Wave II,40
+Coelamon,21301,Fossil Bite,32081,Guard Field,25,0,,1
+Megaseadramon,21321,Lightning Javelin,32031,Magic Charge,30,30052,Hydro Water II,40
+Waruseadramon,21331,Darkstrom,30052,Hydro Water II,30,33031,Ripping Net,40
+Megagrowlmon,21341,Atomic Blaster,30332,Void Ray II,30,30013,Wolkenapalm III,40
+Metalgarurumon,21351,Ice Wolf Claw,30223,Crush Blade III,35,34021,Acceleration Boost,45
+Coronamon,21361,Corona Flame,0,,0,0,,1
+Firamon,21371,Flame Dive,30272,Shine Burst II,25,0,,1
+Flaremon,21381,Crimson Wave of the Beast King,30312,Heavy Strike II,30,30332,Void Ray II,40
+Lighdramon,21391,Lightning Blade,30152,Thunder Fall II,30,34051,Attack Reflect,40
+Weregarurumon,21401,Wolf Claw,30182,Awesome Quake II,30,34011,Hate Charge,40
+Holsmon,21411,Tempest Wing,31031,Revive,30,31022,X-Aura,40
+Shurimon,21421,,30092,Rune Forest II,30,33061,Character Reversal,40
+Digmon,21441,Gold Rush,30182,Awesome Quake II,30,34061,Magic Reflect,40
+Sabmarimon,21451,Oxygen Homing,34041,Reset Body,30,34021,Acceleration Boost,40
+Pegasmon,21461,Silver Blaze,32201,Guard Break,30,31031,Revive,40
+Nefertimon,21471,Rosetta Stone,30262,Holy Light II,30,34091,Safety Guard,40
+Angewomon,21481,Celestial Arrow,31042,Normalize,30,30272,Shine Burst II,40
+Orochimon,21491,Ame no Murakumo,33011,Venom Trap,30,32151,Magic Bind,40
+Chaosdukemon,21501,Demonic Disaster,30233,Thruster Metal III,35,34071,Curse Barrier,45
+Gabumon,21511,Blue Blaster,0,,0,0,,1
+Ranamon,21621,Rain Stream,32031,Magic Charge,30,33011,Venom Trap,40
+Calamaramon,21631,Titanic Charge,30313,Heavy Strike III,30,30062,Ocean Wave II,40
+Jupitermon,21682,Wide Plasment,30273,Shine Burst III,35,30133,Nanomachine Break III,45
+Jupitermon_Wrathmode,21691,Keraunos Divide,30273,Shine Burst III,35,30133,Nanomachine Break III,45
+Junomon,21701,Needle Hive,34021,Acceleration Boost,35,30273,Shine Burst III,45
+Junomon_Hystericmode,21711,Welcome Demise,34021,Acceleration Boost,35,30273,Shine Burst III,45
+Venusmon,21721,Peace Fantasia,31061,Restore,35,31032,X-Revive,45
+Apollomon,21731,Sol Blaster,30273,Shine Burst III,35,32071,Attack Field,45
+Marsmon,21741,Corona Sanctions,30313,Heavy Strike III,35,33041,Idle Bubble,45
+Ceresmon,21761,Island Freefall,31061,Restore,35,31032,X-Revive,45
+Bluemeramon,21771,Cold Flame,32131,Attack Bind,30,32071,Attack Field,40
+Vulcanusmon,21781,Appropriate Works,33061,Character Reversal,35,34021,Acceleration Boost,45
+Bacchusmon,21791,Cook of the Abyss,33061,Character Reversal,35,34011,Hate Charge,45
+Plutomon,21801,Hell's Gate,30013,Wolkenapalm III,35,32241,Critical Break,45
+Mervamon,21812,Madness Merry-Go-Round DX,30283,Shadow Fang III,35,34041,Reset Body,45
+Aegiomon,21832,Attract Echo,30142,Shock Plasma II,20,30152,Thunder Fall II,30
+Aegiochusmon,21841,Bolt Break Knockdown,34071,Curse Barrier,30,30312,Heavy Strike II,40
+Aegiochusmon_Dark,21851,Triangler,34071,Curse Barrier,30,30312,Heavy Strike II,40
+Aegiochusmon_Holly,21861,Lightning Shower,34071,Curse Barrier,30,30312,Heavy Strike II,40
+Aegiochusmon_Blue,21871,Powered Ignition,34071,Curse Barrier,30,30312,Heavy Strike II,40
+Aegiochusmon_Green,21881,Bramble Bite,34071,Curse Barrier,30,30312,Heavy Strike II,40
+Ceresmon_Medium,21891,Famis,31061,Restore,35,31032,X-Revive,45
+Ryudamon,21901,Iai Blade,0,,0,0,,0
+Ginryumon,21911,Metal Armor Blade,32121,Critical Field,25,0,,0
+Hisyaryumon,21921,Legendary Dragon Blade,30312,Heavy Strike II,30,30232,Thruster Metal II,40
+Ouryumon,21931,Eiseiryuojin,34021,Acceleration Boost,35,32081,Guard Field,45
+Gundramon,21941,Gewalt Schwärmer,30013,Wolkenapalm III,35,30153,Thunder Fall III,45
+Beelstarmon,21951,Fly Bullet,30033,Magma Fall III,35,32121,Critical Field,45
+Pukumon,21961,Needle Squall,33011,Venom Trap,35,32081,Guard Field,45
+Crossmon,21971,Kaiser Phoenix,32101,Mental Field,35,30323,Power Energy III,45
+Locomon,21981,Wheel Grinder,30332,Void Ray II,30,34071,Curse Barrier,40
+Archnemon,21991,Spider Thread,30282,Shadow Fang II,30,34041,Reset Body,40
+Dracomon,22081,Baby Breath,0,,0,0,,0
+Coredramon_Gr,22091,Green Flare Breath,33061,Character Reversal,25,0,,0
+Wingdramon,22101,Blaze Sonic Breath,30032,Magma Fall II,30,30192,Wind Claw II,40
+Groundramon,22111,Scrapless Claw,32081,Guard Field,30,30032,Magma Fall II,40
+Slayerdramon,22131,Tenryu Slash,30213,Gale Storm III,35,30333,Void Ray III,45
+Breakdramon,22141,Destroyed Rush,32081,Guard Field,35,30133,Nanomachine Break III,45
+Examon,22151,Pendragon's Glory,30313,Heavy Strike III,35,32121,Critical Field,45
+Darksuperstarmon,22171,Dark Explosion,34091,Safety Guard,30,30312,Heavy Strike II,40
+Coredramon_Bl,22181,Blue Flare Breath,33061,Character Reversal,25,0,,0
+Kotemon,22191,Hothead,0,,0,0,,0
+Musyamon,22201,Kirisute Gomen,32061,Critical Charge,25,0,,0
+Dobermon,22221,Grau Lärm,33031,Ripping Net,25,0,,0
+Cerberumon,22231,Mad Dog Fire,32181,Critical Bind,30,32011,Attack Charge,40
+Cerberumon_Werewolfmode,22241,Inferno Divide,30172,Gaia Blaster II,30,30291,Nightmare I,40
+Zanbamon,22251,Vorpal Blade,30313,Heavy Strike III,35,30223,Crush Blade III,45
+Mummymon,22261,Snake Bandage,31031,Revive,30,30302,Hell Crusher II,40
+Pharaohmon,22271,Necromist,30173,Gaia Blaster III,35,32101,Mental Field,45
+Deltamon,22281,Triple Forces,34011,Hate Charge,25,0,,1
+Chimairamon,22291,Heat Viper,30252,Saint Knuckle II,30,30282,Shadow Fang II,40
+Millenniumon,22301,Time Unlimited,30013,Wolkenapalm III,35,30293,Nightmare III,45
+Bakumon,22311,Nightmare Syndrome,0,,0,0,,1
+Sirenmon,22321,Symphony No. 1,30262,Holy Light II,30,31012,X-Heal,40
+Belialvamdemon,22331,Pandemonium Flame,32201,Guard Break,35,33051,Texture Blow,45
+Bearmon,22341,Bear Fist,0,,0,0,,0
+Gryzmon,22351,Maul Attack,30172,Gaia Blaster II,25,0,,0
+Astamon,22371,Mad Dog Fire,30012,Wolkenapalm II,30,30313,Heavy Strike III,40
+Skullbaluchimon,22391,Grave Bone,33021,Panic Wisp,30,30182,Awesome Quake II,40
+Octmon,22401,Spurting Ink,30332,Void Ray II,25,0,,1
+Choromon,22411,Jamming Powder,0,,1,0,,1
+Capromon,22421,Howling Hertz,0,,1,0,,1
+Megadramon,23011,Eradication Attack,30222,Crush Blade II,30,30152,Thunder Fall II,40
+Metalgreymon,23021,Giga Destroyer,30032,Magma Fall II,30,32121,Critical Field,40
+Tentomon,23031,Super Shocker,0,,0,0,,1
+Kabuterimon,23041,Electro Shocker,33061,Character Reversal,25,0,,1
+Atlurkabuterimon,23051,Horn Buster,30152,Thunder Fall II,30,30313,Heavy Strike III,40
+Herculeskabuterimon,23061,Giga Blaster,32031,Magic Charge,35,30333,Void Ray III,45
+Piyomon,23071,Spiral Twister,0,,0,0,,1
+Birdramon,23081,Meteor Wing,31031,Revive,25,0,,1
+Garudamon,23091,Shadow Wing,30212,Gale Storm II,30,30013,Wolkenapalm III,40
+Hououmon,23101,Starlight Explosion,31012,X-Heal,35,30263,Holy Light III,45
+Etemon,23111,Love Serenade,30182,Awesome Quake II,30,34011,Hate Charge,40
+Metaletemon,23122,,33061,Character Reversal,35,33021,Panic Wisp,45
+Sukamon,23131,Poop,34071,Curse Barrier,25,0,,1
+Vegimon,23141,Super Stinky Jet,32021,Guard Charge,25,0,,1
+Seraphimon,23151,Strike of the Seven Stars,31012,X-Heal,35,31061,Restore,45
+Dodomon,23161,Little Iron Beads,0,,1,0,,1
+Botamon,23171,Acid Bubbles,0,,1,0,,1
+Poyomon,23201,Acid Bubbles,0,,1,0,,1
+Wanyamon,23211,Smile Fang,0,,1,0,,1
+Koromon,23221,Bubbles,0,,1,0,,1
+Tokomon,23251,Bite,0,,1,0,,1
+Greymon,23261,Mega Flame,30032,Magma Fall II,25,0,,1
+Apoclymon,23281,Darkness-Zone,32081,Guard Field,35,30143,Shock Plasma III,45
+Ancientwisetmon,23381,Laplace's Demon,30243,Full Metal Pile III,35,30233,Thruster Metal III,45
+Guardromon,23411,Destruction Grenade,34021,Acceleration Boost,25,0,,1
+Andromon,23421,Spiral Sword,30232,Thruster Metal II,30,32061,Critical Charge,40
+Gomamon,23431,Marching Fishes,0,,0,0,,1
+Ikkakumon,23441,Harpoon Torpedo,30052,Hydro Water II,25,0,,1
+Zudomon,23451,Vulcan's Hammer,30052,Hydro Water II,30,30062,Ocean Wave II,40
+Vikemon,23461,Arctic Blizzard,30313,Heavy Strike III,35,34071,Curse Barrier,45
+Seadramon,23471,Ice Blast,33041,Idle Bubble,25,0,,1
+Palmon,23481,Poison Ivy,0,,0,0,,1
+Togemon,23491,Needle Spray,31041,Meditator,25,0,,1
+Lillymon,23591,Flower Cannon,31041,Meditator,30,31031,Revive,40
+Plotmon,23611,Puppy Howl,0,,0,0,,1
+Tyrannomon,23631,Fire Breath,32201,Guard Break,25,0,,1
+Metaltyrannomon,23641,Nuclear Laser,32021,Guard Charge,30,30312,Heavy Strike II,40
+Xv-Mon,23651,Vee Laser,31051,Dispel,25,0,,1
+Kuwagamon,23671,Scissor Claw,33061,Character Reversal,25,0,,1
+Shellmon,23681,Hydro Blaster,30062,Ocean Wave II,25,0,,1
+Monochromon,23691,Volcanic Strike,30312,Heavy Strike II,25,0,,1
+Yukidarumon,23701,Sub-zero Ice Punch,34031,Spell Boost,25,0,,1
+Mojyamon,23711,Icicle Rod,32241,Critical Break,25,0,,1
+Centalmon,23721,Hunting Cannon,32061,Critical Charge,25,0,,1
+Drimogemon,23731,Drill Spin,30182,Awesome Quake II,25,0,,1
+Digitamamon,23741,Nightmare Syndrome,33061,Character Reversal,30,34081,Status Barrier,40
+Nanimon,23751,Poop Dunk,33021,Panic Wisp,25,0,,1
+Tonosamagekomon,23761,Musical Fist,30062,Ocean Wave II,30,34011,Hate Charge,40
+Wizardmon,23771,Thunder Cloud,34031,Spell Boost,25,0,,1
+Delumon,23781,Royal Nuts,30072,Crescent Leaf II,30,32111,Speed Field,40
+Jyureimon,23791,Cherry Bomb,32031,Magic Charge,30,32081,Guard Field,40
+Gerbemon,23801,Poop Bazooka,32231,Speed Break,30,30322,Power Energy II,40
+Magnamon,23821,Shining Gold Solar Storm,34041,Reset Body,35,32121,Critical Field,45
+Rusttyranomon,23831,Terrors Cluster,30333,Void Ray III,35,30223,Crush Blade III,45
+Mugendramon,23851,Infinity Cannon,32101,Mental Field,35,30013,Wolkenapalm III,45
+Bubbmon,23871,Adhesive Bubble Blow,0,,1,0,,1
+Mochimon,23881,Elastic Bubbles,0,,1,0,,1
+Betamon,23891,Electric Shock,0,,0,0,,1
+Lucemon,23901,Grand Cross,30092,Rune Forest II,30,31022,X-Aura,45
+Renamon,23911,Diamond Storm,0,,0,0,,1
+Wormmon,23921,Sticky Net,0,,0,0,,1
+Woodmon,23931,Branch Drain,31031,Revive,25,0,,1
+Orgemon,23941,Pummel Whack,33051,Texture Blow,25,0,,1
+Kyubimon,23951,Fox Tail Inferno,34041,Reset Body,25,0,,1
+Dorugamon,23961,Power Metal,32111,Speed Field,25,0,,1
+V-Dramon,23971,V-Nova Blast,32121,Critical Field,25,0,,1
+Clockmon,23981,Chrono Breaker,34031,Spell Boost,25,0,,1
+Gekomon,23991,Symphony Crusher,32091,Magic Field,25,0,,1
+Aeroveedramon,24001,Dragon Impulse,30322,Power Energy II,30,30332,Void Ray II,40
+Okuwamon,24011,Double Scissor Claw,30312,Heavy Strike II,30,32061,Critical Charge,40
+Gigadramon,24021,Eradication Gears,30012,Wolkenapalm II,30,30243,Full Metal Pile III,40
+Grapleomon,24031,The King of Fists,30192,Wind Claw II,30,30333,Void Ray III,40
+Skullgreymon,24041,Oblivion Bird,30302,Hell Crusher II,30,30012,Wolkenapalm II,40
+Taomon,24051,Talisman of Light,34051,Attack Reflect,30,31051,Dispel,40
+Deathmeramon,24061,Heavy Metal Fire,30282,Shadow Fang II,30,33021,Panic Wisp,40
+Dorugreymon,24071,Metal Meteor,30222,Crush Blade II,30,32101,Mental Field,40
+Paildramon,24081,Death Parade Blaster,34021,Acceleration Boost,30,30312,Heavy Strike II,40
+Panjyamon,24091,Fist of Ice,32011,Attack Charge,30,30313,Heavy Strike III,40
+Picklemon,24101,Pit Bomb,31041,Meditator,30,31051,Dispel,40
+Vademon,24111,Unidentified Flying Kiss,34051,Attack Reflect,30,34031,Spell Boost,40
+Mamemon,24121,Smiley Bomb,30242,Full Metal Pile II,30,34011,Hate Charge,40
+Metalmamemon,24131,Energy Bomb,32201,Guard Break,30,30222,Crush Blade II,40
+Parrotmon,24141,Mjölnir Thunder,31031,Revive,30,32061,Critical Charge,40
+Alphamon,24161,Blade of the Dragon King,31061,Restore,35,31032,X-Revive,45
+Ulforcevdramon,24171,The Ray of Victory,30213,Gale Storm III,35,32111,Speed Field,45
+Imperialdramon_Fm,24191,Positron Laser,30013,Wolkenapalm III,35,30313,Heavy Strike III,45
+Imperialdramon_Pm,24201,Omni Blade,30013,Wolkenapalm III,35,30313,Heavy Strike III,45
+Ophanimon,24211,EDEN's Javelin,34061,Magic Reflect,35,30323,Power Energy III,45
+Chaosdramon,24221,Hyper Infinity Cannon,30283,Shadow Fang III,35,32071,Attack Field,45
+Grankuwagamon,24231,Dimension Scissor,32191,Attack Break,35,30313,Heavy Strike III,45
+Saberleomon,24241,Howling Crusher,30313,Heavy Strike III,35,34021,Acceleration Boost,45
+Sakuyamon,24251,Amethyst Mandala,30303,Hell Crusher III,35,32091,Magic Field,45
+Hiandromon,24261,Atomic Ray,32201,Guard Break,35,30153,Thunder Fall III,45
+Piedmon,24271,Trump Sword,32241,Critical Break,35,34051,Attack Reflect,45
+Pinochimon,24281,Puppet Pummel,30223,Crush Blade III,35,30313,Heavy Strike III,45
+Princemamemon,24291,Smile Warhead,32121,Critical Field,35,30253,Saint Knuckle III,45
+Boltmon,24311,Tomahawk Stinger,32201,Guard Break,35,30153,Thunder Fall III,45
+Metalseadramon,24341,River of Power,33041,Idle Bubble,35,30273,Shine Burst III,45
+Lucemon_Sm,24351,Divine Atonement,30323,Power Energy III,35,34031,Spell Boost,45
+Punimon,24371,Acid Bubbles,0,,1,0,,1
+Tunomon,24381,Acid Bubbles,0,,1,0,,1
+Belphemon_Sm,24391,Eternal Nightmare,34071,Curse Barrier,35,30303,Hell Crusher III,45
+Titamon,24401,Soul Core Attack,30283,Shadow Fang III,35,34071,Curse Barrier,45
+Parallelmon,24491,,30186,Stone Cleave III,40,30313,Heavy Strike III,60
+Plesiomon,24501,,31012,X-Heal,35,30113,Frozen Bullet III,45
+Ebemon,24511,Brain Rupture,30153,Thunder Fall III,35,33061,Character Reversal,45
+Cyclonemon,24521,Hyper Heat,32061,Critical Charge,25,0,,1
+Holydramon,24531,Fire Tornado,34051,Attack Reflect,35,32121,Critical Field,45
+Waspmon,24541,Turbo Stinger,32171,Speed Bind,25,0,,1
+Karatukinumemon,24551,Mature Poop,34061,Magic Reflect,25,0,,1
+Revolmon,24561,Justice Bullet,34021,Acceleration Boost,25,0,,1
+Dracumon,24571,Eye of Nightmares,0,,0,0,,1
+Monodramon,24581,Knuckle Beater,0,,0,0,,1
+Tunomon_Titamon,24381,Acid Bubbles,0,,1,0,,1
+Skullmammon,24611,Spiral Bone,30163,Comet Hammer III,35,30183,Awesome Quake III,45
+Blimpmon,24631,Zeppelin Explosion,34011,Hate Charge,25,0,,1
+Masterblimpmon,24651,,32241,Critical Break,30,30323,Power Energy III,40
+Dorimon,24661,Metal Drop,0,,1,0,,1
+Dinohumon,24741,Lizard Dance,34011,Hate Charge,25,0,,1
+Loaderliomon,24791,Bowling Storm,30185,Stone Cleave II,30,32061,Critical Charge,40
+Jewelbeemon,24841,Spike Buster,32021,Guard Charge,30,30185,Stone Cleave II,40
+Agumon_Kizuna,24891,Red Reamer,32011,Attack Charge,35,34091,Safety Guard,45
+Gabumon_Kizuna,24901,Raddle Star,32021,Guard Charge,35,31032,X-Revive,45
+Greatgryzmon,24841,Spike Buster,30092,Rune Forest II,30,34071,Curse Barrier,40
+Charismon,24851,,34021,Acceleration Boost,35,30313,Heavy Strike III,45
+Pyocomon,25101,Soap Flower,0,,1,0,,1
+Tanemon,25121,Adhesive Bubble Blow,0,,1,0,,1
+Pukamon,25141,Air Bubbles,0,,1,0,,1
+Nyaromon,25151,Fox Tail,0,,1,0,,1
+Yunimon,25481,Holy Shot,30272,Shine Burst II,25,0,,1
+Elecmon,25631,Sparkling Thunder,0,,0,0,,1
+Elecmon,25641,Sparkling Thunder,0,,0,0,,1
+Pagumon,25671,Poison Bubbles,0,,1,0,,1
+Gazimon,25691,Electric Stun Blast,0,,0,0,,1
+Hyokomon,25731,Downward Cleave,0,,0,0,,1
+Buraimon,25741,Dual Swallow Reversal,30272,Shine Burst II,25,0,,1
+Buten,25751,Sunburst Dance,32221,Mental Break,30,30322,Power Energy II,40
+Nanomon,25761,Digital Bomb,33041,Idle Bubble,30,32221,Mental Break,40
+Shamamon,25771,Shama Hammer,0,,0,0,,1
+Snowgoburimon,25781,Snow Goblin Volt,0,,0,0,,1
+Fugamon,25791,Evil Hurricane,30162,Comet Hammer II,25,0,,1
+Hyougamon,25801,Snow Punch,32141,Guard Bind,25,0,,1
+Otamamon,25821,Lullaby Bubble,0,,0,0,,1
+Fantomon,25841,Soul Chopper,32221,Mental Break,30,30322,Power Energy II,40
+Flymon,25861,Brown Stingers,30132,Nanomachine Break II,25,0,,1
+Mammon,25881,Tusk Strikes,30182,Awesome Quake II,30,32081,Guard Field,40
+Raremon,25901,Sludge,30062,Ocean Wave II,25,0,,1
+Dokugumon,25921,Venom Blast,32181,Critical Bind,25,0,,1
+Gizamon,25941,Spiral Edge,0,,0,0,,1
+Gottsumon,25951,Rock Fist,0,,0,0,,1
+Pumpmon,25961,Trick or Treat,30092,Rune Forest II,30,32161,Spirit Bind,40
+Snimon,25971,Shadow Sickle,32141,Guard Bind,25,0,,1
+Tuskmon,25981,Slamming Tusk,32071,Attack Field,25,0,,1
+Venommyotismon,26001,Venom Infusion,32221,Mental Break,35,30013,Wolkenapalm III,45
+Witchmon,26011,Baluluna Gale,30212,Gale Storm II,25,0,,1
+Mistymon,26021,Blast Fire,30032,Magma Fall II,30,34041,Reset Body,40
+Medievaldukemon,26031,Rage of Wyvern,32091,Magic Field,35,30023,Burst Flame III,45
+Gracenovamon,26041,Eclipse Finger,31022,X-Aura,35,30313,Heavy Strike III,45
+Anomalocarimon,26051,Stinger Surprise,30062,Ocean Wave II,30,34071,Curse Barrier,40
+Hangyomon,26061,Strike Fishing,33011,Venom Trap,30,30312,Heavy Strike II,40
+Mushmon,26071,Fungus Crusher,0,,0,0,,1
+Kokuwamon,26091,Mini Scissor Claw,0,,0,0,,1
+Kiwimon,26101,Pummel Peck,31031,Revive,25,0,,1
+Floramon,26111,Rain of Pollen,0,,0,0,,1
+Clavisangemon,26131,The Key,30143,Shock Plasma III,35,31061,Restore,45
+Slashangemon,26141,Golden Ripper,30253,Saint Knuckle III,35,31032,X-Revive,45
+Mechanorimon,26151,Twinkle Beam,31041,Meditator,25,0,,1
+Magnakidmon,26161,Happy Bullet Showering,32061,Critical Charge,35,30013,Wolkenapalm III,45
+Avengekidmon,26171,Destruction Trigger,32201,Guard Break,35,32111,Speed Field,45
+Tankmon,26211,Hyper Cannon,30012,Wolkenapalm II,25,0,,1
+Penmon,26221,Super Slap,0,,0,0,,1
+Muchomon,26231,Tropical Beak,0,,0,0,,1
+Keramon,26261,Crazy Giggle,0,,0,0,,1
+Infermon,26271,Spider Shooter,30312,Heavy Strike II,30,33021,Panic Wisp,40
+Kuramon,26291,Glare Eye,0,,1,0,,1
+Kurisarimon,26301,Data Crusher,34041,Reset Body,25,0,,1
+Tsumemon,26311,Nail Scratch,0,,1,0,,1
+Diaboromon,26321,Catastrophe Cannon,32231,Speed Break,35,30313,Heavy Strike III,45
+Aldamon,26691,Atomic Inferno,30253,Saint Knuckle III,35,31041,Meditator,45
+Beowolfmon,26701,Zweihänder,30223,Crush Blade III,35,32121,Critical Field,45
+Magnagarurumon_Separation,26751,Starlight Velocity,30223,Crush Blade III,35,30313,Heavy Strike III,45
+Agnimon,26761,Pyro Punch,32071,Attack Field,30,34011,Hate Charge,40
+Kaisergreymon,26771,Firedrake Strike,32111,Speed Field,35,30313,Heavy Strike III,45
+Magnagarurumon,26781,Machinegun Destroyer,30223,Crush Blade III,35,30313,Heavy Strike III,45
+Vritramon,26791,Corona Blaster,32071,Attack Field,30,34011,Hate Charge,40
+Wolfmon,26801,Zwei Sieger,30272,Shine Burst II,30,34091,Safety Guard,40
+Garummon,26811,Speed Star,30272,Shine Burst II,30,34091,Safety Guard,40
+Shoutmon,26821,Rock Soul,0,,0,0,,1
+Omegashoutmon,26831,Hard Rock Soul,34021,Acceleration Boost,30,32071,Attack Field,40
+Hackmon,26871,Fifth Rush,0,,0,0,,1
+Gankoomon,26881,Quake! Blast! Fire! Father!,30313,Heavy Strike III,35,34021,Acceleration Boost,45
+Zubamon,26971,Twenty Dive,0,,0,0,,1
+Zubaeagermon,26981,Vantheon,34021,Acceleration Boost,25,0,,1
+Duramon,26991,Blinded,34071,Curse Barrier,30,30313,Heavy Strike III,40
+Durandamon,27001,Zwei Glänze,32081,Guard Field,35,32101,Mental Field,45
+Terriermon,27011,Terrier Tornado,0,,0,0,,1
+Peckmon,27021,Kunai Wing,30192,Wind Claw II,25,0,,1
+Loadknightmon,27031,Spiral Masquerade,30223,Crush Blade III,35,30033,Magma Fall III,45
+Groundlocomon,27041,Destruction Crush,30233,Thruster Metal III,35,32111,Speed Field,45
+Falcomon,27051,Ninja Blade,0,,0,0,,1
+Hawkmon,27061,Feather Slash,0,,0,0,,1
+Armadillomon,27071,Diamond Shell,0,,0,0,,1
+Toyagumon,27081,Plastic Blaze,0,,0,0,,1
+Shakomon,27091,Black Pearl Blast,0,,0,0,,1
+Gargomon,27101,Dumdum Uppercut,30222,Crush Blade II,25,0,,1
+Ankylomon,27111,Tail Hammer,30182,Awesome Quake II,25,0,,1
+Flamedramon,27161,Flaming Fist,30022,Burst Flame II,30,31042,Normalize,40
+Knightmon,27181,Berserk Sword,34011,Hate Charge,30,34071,Curse Barrier,40
+Cyberdramon,27191,Desolation Claw,30152,Thunder Fall II,30,32081,Guard Field,40
+Silphymon,27201,Top Gun,30322,Power Energy II,30,32111,Speed Field,40
+Yatagaramon,27211,Savage Emperor,30192,Wind Claw II,30,30292,Nightmare II,40
+Rapidmon,27221,Golden Triangle,30132,Nanomachine Break II,30,30323,Power Energy III,40
+Shakkoumon,27231,Disaster Blaster,34051,Attack Reflect,30,33061,Character Reversal,40
+Brakimon,27241,Brachio Bubble,34081,Status Barrier,30,30042,Aqua Pressure II,40
+Ultimatebrakimon,27251,Ultimate Blast,31061,Restore,35,34021,Acceleration Boost,45
+Wisemon,27261,Pandora Dialogue,33031,Ripping Net,30,34051,Attack Reflect,40
+Cannonbeemon,27271,Nitro Stinger,30322,Power Energy II,30,32071,Attack Field,40
+Solarmon,27281,Shiny Ring,0,,0,0,,1
+Geremon,27291,Hyper Smell,33061,Character Reversal,25,0,,1
+Icedevimon,27301,Frost Claw,33051,Texture Blow,25,0,,1
+Antylamon,27311,Bunny Blades,31021,Aura,30,31041,Meditator,40
+Imperialdramon_Dm,27321,Mega Death,30013,Wolkenapalm III,35,30313,Heavy Strike III,45
+Dianamon,27332,Arrow of Artemis,32211,Magic Break,35,31022,X-Aura,45
+Craniamon,27341,Waltz's End,32101,Mental Field,35,32081,Guard Field,45
+Kerpymon_Good,27351,Heaven's Judgment,31032,X-Revive,35,30323,Power Energy III,45
+Justimon,27371,Justice Kick,32071,Attack Field,35,32111,Speed Field,45
+Dynasmon,27381,Wyvern's Breath,32231,Speed Break,35,30283,Shadow Fang III,45
+Duftmon,27391,Extinction Wave,30293,Nightmare III,35,32091,Magic Field,45
+Ravemon,27401,Ame no Ohabari,32231,Speed Break,35,30283,Shadow Fang III,45
+Saintgalgomon,27411,Burst Shot,30223,Crush Blade III,35,30313,Heavy Strike III,45
+Lotosmon,27421,Seven's Fantasia,31061,Restore,35,31032,X-Revive,45
+Duftmon_Lm,27431,Vulcan Crusher,30293,Nightmare III,35,32091,Magic Field,45
+Gaiomon,27441,Will-O'-Wisp Slash,34021,Acceleration Boost,35,30283,Shadow Fang III,45
+Tigervespamon,27451,Mach Stinger V,30313,Heavy Strike III,35,30333,Void Ray III,45
+Minervamon,27471,Strike Roll,32071,Attack Field,35,32231,Speed Break,45
+Mastemon,27481,Chaos Degradation,31032,X-Revive,35,30293,Nightmare III,45
+Jesmon,27491,Judgment of the Blade,32071,Attack Field,35,30033,Magma Fall III,45
+Lopmon,27501,Blazing Ice,0,,0,0,,1
+Rapidmon_Armor,27511,Golden Triangle,30272,Shine Burst II,35,31021,Aura,45
+Platinum_Scumon,27521,Rare Metal Poop,31031,Revive,25,0,,1
+Blackkingnumemon,27531,Dark Pupil,34041,Reset Body,30,30302,Hell Crusher II,40
+Kuzuhamon,27541,Taizoukai Mandala,30273,Shine Burst III,35,32221,Mental Break,45
+Socerimon,27551,Crystal Cloud,30272,Shine Burst II,25,0,,1
+Insekimon,27561,Galactic Flare,30222,Crush Blade II,30,30162,Comet Hammer II,40
+Omegamon_Zwart,27571,Transcendent Sword,30113,Frozen Bullet III,35,30293,Nightmare III,45
+Icemon,27581,Iceball Bomb,34011,Hate Charge,25,0,,1
+Tuchidarumon,27591,Great Weight,31041,Meditator,25,0,,1
+Guardromon_Gl,27601,Destruction Grenade,34021,Acceleration Boost,25,0,,1
+Alphamon_Ouryuken,27661,Ultimate Ouryuken,30233,Thruster Metal III,35,31061,Restore,45
+Bacchusmon_Drunk,27671,Reversal of the Dead,30066,Tidal Stream III,35,34011,Hate Charge,45
+Tankdramon,27701,Striver Cannon,30153,Thunder Fall III,30,30013,Wolkenapalm III,40
+Darkdramon,27711,Dark Roar,30313,Heavy Strike III,35,32201,Guard Break,45
+Chaosmon,27721,Bancho Blade,32071,Attack Field,35,30133,Nanomachine Break III,45
+Valkyrimon,27731,Fenrir Sword,30213,Gale Storm III,35,31061,Restore,45
+Kerpymon_Bad,27741,Lightning Spear,34091,Safety Guard,35,30323,Power Energy III,45
+Beelzemon_Bm,27751,Chaos Flare,30033,Magma Fall III,35,32121,Critical Field,45
+Shinegreymon_Bm,27761,Final Shining Burst,30253,Saint Knuckle III,35,30163,Comet Hammer III,45
+Miragegaogamon_Bm,27771,Full Moon Meteor Impact,30213,Gale Storm III,35,34081,Status Barrier,45
+Ravemon_Bm,27781,Mourning Dance,32231,Speed Break,35,30283,Shadow Fang III,45
+Rosemon_Bm,27791,Aguichant Lèvres,31012,X-Heal,35,30323,Power Energy III,45
+Assistant_Terriermon,27901,,0,,0,0,,1
+Vulcanus_Lightarm,29131,Rampage,0,,1,0,,1
+Vulcanus_Leftarm,20211,Tidal Wave,0,,35,0,,50
+Chronomonrobo_Complete,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Blackshadow,0,,30152,Thunder Fall II,30,0,,1
+Power_Loader,0,,0,,1,0,,1
+Vulcanus_Lightarm,29131,Rampage,0,,1,0,,1
+Vulcanus_Leftarm,20211,Tidal Wave,30051,Hydro Water I,35,30291,Nightmare I,50
+Special_Forces,0,,0,,1,0,,1
+Chronomon_Boss,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Rightwing,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftwing,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Jupitermon_Wrathmode_Sub,21691,Keraunos Divide,30273,Shine Burst III,40,30133,Nanomachine Break III,60
+Gracenovamon_Sub,26041,Eclipse Finger,31022,X-Aura,50,30313,Heavy Strike III,70
+Enbarrmon_Big,29201,Dead Angle Horn,34091,Safety Guard,35,33041,Idle Bubble,50
+Toyagumon_Big,27081,Plastic Blaze,0,,0,0,,1
+Parallelmon_Big,24491,,30186,Stone Cleave III,40,30313,Heavy Strike III,60
+Ukkomon,0,,0,,0,0,,1
+Enbarrmon_Craniamon_E,27341,Waltz's End,32101,Mental Field,40,32081,Guard Field,60
+Charismon_Last,24851,,34021,Acceleration Boost,40,30313,Heavy Strike III,60
+Beelzemon_Bm_Big,27751,Chaos Flare,30033,Magma Fall III,40,32121,Critical Field,60
+Zanbamon_Big,22251,Vorpal Blade,30313,Heavy Strike III,40,34021,Acceleration Boost,60
+Leviamon_Big,20371,Biting Crush,30063,Ocean Wave III,40,30123,Lethal Blizzard III,60
+Vulcanusmon_Guest_Big,21781,Appropriate Works,33061,Character Reversal,40,34021,Acceleration Boost,60
+Belphemon_Sm_Big,24391,Eternal Nightmare,34071,Curse Barrier,40,30303,Hell Crusher III,60
+Lucemon_Sm_Big,24351,Divine Atonement,30323,Power Energy III,50,34031,Spell Boost,70
+Belphemon_Rm_Big,20401,Gift of Darkness,30033,Magma Fall III,50,30313,Heavy Strike III,70
+Infermon_Big,26271,Spider Shooter,30312,Heavy Strike II,35,33021,Panic Wisp,50
+Skullgreymon_Big,24041,Oblivion Bird,30302,Hell Crusher II,35,30012,Wolkenapalm II,50
+Mugendramon_Big,23851,Infinity Cannon,32101,Mental Field,40,30013,Wolkenapalm III,60
+Millenniumon_Big,22301,Time Unlimited,30013,Wolkenapalm III,40,30293,Nightmare III,60
+Demon_Big,20381,Flame Inferno,33011,Venom Trap,40,30283,Shadow Fang III,60
+Barbamon_Big,20361,Pandemonium Lost,33061,Character Reversal,40,30333,Void Ray III,60
+Tyrantkabuterimon_Big,21281,Shine of Bee,32201,Guard Break,40,30093,Rune Forest III,60
+Gundramon_Big,21941,Gewalt Schwärmer,30013,Wolkenapalm III,40,30153,Thunder Fall III,60
+Breakdramon_Big,22141,Destroyed Rush,32081,Guard Field,40,30133,Nanomachine Break III,60
+Pharaohmon_Big,22271,Necromist,30173,Gaia Blaster III,40,32101,Mental Field,60
+Venommyotismon_Big,26001,Venom Infusion,32221,Mental Break,40,30013,Wolkenapalm III,60
+Rapidmon_Armor_Big,27511,Golden Triangle,30272,Shine Burst II,30,31021,Aura,40
+Mammon_Big,25881,Tusk Strikes,30182,Awesome Quake II,35,32081,Guard Field,50
+Clavisangemon_Big,26131,The Key,30143,Shock Plasma III,40,31061,Restore,60
+Vulcanusmon_Big,21781,Appropriate Works,0,,40,0,,60
+Chronomon_Boss_Core,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Wing,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Add_Leftwing,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm1,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm2,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm4,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm3,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm5,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm6,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm7,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm8,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm9,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm10,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Chronomon_Boss_Leftarm11,20461,Holy Flare,30051,Hydro Water I,40,30291,Nightmare I,60
+Sharkmon_Boss,29071,All-Out Bombardment,0,,1,0,,1
+Sharkmon,29071,All-Out Bombardment,30335,Lunatic Gate II,30,30065,Tidal Stream II,40
+Skullseadramon,29081,Lightning Javelin,30062,Ocean Wave II,30,30305,Soul Fear II,40
+Skullseadramon,29081,Lightning Javelin,0,,1,0,,1
+Raremon_Big,25901,Sludge,0,,1,0,,1
+Metalgreymon_Big_Bl,23271,,0,,1,0,,1
+Undeadplutomon,29131,Rampage,34041,Reset Body,35,30336,Lunatic Gate III,45
+Greymon_Big_Bl,29131,Rampage,0,,1,0,,1
+Greymon_Big_Bl_Add,29131,Rampage,0,,1,0,,1
+Skullbaluchimon_Titamon,29081,Lightning Javelin,32121,Critical Field,35,34081,Status Barrier,45
+Undeadplutomon_Boss,29131,Rampage,0,,1,0,,1
+Whamon_Big,20211,Tidal Wave,0,,1,0,,1
+Locomon_Event,21981,Wheel Grinder,0,,1,0,,1
+Ultimatebrakimon_Big,27251,Ultimate Blast,0,,1,0,,1
+Enbarrmon,29201,Dead Angle Horn,34091,Safety Guard,30,33041,Idle Bubble,40
+Enbarrmon_Craniamon,27341,Waltz's End,32101,Mental Field,35,32081,Guard Field,45
+Bearmon_Ob,22341,Bear Fist,0,,0,0,,0
+Bearmon_Yb,22341,Bear Fist,0,,0,0,,0
+Parrotmon_Big,24141,Mjölnir Thunder,0,,1,0,,1
+Parrotmon_Big_Add,0,,0,,1,0,,1
+Sharkmon_Boss_Add,0,,0,,1,0,,1
+Skullbaluchimon_Titamon_Big,29081,Lightning Javelin,0,,1,0,,1
+Titamon_2,24401,Soul Core Attack,30283,Shadow Fang III,40,34071,Curse Barrier,60
+Titamon_Add,0,,30283,Shadow Fang III,40,34071,Curse Barrier,60
+Skullbaluchimon,29081,Lightning Javelin,0,,1,0,,1
+Calamaramon_Add,0,,30313,Heavy Strike III,50,30062,Ocean Wave II,50
+Skullseadramon_Add,0,,30062,Ocean Wave II,30,0,,1
+Vulcanusmon_Add,0,,33061,Character Reversal,40,34021,Acceleration Boost,60
+Undeadplutomon_Boss_Add1,0,,0,,1,0,,1
+Undeadplutomon_Boss_Add2,0,,0,,1,0,,1
+Undeadplutomon_Boss_Add3,0,,0,,1,0,,1
+Undeadplutomon_Boss_Add4,0,,0,,1,0,,1
+Charismon_Add,24851,,34021,Acceleration Boost,40,30313,Heavy Strike III,60
+Witchmon_Add,26011,Baluluna Gale,30212,Gale Storm II,30,0,,1
+Apollomon_Add,21731,Sol Blaster,30273,Shine Burst III,40,32071,Attack Field,60
+Dianamon_Add,27332,Arrow of Artemis,32211,Magic Break,40,31022,X-Aura,60
+Junomon_Hystericmode_Add,21711,Welcome Demise,34021,Acceleration Boost,40,30273,Shine Burst III,60
+Orgemon_Boss,0,,33051,Texture Blow,30,0,,1
+Fugamon_Boss,25791,Evil Hurricane,30162,Comet Hammer II,30,0,,1
+Hyougamon_Boss,25801,Snow Punch,32141,Guard Bind,30,0,,1
+Titamon,24401,Soul Core Attack,30283,Shadow Fang III,40,34071,Curse Barrier,60
+Calamaramon,0,,30313,Heavy Strike III,50,30062,Ocean Wave II,50
+Cyclonemon_Big,24521,Hyper Heat,32061,Critical Charge,30,0,,1
+Hangyomon,26061,Strike Fishing,33011,Venom Trap,35,30312,Heavy Strike II,50
+Okuwamon,24011,Double Scissor Claw,30312,Heavy Strike II,35,32061,Critical Charge,50
+Snimon,25971,Shadow Sickle,32141,Guard Bind,30,0,,1
+Dokugumon,25921,Venom Blast,32181,Critical Bind,30,0,,1
+Grankuwagamon_Big,24231,Dimension Scissor,32191,Attack Break,40,30313,Heavy Strike III,60
+Coredramon_Gr,22091,Green Flare Breath,33061,Character Reversal,30,0,,0
+Shamamon,25771,Shama Hammer,0,,0,0,,1
+Minotaurmon,20171,Darkside Quake,32011,Attack Charge,30,0,,1
+Chimairamon,22291,Heat Viper,30252,Saint Knuckle II,35,30282,Shadow Fang II,50
+Groundramon,22111,Scrapless Claw,32081,Guard Field,35,30032,Magma Fall II,50
+Lotosmon,27421,Seven's Fantasia,31061,Restore,40,31032,X-Revive,60
+Junomon_Hystericmode,21711,Welcome Demise,34021,Acceleration Boost,40,30273,Shine Burst III,60
+Neptunemon_Big,20751,Vortex Penetration,32091,Magic Field,40,30153,Thunder Fall III,60
+Mercurymon_Big,20801,Thousand Fists,30163,Comet Hammer III,40,32071,Attack Field,60
+Omegamon_Big,20881,Transcendent Sword,32111,Speed Field,50,31061,Restore,70
+Apollomon_Big,21731,Sol Blaster,30273,Shine Burst III,40,32071,Attack Field,60
+Ceresmon_Big,21761,Island Freefall,31061,Restore,40,31032,X-Revive,60
+Plutomon_Big,21801,Hell's Gate,30013,Wolkenapalm III,40,32241,Critical Break,60
+Jupitermon_Big,21682,Wide Plasment,30273,Shine Burst III,40,30133,Nanomachine Break III,60
+Jupitermon_Wrathmode_Big,21691,Keraunos Divide,30273,Shine Burst III,40,30133,Nanomachine Break III,60
+Kuwagamon_Big,23671,Scissor Claw,33061,Character Reversal,30,0,,1
+Goburimon,21111,Goblin Strike,0,,0,0,,1
+Guardromon,23411,Destruction Grenade,34021,Acceleration Boost,30,0,,1
+Tankmon,26211,Hyper Cannon,30012,Wolkenapalm II,30,0,,1
+Mechanorimon,26151,Twinkle Beam,31041,Meditator,30,0,,1
+Hangyomon_Scar,26061,Strike Fishing,33011,Venom Trap,35,30312,Heavy Strike II,50
+Hangyomon_Scarf,26061,Strike Fishing,33011,Venom Trap,35,30312,Heavy Strike II,50
+Jyureimon_Big,23791,Cherry Bomb,32031,Magic Charge,35,32081,Guard Field,50
+Anomalocarimon_Big,26051,Stinger Surprise,30062,Ocean Wave II,35,34071,Curse Barrier,50
+Examon_Small,22151,Pendragon's Glory,30313,Heavy Strike III,50,32121,Critical Field,70
+Dukemon_Big,21261,Lightning Joust,30223,Crush Blade III,40,34081,Status Barrier,60
+Loadknightmon_Big,27031,Spiral Masquerade,30223,Crush Blade III,40,30033,Magma Fall III,60
+Dynasmon_Big,27381,Wyvern's Breath,32231,Speed Break,40,30283,Shadow Fang III,60
+Magnamon_Big,23821,Shining Gold Solar Storm,34041,Reset Body,40,32121,Critical Field,55
+Ulforcevdramon_Big,24171,The Ray of Victory,30213,Gale Storm III,40,32111,Speed Field,60
+Craniamon_Big,27341,Waltz's End,32101,Mental Field,40,32081,Guard Field,60
+Sleipmon_Big,20861,Bifrost,30273,Shine Burst III,40,30123,Lethal Blizzard III,60
+Duftmon_Big,27391,Extinction Wave,30293,Nightmare III,40,32091,Magic Field,60
+Examon_Big,22151,Pendragon's Glory,30313,Heavy Strike III,50,32121,Critical Field,70
+Jesmon_Big,27491,Judgment of the Blade,32071,Attack Field,40,30033,Magma Fall III,60
+Alphamon_Big,24161,Blade of the Dragon King,31061,Restore,40,31032,X-Revive,60
+Dianamon_Big,27332,Arrow of Artemis,32211,Magic Break,40,31022,X-Aura,60

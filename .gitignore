@@ -5,3 +5,14 @@ client/
 *.m2
 *.skin
 mpq-backups/
+# Betamon/Codex workflow docs stay local, never committed (Trey, 2026-12-27)
+docs/agent-workflow.md
+docs/agent-workflow-local.md
+docs/codex-betamon-protocol.md
+docs/muse-cli-setup.md
+docs/agent-exchange-log.md
+docs/codex-report-latest.md
+AGENTS.md
+AGENTS-append-snippet.md
+README-drop-in.md
+

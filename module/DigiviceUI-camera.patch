@@ -1,6 +1,20 @@
 --- a/DigiviceUI.lua
 +++ b/DigiviceUI.lua
-@@ -348,13 +348,8 @@
+@@ -251,6 +251,13 @@
+   -- check, and must not be clickable until the partner is level 5+.
+   local met = edge.met
+   local reqText = edge.reqText
++  -- Per-evolution level requirement (actual game data, e.g. Agumon->
++  -- Greymon 20 but Agumon->SkullGreymon 34). Overrides stage gates
++  -- whenever the edge data carries reqLevel.
++  if direction == "next" and edge.reqLevel then
++    met = D.Partner and (D.Partner.level or 1) >= edge.reqLevel
++    reqText = "Digimon level " .. edge.reqLevel .. "+"
++  end
+   if direction == "prev" and (not D.Partner or (D.Partner.level or 1) < 5) then
+     met = false
+     reqText = "Digimon level 5+ to de-digivolve"
+@@ -348,13 +355,9 @@
  
    -- SharedXML/Util/ModelMixin.lua uses X for distance, Y for right,
    -- Z for up. Use the creature preview camera at its native model scale.
@@ -9,14 +23,25 @@
 -  -- bounding boxes (DigiviceUI.CameraFit[entry] = {depth,right,up}).
 -  -- Falls back to Trey's Agumon baseline until that data is generated.
 +  local near, far = 0.65, -8
++  local previewScale, previewPath = 1, nil
    local depth, horizontal, vertical, facing = -0.875, -0.024, -1.122, 6.17
 -  local fit = DigiviceUI.CameraFit and DigiviceUI.CameraFit[entry]
 -  if fit then depth, horizontal, vertical = fit[1], fit[2], fit[3] end
    local button, lastX, lastY
    local current, request, waiting, settle, age = nil, 0
    local function clamp(value, low, high)
-@@ -376,8 +371,16 @@
-   local function reset()
+@@ -368,22 +371,36 @@
+   end
+   local function apply()
+     model:SetFacing(facing)
++    if model.SetModelScale then model:SetModelScale(previewScale) end
+     model:SetPosition(depth, horizontal, vertical)
+   end
+   local function stop()
+     button, lastX, lastY = nil, nil, nil
+   end
+-  local function reset()
++  local function reset(defer)
      stop()
      depth, horizontal, vertical, facing = -0.875, -0.024, -1.122, 6.17
 -    local fit = DigiviceUI.CameraFit and DigiviceUI.CameraFit[entry]
@@ -28,12 +53,54 @@
 +      if key then fit = DigiviceUI.CameraFitByName[key:lower()] end
 +    end
      if fit then depth, horizontal, vertical = fit[1], fit[2], fit[3] end
+-    apply()
++    previewScale = fit and DigiviceUI.PreviewScale and DigiviceUI.PreviewScale[fit] or 1
++    local asset = fit and DigiviceUI.PreviewAsset and DigiviceUI.PreviewAsset[fit]
++    previewPath = asset and ("Creature\\Digimon\\" .. asset .. "\\" .. asset .. ".m2")
 +    -- Preserve fine zoom even when the initial fit is outside legacy limits.
 +    far, near = math.min(-8, depth - 3), math.max(0.65, depth + 0.4)
-     apply()
++    if current and defer ~= true then apply() end
    end
    local function loaded()
-@@ -435,7 +438,7 @@
+     -- A creature can arrive after the panel is shown. Retain any input
+     -- that happened during loading rather than resetting the view.
+     waiting, age, settle = nil, 0, 1
++    if model.SetCamera then model:SetCamera(0) end
++    if model.SetSequence then model:SetSequence(0) end
+     apply()
+   end
+   local function cancelLoad()
+@@ -395,8 +412,8 @@
+   end
+   local function loadPath()
+     cancelLoad()
+-    if current and current.model then
+-      model:SetModel(current.model)
++    if current and (previewPath or current.model) then
++      model:SetModel(previewPath or current.model)
+       loaded()
+     end
+   end
+@@ -407,12 +424,14 @@
+     cancelLoad()
+     current, settle = base, nil
+     model:ClearModel()
+-    reset()
++    reset(true)
+     if not base then return end
+ 
+-    -- CoA's SetDisplayInfo is a cache-aware SetCreature wrapper. Never
+-    -- borrow the live pet's world scale, appearance or portrait camera.
+-    if model.SetDisplayInfo then
++    -- Measured fits use the raw M2. A creature lookup can apply server
++    -- display scale or replace the manual pose when its cache fills.
++    if previewPath then
++      loadPath()
++    elseif model.SetDisplayInfo then
+       waiting = 0
+       model:SetDisplayInfo(base.entry, function()
+         if ticket == request and waiting then loaded() end
+@@ -435,20 +454,20 @@
    end)
    model:SetScript("OnHide", stop)
    model:SetScript("OnMouseWheel", function(self, delta)
@@ -42,3 +109,18 @@
      self:SetPosition(depth, horizontal, vertical)
      if DigiviceUIDB.debug then
        print(string.format("|cff7ab8ffDigivice:|r depth %.3f right %.3f up %.3f facing %.2f",
+         depth, horizontal, vertical, facing))
+     end
+   end)
+-  local delays = { 0.05, 0.20, 0.55 }
++  local delays = { 0.05, 0.20, 0.55, 1.2 }
+   model:SetScript("OnUpdate", function(self, elapsed)
+     if waiting then
+       waiting = waiting + elapsed
+       if waiting >= 0.8 then loadPath() end
+     end
+-    if settle then
++    if settle and current then
+       age = age + elapsed
+       if age >= delays[settle] then
+         settle = settle < #delays and settle + 1 or nil

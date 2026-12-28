@@ -1,0 +1,616 @@
+entry,species,stage,stage_mult,basic,basic_element,signature,signature_element,source,aoe,aoe_radius_yd,status,ts_power,ts_sp,energy_cost,damage_input
+977200,Agumon,Rookie,1.0,Wolkenapalm I,Fire,Pepper Breath,Fire,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+977201,Greymon,Champion,1.25,Magma Fall II,Fire,Mega Flame,Fire,TS,single_unverified,0,none,40,120,50,power=40;stage_mult=1.25
+977202,Palmon,Rookie,1.0,Crescent Leaf I,Plant,Poison Ivy,Plant,TS,single_unverified,0,poison_dot,45,55,28,power=45;stage_mult=1.0
+977203,Togemon,Champion,1.25,Meditator,Plant,Needle Spray,Plant,TS,single_unverified,0,none,35,110,50,power=35;stage_mult=1.25
+977204,Lillymon,Ultimate,1.5,Meditator,Plant,Flower Cannon,Plant,TS,single_unverified,0,none,80,145,50,power=80;stage_mult=1.5
+977205,Rosemon,Mega,1.75,Attack Reflect,Plant,Thorn Whip,Plant,TS,single_unverified,0,none,90,280,50,power=90;stage_mult=1.75
+977206,MetalGreymon,Ultimate,1.5,Magma Fall II,Fire,Giga Destroyer,Fire,TS,single_unverified,0,none,90,155,50,power=90;stage_mult=1.5
+977207,WarGreymon,Mega,1.75,Attack Field,Fire,Terra Force,Fire,TS,single_unverified,0,none,95,225,50,power=95;stage_mult=1.75
+977208,Gabumon,Rookie,1.0,Wolkenapalm I,Fire,Blue Blaster,Fire,TS,single_unverified,0,none,45,55,28,power=45;stage_mult=1.0
+977209,Garurumon,Champion,1.25,Critical Field,Fire,Fox Fire,Fire,TS,single_unverified,0,none,70,95,48,power=70;stage_mult=1.25
+977210,WereGarurumon,Ultimate,1.5,Awesome Quake II,Null,Wolf Claw,Null,TS,single_unverified,0,none,45,160,50,power=45;stage_mult=1.5
+977211,MetalGarurumon,Mega,1.75,Crush Blade III,Ice,Ice Wolf Claw,Ice,TS,single_unverified,0,none,20,,,power=20;stage_mult=1.75
+977212,Biyomon,Rookie,1.0,Wolkenapalm I,Fire,Spiral Twister,Fire,TS-alias,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+977213,Birdramon,Champion,1.25,Revive,Fire,Meteor Wing,Fire,TS,single_unverified,0,none,40,120,50,power=40;stage_mult=1.25
+977214,Garudamon,Ultimate,1.5,Gale Storm II,Fire,Shadow Wing,Fire,TS,single_unverified,0,none,50,200,50,power=50;stage_mult=1.5
+977215,Phoenixmon,Mega,1.75,Saint Knuckle I,Light,Starlight Explosion,Light,TS-alias,single_unverified,0,none,70,,,power=70;stage_mult=1.75
+977216,Tentomon,Rookie,1.0,Nanomachine Break I,Electricity,Super Shocker,Electricity,TS,single_unverified,0,none,50,60,30,power=50;stage_mult=1.0
+977217,Kabuterimon,Champion,1.25,Character Reversal,Electricity,Electro Shocker,Electricity,TS,single_unverified,0,none,60,90,45,power=60;stage_mult=1.25
+977218,MegaKabuterimon,Ultimate,1.5,Crescent Leaf I,Plant,Horn Buster,Plant,TS-alias,single_unverified,0,none,80,145,50,power=80;stage_mult=1.5
+977219,HerculesKabuterimon,Mega,1.75,Magic Charge,Electricity,Giga Blaster,Electricity,TS,single_unverified,0,none,95,225,50,power=95;stage_mult=1.75
+977220,Gomamon,Rookie,1.0,Aqua Pressure I,Water,Marching Fishes,Water,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+977221,Ikkakumon,Champion,1.25,Hydro Water II,Null,Harpoon Torpedo,Null,TS,single_unverified,0,none,75,100,50,power=75;stage_mult=1.25
+977222,Zudomon,Ultimate,1.5,Hydro Water II,Electricity,Vulcan's Hammer,Electricity,TS,single_unverified,0,none,90,160,50,power=90;stage_mult=1.5
+977223,Vikemon,Mega,1.75,Heavy Strike III,Ice,Arctic Blizzard,Ice,TS,single_unverified,0,none,60,,,power=60;stage_mult=1.75
+977224,Patamon,Rookie,1.0,Wind Claw I,Wind,Air Shot,Wind,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+977225,Angemon,Champion,1.25,Meditator,Light,Heaven's Knuckle,Light,TS,single_unverified,0,none,65,90,45,power=65;stage_mult=1.25
+977226,MagnaAngemon,Ultimate,1.5,Saint Knuckle I,Light,Heaven's Gate,Light,TS-alias,single_unverified,0,none,50,200,50,power=50;stage_mult=1.5
+977227,Seraphimon,Mega,1.75,X-Heal,Light,Strike of the Seven Stars,Light,TS,single_unverified,0,none,13,220,50,power=13;stage_mult=1.75
+977228,Salamon,Rookie,1.0,Saint Knuckle I,Light,Puppy Howl,Light,TS-alias,single_unverified,0,none,30,50,25,power=30;stage_mult=1.0
+977229,Gatomon,Champion,1.25,Saint Knuckle I,Light,Lightning Paw,Light,TS-alias,single_unverified,0,none,70,90,45,power=70;stage_mult=1.25
+977230,Angewomon,Ultimate,1.5,Normalize,Light,Celestial Arrow,Light,TS,single_unverified,0,none,90,155,50,power=90;stage_mult=1.5
+977231,Ophanimon,Mega,1.75,Magic Reflect,Light,EDEN's Javelin,Light,TS,single_unverified,0,none,85,205,50,power=85;stage_mult=1.75
+977232,Betamon,Rookie,1.0,Nanomachine Break I,Electricity,Electric Shock,Electricity,TS,single_unverified,0,paralyze_stun_2s,25,75,38,power=25;stage_mult=1.0
+977233,Seadramon,Champion,1.25,Idle Bubble,Ice,Ice Blast,Ice,TS,single_unverified,0,none,70,90,45,power=70;stage_mult=1.25
+977234,MegaSeadramon,Ultimate,1.5,Magic Charge,Electricity,Lightning Javelin,Electricity,TS,single_unverified,0,none,90,160,50,power=90;stage_mult=1.5
+977235,MetalSeadramon,Mega,1.75,Idle Bubble,Light,River of Power,Light,TS,single_unverified,0,none,95,225,50,power=95;stage_mult=1.75
+977236,Wormmon,Rookie,1.0,Crescent Leaf I,Plant,Sticky Net,Plant,TS,single_unverified,0,none,40,50,25,power=40;stage_mult=1.0
+977237,Stingmon,Champion,1.25,Rune Forest II,Plant,Spiking Strike,Plant,TS,single_unverified,0,none,65,110,50,power=65;stage_mult=1.25
+977238,JewelBeemon,Ultimate,1.5,Guard Charge,Plant,Spike Buster,Plant,TS,single_unverified,0,none,25,190,50,power=25;stage_mult=1.5
+977241,Punimon,In-Training I,0.8,Heavy Strike I,Null,Acid Bubbles,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=0.8
+977242,Botamon,In-Training I,0.8,Heavy Strike I,Null,Acid Bubbles,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=0.8
+977243,Poyomon,In-Training I,0.8,Wolkenapalm I,Fire,Acid Bubbles,Fire,TS,single_unverified,0,none,35,25,12,power=35;stage_mult=0.8
+977244,Koromon,In-Training II,0.8,Aqua Pressure I,Water,Bubbles,Water,TS,single_unverified,0,none,40,30,15,power=40;stage_mult=0.8
+977245,Tanemon,In-Training II,0.8,Heavy Strike I,Null,Adhesive Bubble Blow,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=0.8
+977247,Tokomon,In-Training II,0.8,Heavy Strike I,Null,Bite,Null,TS,single_unverified,0,none,45,35,18,power=45;stage_mult=0.8
+977248,Nyaromon,In-Training II,0.8,Heavy Strike I,Null,Fox Tail,Null,TS,single_unverified,0,none,30,30,15,power=30;stage_mult=0.8
+977252,Veemon,Rookie,1.0,Heavy Strike I,Null,Veemon Headbutt,Null,TS-alias,single_unverified,0,none,45,55,28,power=45;stage_mult=1.0
+977253,ExVeemon,Champion,1.25,Wind Claw I,Wind,Vee Laser,Wind,TS-alias,single_unverified,0,none,70,90,45,power=70;stage_mult=1.25
+977254,Paildramon,Ultimate,1.5,Acceleration Boost,Null,Death Parade Blaster,Null,TS,single_unverified,0,none,15,210,50,power=15;stage_mult=1.5
+977255,ImperialdramonDM,Mega,1.75,Wolkenapalm III,Dark,Mega Death,Dark,TS,single_unverified,0,none,80,305,50,power=80;stage_mult=1.75
+977256,Hawkmon,Rookie,1.0,Wind Claw I,Wind,Feather Slash,Wind,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+977257,Aquilamon,Champion,1.25,Heavy Strike II,Wind,Glide Horn,Wind,TS,single_unverified,0,none,65,90,45,power=65;stage_mult=1.25
+977258,Silphymon,Ultimate,1.5,Power Energy II,Wind,Top Gun,Wind,TS,single_unverified,0,none,90,150,50,power=90;stage_mult=1.5
+977259,Valkyrimon,Mega,1.75,Gale Storm III,Ice,Fenrir Sword,Ice,TS,single_unverified,0,none,90,220,50,power=90;stage_mult=1.75
+977260,Armadillomon,Rookie,1.0,Comet Hammer I,Earth,Diamond Shell,Earth,TS,single_unverified,0,none,45,50,25,power=45;stage_mult=1.0
+977261,Ankylomon,Champion,1.25,Awesome Quake II,Earth,Tail Hammer,Earth,TS,single_unverified,0,none,65,85,42,power=65;stage_mult=1.25
+977262,Shakkoumon,Ultimate,1.5,Attack Reflect,Light,Disaster Blaster,Light,TS,single_unverified,0,none,80,150,50,power=80;stage_mult=1.5
+977264,Guilmon,Rookie,1.0,Wolkenapalm I,Fire,Rock Breaker,Fire,TS,single_unverified,0,none,45,60,30,power=45;stage_mult=1.0
+977265,Growlmon,Champion,1.25,Wolkenapalm I,Fire,Exhaust Flame,Fire,TS-alias,single_unverified,0,none,70,95,48,power=70;stage_mult=1.25
+977267,Gallantmon,Mega,1.75,Saint Knuckle I,Light,Lightning Joust,Light,TS-alias,single_unverified,0,none,90,220,50,power=90;stage_mult=1.75
+977268,Renamon,Rookie,1.0,Crescent Leaf I,Plant,Diamond Storm,Plant,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+977269,Kyubimon,Champion,1.25,Reset Body,Fire,Fox Tail Inferno,Fire,TS,single_unverified,0,none,70,95,48,power=70;stage_mult=1.25
+977270,Taomon,Ultimate,1.5,Attack Reflect,Dark,Talisman of Light,Dark,TS,single_unverified,0,none,80,140,50,power=80;stage_mult=1.5
+977271,Sakuyamon,Mega,1.75,Hell Crusher III,Light,Amethyst Mandala,Light,TS,single_unverified,0,none,55,290,50,power=55;stage_mult=1.75
+977272,Terriermon,Rookie,1.0,Wind Claw I,Wind,Terrier Tornado,Wind,TS,single_unverified,0,none,30,70,35,power=30;stage_mult=1.0
+977273,Gargomon,Champion,1.25,Crush Blade II,Steel,Dumdum Uppercut,Steel,TS,single_unverified,0,none,65,80,40,power=65;stage_mult=1.25
+977274,Rapidmon,Ultimate,1.5,Nanomachine Break II,Electricity,Golden Triangle,Electricity,TS,single_unverified,0,none,80,155,50,power=80;stage_mult=1.5
+977275,MegaGargomon,Mega,1.75,Wolkenapalm I,Fire,Burst Shot,Fire,TS-alias,single_unverified,0,none,55,,,power=55;stage_mult=1.75
+977276,Tapirmon,Rookie,1.0,Shadow Fang I,Dark,Walking Dream,Dark,UltimatePack,single,0,unmapped_status_4,15,15,10,power=15;stage_mult=1.0
+977277,Bakemon,Champion,1.25,Venom Trap,,Death Charm,,TS,single_unverified,0,none,15,,,power=15;stage_mult=1.25
+977278,Phantomon,Ultimate,1.5,Heavy Strike I,Neutral,Soul Chopper,Neutral,TS-alias,single_unverified,0,none,15,,,power=15;stage_mult=1.5
+977279,Piedmon,Mega,1.75,Critical Break,Wind,Trump Sword,Wind,TS,single_unverified,0,none,70,315,50,power=70;stage_mult=1.75
+977280,DemiDevimon,Rookie,1.0,Shadow Fang I,Dark,Demi Darts,Dark,TS-alias,single_unverified,0,none,25,70,35,power=25;stage_mult=1.0
+977281,Devimon,Champion,1.25,Mental Break,Dark,Death Claw,Dark,TS,single_unverified,0,none,65,95,48,power=65;stage_mult=1.25
+977282,Myotismon,Ultimate,1.5,Shadow Fang I,Dark,Night Raid,Dark,TS-alias,single_unverified,0,none,85,165,50,power=85;stage_mult=1.5
+977283,VenomMyotismon,Mega,1.75,Mental Break,Null,Venom Infusion,Null,TS,single_unverified,0,poison_dot,85,225,50,power=85;stage_mult=1.75
+977284,Monodramon,Rookie,1.0,Heavy Strike I,Null,Knuckle Beater,Null,TS,single_unverified,0,none,60,60,30,power=60;stage_mult=1.0
+977285,Strikedramon,Champion,1.25,Full Metal Pile II,Fire,Fang Strike,Fire,TS,single_unverified,0,none,65,90,45,power=65;stage_mult=1.25
+977286,Cyberdramon,Ultimate,1.5,Thunder Fall II,Null,Desolation Claw,Null,TS,single_unverified,0,none,85,175,50,power=85;stage_mult=1.5
+977287,Justimon,Mega,1.75,Attack Field,Null,Justice Kick,Null,TS,single_unverified,0,none,105,245,50,power=105;stage_mult=1.75
+977288,Solarmon,Rookie,1.0,Saint Knuckle I,Light,Shiny Ring,Light,TS,single_unverified,0,none,10,55,28,power=10;stage_mult=1.0
+977289,Starmon,Champion,1.25,Hate Charge,Earth,Meteor Shower,Earth,TS,single_unverified,0,none,10,110,50,power=10;stage_mult=1.25
+977290,SuperStarmon,Ultimate,1.5,Shine Burst II,Light,Haley Storm,Light,TS,single_unverified,0,none,90,155,50,power=90;stage_mult=1.5
+977291,PrinceMamemon,Mega,1.75,Critical Field,Null,Smile Warhead,Null,TS,single_unverified,0,none,95,230,50,power=95;stage_mult=1.75
+977292,Ryudamon,Rookie,1.0,Crush Blade I,Steel,Iai Blade,Steel,TS,single_unverified,0,none,45,50,25,power=45;stage_mult=1.0
+977293,Ginryumon,Champion,1.25,Critical Field,Steel,Metal Armor Blade,Steel,TS,single_unverified,0,none,65,85,42,power=65;stage_mult=1.25
+977294,Hisyaryumon,Ultimate,1.5,Heavy Strike II,Steel,Legendary Dragon Blade,Steel,TS,single_unverified,0,none,80,190,50,power=80;stage_mult=1.5
+977295,Ouryumon,Mega,1.75,Acceleration Boost,Electricity,Eiseiryuojin,Electricity,TS,single_unverified,0,none,90,,,power=90;stage_mult=1.75
+977296,Lunamon,Rookie,1.0,Aqua Pressure I,Water,Tearing Shot,Water,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+977297,Lekismon,Champion,1.25,Frozen Bullet II,Water,Moon Night Bomb,Water,TS,single_unverified,0,none,60,85,42,power=60;stage_mult=1.25
+977298,Crescemon,Ultimate,1.5,X-Heal,Ice,Lunatic Dance,Ice,TS,single_unverified,0,none,20,165,50,power=20;stage_mult=1.5
+977299,Dianamon,Mega,1.75,Magic Break,Ice,Arrow of Artemis,Ice,TS,single_unverified,0,none,90,250,50,power=90;stage_mult=1.75
+978300,Dracmon,Rookie,1.0,Shadow Fang I,Dark,Eye of Nightmares,Dark,TS-alias,single_unverified,0,none,45,55,28,power=45;stage_mult=1.0
+978301,Sangloupmon,Champion,1.25,Nightmare II,Dark,Sticker Blade,Dark,TS,single_unverified,0,none,20,85,42,power=20;stage_mult=1.25
+978302,Matadormon,Ultimate,1.5,Shadow Fang I,Dark,Earth-Shattering Stomp,Dark,TS-alias,single_unverified,0,none,25,150,50,power=25;stage_mult=1.5
+978303,GranDracmon,Mega,1.75,Icicle Edge I,Ice,Crystal Revolution,Ice,TS-alias,single_unverified,0,none,55,315,50,power=55;stage_mult=1.75
+978304,Kotemon,Rookie,1.0,Wolkenapalm I,Fire,Hothead,Fire,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+978305,Dinohyumon,Champion,1.25,Heavy Strike I,Neutral,Lizard Dance,Neutral,UltimatePack,single,0,none,30,15,10,power=30;stage_mult=1.25
+978306,Knightmon,Ultimate,1.5,Hate Charge,Steel,Berserk Sword,Steel,TS,single_unverified,0,none,120,160,50,power=120;stage_mult=1.5
+978307,SlashAngemon,Mega,1.75,Saint Knuckle III,Steel,Golden Ripper,Steel,TS,single_unverified,0,none,30,210,50,power=30;stage_mult=1.75
+978308,FunBeemon,Rookie,1.0,Heavy Strike I,Null,Gear Stinger,Null,TS,single_unverified,0,none,20,60,30,power=20;stage_mult=1.0
+978309,Waspmon,Champion,1.25,Speed Bind,Electricity,Turbo Stinger,Electricity,TS,single_unverified,0,none,15,105,50,power=15;stage_mult=1.25
+978310,CannonBeemon,Ultimate,1.5,Power Energy II,Electricity,Nitro Stinger,Electricity,TS,single_unverified,0,none,85,160,50,power=85;stage_mult=1.5
+978311,TigerVespamon,Mega,1.75,Heavy Strike III,Electricity,Mach Stinger V,Electricity,TS,single_unverified,0,none,15,245,50,power=15;stage_mult=1.75
+978312,Lalamon,Rookie,1.0,Crescent Leaf I,Plant,Seed Blast,Plant,TS,single_unverified,0,none,15,55,28,power=15;stage_mult=1.0
+978313,Sunflowmon,Champion,1.25,Holy Light II,Plant,Sunshine Beam,Plant,TS,single_unverified,0,none,105,95,48,power=105;stage_mult=1.25
+978314,Lilamon,Ultimate,1.5,Normalize,Plant,Lila Shower,Plant,TS,single_unverified,0,none,50,195,50,power=50;stage_mult=1.5
+978316,ToyAgumon,Rookie,1.0,Heavy Strike I,Null,Plastic Blaze,Null,TS,single_unverified,0,none,50,60,30,power=50;stage_mult=1.0
+978317,Tankmon,Champion,1.25,Wolkenapalm II,Fire,Hyper Cannon,Fire,TS,single_unverified,0,none,105,100,50,power=105;stage_mult=1.25
+978318,Tankdramon,Ultimate,1.5,Thunder Fall III,Fire,Striver Cannon,Fire,TS,single_unverified,0,none,125,165,50,power=125;stage_mult=1.5
+978319,Gundramon,Mega,1.75,Wolkenapalm III,Steel,Gewalt Schwärmer,Steel,TS,single_unverified,0,none,35,290,50,power=35;stage_mult=1.75
+978320,Shamamon,Rookie,1.0,Heavy Strike I,Null,Shama Hammer,Null,TS,single_unverified,0,none,50,60,30,power=50;stage_mult=1.0
+978321,Fugamon,Champion,1.25,Comet Hammer II,Wind,Evil Hurricane,Wind,TS,single_unverified,0,none,40,115,50,power=40;stage_mult=1.25
+978322,Volcanomon,Ultimate,1.5,Heavy Strike I,Null,Big Bang Voice,Null,TS-alias,single_unverified,0,none,0,,,power=0;stage_mult=1.5
+978323,PileVolcanomon,Mega,1.75,Wolkenapalm I,Fire,Volcanic Driver,Fire,TS-alias,single_unverified,0,none,90,230,50,power=90;stage_mult=1.75
+978324,Huckmon,Rookie,1.0,Heavy Strike I,Null,Fifth Rush,Null,TS-alias,single_unverified,0,none,14,50,25,power=14;stage_mult=1.0
+978325,BaoHuckmon,Champion,1.25,Full Metal Pile II,Null,Fif Cross,Null,TS,single_unverified,0,none,12,100,50,power=12;stage_mult=1.25
+978326,SaviorHuckmon,Ultimate,1.5,Attack Charge,Null,Trident Saber,Null,TS,single_unverified,0,none,25,165,50,power=25;stage_mult=1.5
+978327,Jesmon,Mega,1.75,Attack Field,Null,Judgment of the Blade,Null,TS,single_unverified,0,none,18,260,50,power=18;stage_mult=1.75
+978332,Otamamon,Rookie,1.0,Aqua Pressure I,Water,Lullaby Bubble,Water,TS,single_unverified,0,none,40,50,25,power=40;stage_mult=1.0
+978333,Gekomon,Champion,1.25,Magic Field,Water,Symphony Crusher,Water,TS,single_unverified,0,none,60,100,50,power=60;stage_mult=1.25
+978334,ShogunGekomon,Ultimate,1.5,Heavy Strike I,Null,Musical Fist,Null,TS-alias,single_unverified,0,none,90,180,50,power=90;stage_mult=1.5
+978335,Bacchusmon,Mega,1.75,Character Reversal,Null,Cook of the Abyss,Null,TS,single_unverified,0,none,90,260,50,power=90;stage_mult=1.75
+978336,Dorumon,Rookie,1.0,Crush Blade I,Steel,Metal Cannon,Steel,TS,single_unverified,0,none,50,50,25,power=50;stage_mult=1.0
+978337,Dorugamon,Champion,1.25,Speed Field,Steel,Power Metal,Steel,TS,single_unverified,0,none,70,85,42,power=70;stage_mult=1.25
+978338,DoruGreymon,Ultimate,1.5,Crush Blade II,Steel,Metal Meteor,Steel,TS,single_unverified,0,none,50,180,50,power=50;stage_mult=1.5
+978339,Dorugoramon,Mega,1.75,Attack Field,Steel,Brave Metal,Steel,TS,single_unverified,0,none,95,205,50,power=95;stage_mult=1.75
+978340,Elecmon,Rookie,1.0,Nanomachine Break I,Electricity,Sparkling Thunder,Electricity,TS,single_unverified,0,none,40,55,28,power=40;stage_mult=1.0
+978341,Aegiomon,Champion,1.25,Shock Plasma II,Null,Attract Echo,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=1.25
+978342,Aegiochusmon,Ultimate,1.5,Curse Barrier,Electricity,Bolt Break Knockdown,Electricity,TS,single_unverified,0,none,25,155,50,power=25;stage_mult=1.5
+978343,Jupitermon,Mega,1.75,Shine Burst III,Electricity,Wide Plasment,Electricity,TS,single_unverified,0,none,55,,,power=55;stage_mult=1.75
+978344,Muchomon,Rookie,1.0,Heavy Strike I,Null,Tropical Beak,Null,TS,single_unverified,0,none,15,55,28,power=15;stage_mult=1.0
+978345,Airdramon,Champion,1.25,Guard Bind,Wind,Spinning Needle,Wind,TS,single_unverified,0,none,40,115,50,power=40;stage_mult=1.25
+978346,AeroVeedramon,Ultimate,1.5,Power Energy II,Wind,Dragon Impulse,Wind,TS,single_unverified,0,none,90,150,50,power=90;stage_mult=1.5
+978347,UlforceVeedramon,Mega,1.75,Saint Knuckle I,Light,The Ray of Victory,Light,TS-alias,single_unverified,0,none,55,,,power=55;stage_mult=1.75
+978348,SnowGoblimon,Rookie,1.0,Aqua Pressure I,Water,Snow Goblin Volt,Water,UltimatePack,single,0,unmapped_status_5,65,5,10,power=65;stage_mult=1.0
+978349,Hyogamon,Champion,1.25,Icicle Edge I,Ice,Snow Punch,Ice,TS-alias,single_unverified,0,none,60,90,45,power=60;stage_mult=1.25
+978350,IceLeomon,Ultimate,1.5,Icicle Edge I,Ice,Fist of Ice,Ice,TS-alias,single_unverified,0,none,90,155,50,power=90;stage_mult=1.5
+978351,SaberLeomon,Mega,1.75,Heavy Strike III,Wind,Howling Crusher,Wind,TS,single_unverified,0,none,95,220,50,power=95;stage_mult=1.75
+978352,Chuumon,Rookie,1.0,Wolkenapalm I,Fire,Cheese Bomb,Fire,TS-alias,single_unverified,0,none,40,55,28,power=40;stage_mult=1.0
+978353,Sukamon,Champion,1.25,Curse Barrier,,Poop,,TS,single_unverified,0,none,1,,,power=1;stage_mult=1.25
+978354,Etemon,Ultimate,1.5,Awesome Quake II,Null,Love Serenade,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=1.5
+978356,Goblimon,Rookie,1.0,Wolkenapalm I,Fire,Goblin Strike,Fire,TS-alias,single_unverified,0,none,40,55,28,power=40;stage_mult=1.0
+978357,Ogremon,Champion,1.25,Shadow Fang I,Dark,Pummel Whack,Dark,TS-alias,single_unverified,0,none,60,85,42,power=60;stage_mult=1.25
+978358,SkullSatamon,Ultimate,1.5,Hell Crusher II,Dark,Nail Bone,Dark,TS,single_unverified,0,none,50,190,50,power=50;stage_mult=1.5
+978359,Barbamon,Mega,1.75,Character Reversal,Dark,Pandemonium Lost,Dark,TS,single_unverified,0,none,70,305,50,power=70;stage_mult=1.75
+978360,Gaomon,Rookie,1.0,Wind Claw I,Wind,Double Backhand,Wind,TS,single_unverified,0,none,25,70,35,power=25;stage_mult=1.0
+978361,Gaogamon,Champion,1.25,Speed Field,Wind,Spiral Blow,Wind,TS,single_unverified,0,none,70,90,45,power=70;stage_mult=1.25
+978362,MachGaogamon,Ultimate,1.5,Crush Blade II,Wind,Winning Knuckle,Wind,TS,single_unverified,0,none,90,150,50,power=90;stage_mult=1.5
+978363,MirageGaogamon,Mega,1.75,Gale Storm III,Light,Full Moon Blaster,Light,TS,single_unverified,0,none,95,240,50,power=95;stage_mult=1.75
+978364,Floramon,Rookie,1.0,Crescent Leaf I,Plant,Rain of Pollen,Plant,TS,single_unverified,0,none,20,65,32,power=20;stage_mult=1.0
+978365,Kiwimon,Champion,1.25,Revive,Fire,Pummel Peck,Fire,TS,single_unverified,0,none,15,90,45,power=15;stage_mult=1.25
+978366,Deramon,Ultimate,1.5,Crescent Leaf I,Plant,Royal Nuts,Plant,UltimatePack,aoe,5,none,85,15,10,power=85;stage_mult=1.5
+978368,Dracomon,Rookie,1.0,Wolkenapalm I,Fire,Baby Breath,Fire,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+978370,Wingdramon,Ultimate,1.5,Magma Fall II,Fire,Blaze Sonic Breath,Fire,TS,single_unverified,0,none,80,185,50,power=80;stage_mult=1.5
+978371,Slayerdramon,Mega,1.75,Gale Storm III,Fire,Tenryu Slash,Fire,TS,single_unverified,0,none,90,280,50,power=90;stage_mult=1.75
+978372,Impmon,Rookie,1.0,Heavy Strike I,Null,Summon,Null,TS,single_unverified,0,none,60,60,30,power=60;stage_mult=1.0
+978374,Astamon,Ultimate,1.5,Wolkenapalm II,Dark,Mad Dog Fire,Dark,TS,single_unverified,0,none,25,150,50,power=25;stage_mult=1.5
+978375,Beelzemon,Mega,1.75,Crush Blade I,Steel,Double Impact,Steel,TS-alias,single_unverified,0,none,24,190,50,power=24;stage_mult=1.75
+978376,Hagurumon,Rookie,1.0,Shadow Fang I,Dark,Cog Crusher,Dark,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+978377,Guardromon,Champion,1.25,Acceleration Boost,Fire,Destruction Grenade,Fire,TS,single_unverified,0,none,65,100,50,power=65;stage_mult=1.25
+978378,Andromon,Ultimate,1.5,Thruster Metal II,Electricity,Spiral Sword,Electricity,TS,single_unverified,0,none,80,165,50,power=80;stage_mult=1.5
+978379,HiAndromon,Mega,1.75,Guard Break,Electricity,Atomic Ray,Electricity,TS,single_unverified,0,none,95,240,50,power=95;stage_mult=1.75
+978380,Gazimon,Rookie,1.0,Heavy Strike I,Null,Electric Stun Blast,Null,TS,single_unverified,0,paralyze_stun_2s,25,70,35,power=25;stage_mult=1.0
+978381,Dobermon,Champion,1.25,Ripping Net,Null,Grau Lärm,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=1.25
+978382,Cerberusmon,Ultimate,1.5,Shadow Fang I,Dark,Mad Dog Fire,Dark,TS-alias,single_unverified,0,none,45,185,50,power=45;stage_mult=1.5
+978383,Plutomon,Mega,1.75,Wolkenapalm III,Dark,Hell's Gate,Dark,TS,single_unverified,0,none,90,210,50,power=90;stage_mult=1.75
+978384,Shoutmon,Rookie,1.0,Wolkenapalm I,Fire,Rock Soul,Fire,TS,single_unverified,0,none,40,60,30,power=40;stage_mult=1.0
+978385,ZubaEagermon,Champion,1.25,Acceleration Boost,Steel,Vantheon,Steel,TS,single_unverified,0,none,30,90,45,power=30;stage_mult=1.25
+978386,Duramon,Ultimate,1.5,Curse Barrier,Steel,Blinded,Steel,TS,single_unverified,0,none,70,150,50,power=70;stage_mult=1.5
+978387,Durandamon,Mega,1.75,Guard Field,Steel,Zwei Glänze,Steel,TS,single_unverified,0,none,90,230,50,power=90;stage_mult=1.75
+978388,Kokuwamon,Rookie,1.0,Nanomachine Break I,Electricity,Mini Scissor Claw,Electricity,TS,single_unverified,0,none,45,60,30,power=45;stage_mult=1.0
+978389,Kuwagamon,Champion,1.25,Character Reversal,Plant,Scissor Claw,Plant,TS,single_unverified,0,none,70,90,45,power=70;stage_mult=1.25
+978390,Okuwamon,Ultimate,1.5,Heavy Strike II,Plant,Double Scissor Claw,Plant,TS,single_unverified,0,none,85,200,50,power=85;stage_mult=1.5
+978391,GranKuwagamon,Mega,1.75,Attack Break,Plant,Dimension Scissor,Plant,TS,single_unverified,0,none,100,230,50,power=100;stage_mult=1.75
+978392,Keramon,Rookie,1.0,Shadow Fang I,Dark,Crazy Giggle,Dark,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+978393,Kurisarimon,Champion,1.25,Reset Body,Dark,Data Crusher,Dark,TS,single_unverified,0,none,60,85,42,power=60;stage_mult=1.25
+978394,Infermon,Ultimate,1.5,Heavy Strike II,Dark,Spider Shooter,Dark,TS,single_unverified,0,none,23,155,50,power=23;stage_mult=1.5
+978395,Diaboromon,Mega,1.75,Speed Break,Dark,Catastrophe Cannon,Dark,TS,single_unverified,0,none,35,220,50,power=35;stage_mult=1.75
+978396,Syakomon,Rookie,1.0,Aqua Pressure I,Water,Black Pearl Blast,Water,TS-alias,single_unverified,0,none,30,105,50,power=30;stage_mult=1.0
+978397,Octomon,Champion,1.25,Aqua Pressure I,Water,Spurting Ink,Water,UltimatePack,aoe,5,unmapped_status_1,40,10,10,power=40;stage_mult=1.25
+978398,Dragomon,Ultimate,1.5,Aqua Pressure I,Water,Forbidden Trident,Water,TS-alias,single_unverified,0,none,90,185,50,power=90;stage_mult=1.5
+978399,Vulcanusmon,Mega,1.75,Character Reversal,Steel,Appropriate Works,Steel,TS,single_unverified,0,none,25,215,50,power=25;stage_mult=1.75
+978400,Gizamon,Rookie,1.0,Heavy Strike I,Null,Spiral Edge,Null,TS,single_unverified,0,none,55,65,32,power=55;stage_mult=1.0
+978401,Cyclonemon,Champion,1.25,Critical Charge,Fire,Hyper Heat,Fire,TS,single_unverified,0,none,65,90,45,power=65;stage_mult=1.25
+978402,Grademon,Ultimate,1.5,Critical Charge,Steel,Cross Blade,Steel,TS,single_unverified,0,none,80,135,50,power=80;stage_mult=1.5
+978403,Dynasmon,Mega,1.75,Speed Break,Fire,Wyvern's Breath,Fire,TS,single_unverified,0,none,115,,,power=115;stage_mult=1.75
+978404,Kudamon,Rookie,1.0,Heavy Strike I,Null,Blinding Ray,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=1.0
+978405,Reppamon,Champion,1.25,Curse Barrier,Steel,Rolling Tackle,Steel,TS,single_unverified,0,none,30,85,42,power=30;stage_mult=1.25
+978407,Kentaurosmon,Mega,1.75,Wolkenapalm I,Fire,Bifrost,Fire,TS-alias,single_unverified,0,none,95,225,50,power=95;stage_mult=1.75
+978408,Zubamon,Rookie,1.0,Crush Blade I,Steel,Twenty Dive,Steel,TS,single_unverified,0,none,40,55,28,power=40;stage_mult=1.0
+978412,Lopmon,Rookie,1.0,Icicle Edge I,Ice,Blazing Ice,Ice,TS,single_unverified,0,none,50,55,28,power=50;stage_mult=1.0
+978413,Turuiemon,Champion,1.25,Acceleration Boost,Steel,Gauntlet Claw,Steel,TS,single_unverified,0,none,20,80,40,power=20;stage_mult=1.25
+978414,Antylamon,Ultimate,1.5,Aura,Wind,Bunny Blades,Wind,TS,single_unverified,0,none,40,150,50,power=40;stage_mult=1.5
+978416,Hyokomon,Rookie,1.0,Crush Blade I,Steel,Downward Cleave,Steel,TS,single_unverified,0,none,45,65,32,power=45;stage_mult=1.0
+978417,Buraimon,Champion,1.25,Shine Burst II,Steel,Dual Swallow Reversal,Steel,TS,single_unverified,0,none,30,90,45,power=30;stage_mult=1.25
+978420,Falcomon,Rookie,1.0,Crush Blade I,Steel,Ninja Blade,Steel,TS,single_unverified,0,none,25,65,32,power=25;stage_mult=1.0
+978421,Peckmon,Champion,1.25,Wind Claw II,Steel,Kunai Wing,Steel,TS,single_unverified,0,none,30,115,50,power=30;stage_mult=1.25
+978422,Crowmon,Ultimate,1.5,Wind Claw I,Wind,Savage Emperor,Wind,TS-alias,single_unverified,0,none,50,195,50,power=50;stage_mult=1.5
+978423,Ravemon,Mega,1.75,Speed Break,Electricity,Ame no Ohabari,Electricity,TS,single_unverified,0,none,55,310,50,power=55;stage_mult=1.75
+978424,Penmon,Rookie,1.0,Heavy Strike I,Null,Super Slap,Null,TS,single_unverified,0,none,15,55,28,power=15;stage_mult=1.0
+978427,Gryphonmon,Mega,1.75,Wind Claw I,Wind,Supersonic Voice,Wind,TS-alias,single_unverified,0,none,32,230,50,power=32;stage_mult=1.75
+978428,Crabmon,Rookie,1.0,Aqua Pressure I,Water,Water Shot,Water,UltimatePack,single,0,unmapped_status_5,55,15,10,power=55;stage_mult=1.0
+978429,Coelamon,Champion,1.25,Guard Field,Water,Fossil Bite,Water,TS,single_unverified,0,none,60,80,40,power=60;stage_mult=1.25
+978430,Scorpiomon,Ultimate,1.5,Comet Hammer I,Earth,Blackout,Earth,UltimatePack,single,0,unmapped_status_1,100,15,10,power=100;stage_mult=1.5
+978431,Pukumon,Mega,1.75,Venom Trap,Steel,Needle Squall,Steel,TS,single_unverified,0,none,30,295,50,power=30;stage_mult=1.75
+978432,Kamemon,Rookie,1.0,Aqua Pressure I,Water,Pointer Arrow,Water,TS,single_unverified,0,none,45,60,30,power=45;stage_mult=1.0
+978433,Gawappamon,Champion,1.25,Texture Blow,Water,DJ Shooter,Water,TS,single_unverified,0,none,70,90,45,power=70;stage_mult=1.25
+978434,Shaujinmon,Ultimate,1.5,Aqua Pressure I,Water,Kouyoujou: Hydro Descent,Water,TS-alias,single_unverified,0,none,50,195,50,power=50;stage_mult=1.5
+978435,JumboGamemon,Mega,1.75,Guard Field,Water,Megaton Hydro Laser,Water,TS,single_unverified,0,none,90,295,50,power=90;stage_mult=1.75
+978436,Gotsumon,Rookie,1.0,Comet Hammer I,Earth,Rock Fist,Earth,TS-alias,single_unverified,0,none,25,65,32,power=25;stage_mult=1.0
+978437,Golemon,Champion,1.25,Guard Field,Null,Crimson Curse,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=1.25
+978438,Meteormon,Ultimate,1.5,Comet Hammer I,Earth,Galactic Flare,Earth,TS-alias,single_unverified,0,none,15,205,50,power=15;stage_mult=1.5
+978439,Boltmon,Mega,1.75,Guard Break,Steel,Tomahawk Stinger,Steel,TS,single_unverified,0,none,130,185,50,power=130;stage_mult=1.75
+978440,Coronamon,Rookie,1.0,Wolkenapalm I,Fire,Corona Flame,Fire,TS,single_unverified,0,none,45,75,38,power=45;stage_mult=1.0
+978441,Firamon,Champion,1.25,Shine Burst II,Fire,Flame Dive,Fire,TS,single_unverified,0,none,70,95,48,power=70;stage_mult=1.25
+978442,Flaremon,Ultimate,1.5,Heavy Strike II,Fire,Crimson Wave of the Beast King,Fire,TS,single_unverified,0,none,90,155,50,power=90;stage_mult=1.5
+978443,Apollomon,Mega,1.75,Shine Burst III,Fire,Sol Blaster,Fire,TS,single_unverified,0,none,60,,,power=60;stage_mult=1.75
+978444,Bearmon,Rookie,1.0,Heavy Strike I,Null,Bear Fist,Null,TS,single_unverified,0,none,55,65,32,power=55;stage_mult=1.0
+978445,Grizzlymon,Champion,1.25,Heavy Strike I,Neutral,Maul Attack,Neutral,UltimatePack,single,0,none,90,10,10,power=90;stage_mult=1.25
+978446,GrapLeomon,Ultimate,1.5,Wind Claw II,Wind,The King of Fists,Wind,TS,single_unverified,0,none,80,145,50,power=80;stage_mult=1.5
+978447,BanchoLeomon,Mega,1.75,Speed Field,Light,Flashy Boss Punch,Light,TS,single_unverified,0,none,90,225,50,power=90;stage_mult=1.75
+978448,Mushroomon,Rookie,1.0,Crescent Leaf I,Plant,Fungus Crusher,Plant,TS-alias,single_unverified,0,none,20,65,32,power=20;stage_mult=1.0
+978449,Woodmon,Champion,1.25,Revive,Plant,Branch Drain,Plant,TS,single_unverified,0,none,65,95,48,power=65;stage_mult=1.25
+978450,Cherrymon,Ultimate,1.5,Crescent Leaf I,Plant,Cherry Bomb,Plant,TS-alias,single_unverified,0,none,15,185,50,power=15;stage_mult=1.5
+978452,Tsukaimon,Rookie,1.0,Shadow Fang I,Dark,Evil Spell,Dark,UltimatePack,single,0,unmapped_status_18,50,5,10,power=50;stage_mult=1.0
+979000,SkullGreymon,Ultimate,1.5,Hell Crusher II,Fire,Oblivion Bird,Fire,TS,single_unverified,0,none,90,155,50,power=90;stage_mult=1.5
+979001,RizeGreymon,Ultimate,1.5,Crush Blade II,Fire,Trident Revolver,Fire,TS,single_unverified,0,none,50,130,50,power=50;stage_mult=1.5
+979002,MetalGreymonVirus,Ultimate,1.5,Wolkenapalm I,Fire,Giga Destroyer,Fire,TS-alias,single_unverified,0,none,90,155,50,power=90;stage_mult=1.5
+979003,GeoGreymon,Champion,1.25,Hate Charge,Fire,Mega Burst,Fire,TS,single_unverified,0,none,70,95,48,power=70;stage_mult=1.25
+979004,Raptordramon,Champion,1.25,Critical Field,Steel,Ambush Crunch,Steel,TS,single_unverified,0,none,65,80,40,power=65;stage_mult=1.25
+979006,Numemon,Champion,1.25,Reset Body,,Poop Toss,,TS,single_unverified,0,none,5,,,power=5;stage_mult=1.25
+979008,Omnimon,Mega+,2.0,Wolkenapalm I,Fire,Transcendent Sword,Fire,TS-alias,single_unverified,0,none,80,,,power=80;stage_mult=2.0
+979009,Drimogemon,Champion,1.25,Awesome Quake II,Earth,Drill Spin,Earth,TS,single_unverified,0,none,65,115,50,power=65;stage_mult=1.25
+979010,Geremon,Champion,1.25,Character Reversal,Null,Hyper Smell,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=1.25
+979013,Wizardmon,Champion,1.25,Spell Boost,Electricity,Thunder Cloud,Electricity,TS,single_unverified,0,none,70,100,50,power=70;stage_mult=1.25
+979014,Snimon,Champion,1.25,Guard Bind,Dark,Shadow Sickle,Dark,TS,single_unverified,0,none,60,105,50,power=60;stage_mult=1.25
+979015,TyrantKabuterimon,Mega,1.75,Guard Break,Fire,Shine of Bee,Fire,TS,single_unverified,0,none,110,,,power=110;stage_mult=1.75
+979016,Mojyamon,Champion,1.25,Critical Break,Ice,Icicle Rod,Ice,TS,single_unverified,0,none,70,90,45,power=70;stage_mult=1.25
+979017,Vegiemon,Champion,1.25,Heavy Strike I,Null,Super Stinky Jet,Null,TS-alias,single_unverified,0,none,30,115,50,power=30;stage_mult=1.25
+979019,Ceresmon,Mega,1.75,Restore,Plant,Island Freefall,Plant,TS,single_unverified,0,none,55,285,50,power=55;stage_mult=1.75
+979020,RosemonBM,Mega+,2.0,X-Heal,Light,Aguichant Lèvres,Light,TS,single_unverified,0,none,95,,,power=95;stage_mult=2.0
+979021,Frigimon,Champion,1.25,Icicle Edge I,Ice,Sub-zero Ice Punch,Ice,TS-alias,single_unverified,0,none,40,120,50,power=40;stage_mult=1.25
+979022,IceDevimon,Champion,1.25,Texture Blow,Ice,Frost Claw,Ice,TS,single_unverified,0,none,65,100,50,power=65;stage_mult=1.25
+979024,Pegasusmon,Armor,1.25,Saint Knuckle I,Light,Star Shower,Light,UltimatePack,aoe,5,none,30,10,10,power=30;stage_mult=1.25
+979025,Centarumon,Champion,1.25,Saint Knuckle I,Light,Solar Ray,Light,UltimatePack,single,0,unmapped_status_17,80,10,10,power=80;stage_mult=1.25
+979026,Goldramon,Mega,1.75,Saint Knuckle I,Light,God Flame,Light,TS-alias,single_unverified,0,none,55,,,power=55;stage_mult=1.75
+979027,ClavisAngemon,Mega,1.75,Shock Plasma III,Light,The Key,Light,TS,single_unverified,0,none,55,,,power=55;stage_mult=1.75
+979028,Veedramon,Champion,1.25,Wolkenapalm I,Fire,V-Nova Blast,Fire,TS-alias,single_unverified,0,none,70,95,48,power=70;stage_mult=1.25
+979029,Magnadramon,Mega,1.75,Saint Knuckle I,Light,Fire Tornado,Light,TS-alias,single_unverified,0,none,90,220,50,power=90;stage_mult=1.75
+979030,Junomon,Mega,1.75,Acceleration Boost,Dark,Needle Hive,Dark,TS,single_unverified,0,none,30,210,50,power=30;stage_mult=1.75
+979031,Mastemon,Mega,1.75,X-Revive,Null,Chaos Degradation,Null,TS,single_unverified,0,none,65,,,power=65;stage_mult=1.75
+979032,Dokugumon,Champion,1.25,Critical Bind,Plant,Venom Blast,Plant,TS,single_unverified,0,poison_dot,60,80,40,power=60;stage_mult=1.25
+979033,Dinobeemon,Ultimate,1.5,Rune Forest II,Plant,Hell Masquerade,Plant,TS,single_unverified,0,none,25,175,50,power=25;stage_mult=1.5
+979034,Tyrannomon,Champion,1.25,Guard Break,Fire,Fire Breath,Fire,TS,single_unverified,0,none,70,95,48,power=70;stage_mult=1.25
+979035,GreymonBlue,Champion,1.25,Wolkenapalm I,Fire,Mega Flame,Fire,TS-alias,single_unverified,0,none,40,120,50,power=40;stage_mult=1.25
+979036,Megidramon,Mega,1.75,Crush Blade III,Fire,Megiddo Flame,Fire,TS,single_unverified,0,none,55,265,50,power=55;stage_mult=1.75
+979037,ChaosGallantmon,Mega,1.75,Shadow Fang I,Dark,Demonic Disaster,Dark,TS-alias,single_unverified,0,none,30,210,50,power=30;stage_mult=1.75
+979038,Venusmon,Mega,1.75,Restore,,Peace Fantasia,,TS,single_unverified,0,none,10,,,power=10;stage_mult=1.75
+979039,Kuzuhamon,Mega,1.75,Shine Burst III,Dark,Taizoukai Mandala,Dark,TS,single_unverified,0,none,55,280,50,power=55;stage_mult=1.75
+979040,Tuskmon,Champion,1.25,Attack Field,Null,Slamming Tusk,Null,TS,single_unverified,0,none,85,90,45,power=85;stage_mult=1.25
+979041,Meramon,Champion,1.25,Burst Flame II,Fire,Burning Fist,Fire,TS,single_unverified,0,none,20,90,45,power=20;stage_mult=1.25
+979042,BlueMeramon,Ultimate,1.5,Attack Bind,Ice,Cold Flame,Ice,TS,single_unverified,0,none,90,155,50,power=90;stage_mult=1.5
+979043,Enbarrmon,Ultimate,1.5,Safety Guard,Dark,Dead Angle Horn,Dark,TS,single_unverified,0,none,70,135,50,power=70;stage_mult=1.5
+979044,Creepymon,Mega,1.75,Wolkenapalm I,Fire,Flame Inferno,Fire,TS-alias,single_unverified,0,none,70,,,power=70;stage_mult=1.75
+979045,MaloMyotismon,Mega,1.75,Shadow Fang I,Dark,Pandemonium Flame,Dark,UltimatePack,single,0,unmapped_status_1,180,35,18,power=180;stage_mult=1.75
+979046,Deltamon,Champion,1.25,Hate Charge,Null,Triple Forces,Null,TS,single_unverified,0,none,25,100,50,power=25;stage_mult=1.25
+979047,GoldNumemon,Champion,1.25,Saint Knuckle II,,Goldurian Rush,,TS,single_unverified,0,none,2,,,power=2;stage_mult=1.25
+979048,GuardromonGold,Champion,1.25,Wolkenapalm I,Fire,Destruction Grenade,Fire,TS-alias,single_unverified,0,none,65,100,50,power=65;stage_mult=1.25
+979049,Monochromon,Champion,1.25,Heavy Strike II,Fire,Volcanic Strike,Fire,TS,single_unverified,0,none,70,95,48,power=70;stage_mult=1.25
+979050,Gaiomon,Mega,1.75,Acceleration Boost,Fire,Will-O'-Wisp Slash,Fire,TS,single_unverified,0,none,45,225,50,power=45;stage_mult=1.75
+979052,Icemon,Champion,1.25,Hate Charge,Ice,Iceball Bomb,Ice,TS,single_unverified,0,none,15,110,50,power=15;stage_mult=1.25
+979054,Musyamon,Champion,1.25,Critical Charge,Steel,Kirisute Gomen,Steel,TS,single_unverified,0,none,65,110,50,power=65;stage_mult=1.25
+979055,Deputymon,Champion,1.25,Heavy Strike I,Neutral,Justice Blaster,Neutral,UltimatePack,single,0,unmapped_status_17,70,10,10,power=70;stage_mult=1.25
+979056,Zanbamon,Mega,1.75,Heavy Strike III,Steel,Vorpal Blade,Steel,TS,single_unverified,0,none,100,290,50,power=100;stage_mult=1.75
+979057,Leopardmon,Mega,1.75,Saint Knuckle I,Light,Extinction Wave,Light,TS-alias,single_unverified,0,none,55,,,power=55;stage_mult=1.75
+979058,Flymon,Champion,1.25,Nanomachine Break II,Plant,Brown Stingers,Plant,TS,single_unverified,0,none,60,85,42,power=60;stage_mult=1.25
+979060,Lilithmon,Mega,1.75,Nightmare III,Dark,Phantom Pain,Dark,TS,single_unverified,0,none,55,280,50,power=55;stage_mult=1.75
+979061,Blimpmon,Champion,1.25,Hate Charge,Fire,Zeppelin Explosion,Fire,TS,single_unverified,0,none,60,115,50,power=60;stage_mult=1.25
+979062,Raremon,Champion,1.25,Ocean Wave II,Null,Sludge,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=1.25
+979063,Darkdramon,Mega,1.75,Heavy Strike III,Dark,Dark Roar,Dark,TS,single_unverified,0,none,90,240,50,power=90;stage_mult=1.75
+979064,Witchmon,Champion,1.25,Gale Storm II,Wind,Baluluna Gale,Wind,TS,single_unverified,0,none,60,85,42,power=60;stage_mult=1.25
+979065,Minotarumon,Champion,1.25,Comet Hammer I,Earth,Darkside Quake,Earth,TS-alias,single_unverified,0,none,40,115,50,power=40;stage_mult=1.25
+979066,Gankoomon,Mega,1.75,Heavy Strike III,Fire,Quake! Blast! Fire! Father!,Fire,TS,single_unverified,0,none,25,240,50,power=25;stage_mult=1.75
+979068,Alphamon,Mega,1.75,Restore,Light,Blade of the Dragon King,Light,TS,single_unverified,0,none,90,220,50,power=90;stage_mult=1.75
+979072,BlackGatomon,Champion,1.25,Shadow Fang I,Dark,Lightning Paw,Dark,TS-alias,single_unverified,0,none,70,90,45,power=70;stage_mult=1.25
+979074,Wendigomon,Champion,1.25,Comet Hammer I,Earth,Cable Crusher,Earth,UltimatePack,single,0,none,70,10,10,power=70;stage_mult=1.25
+979075,Ebemon,Mega,1.75,Thunder Fall III,Null,Brain Rupture,Null,TS,single_unverified,0,none,0,,,power=0;stage_mult=1.75
+979076,Leomon,Champion,1.25,Heavy Strike II,Earth,Fist of the Beast King,Earth,TS,single_unverified,0,none,70,85,42,power=70;stage_mult=1.25
+979077,Nanimon,Champion,1.25,Panic Wisp,,Poop Dunk,,TS,single_unverified,0,none,5,,,power=5;stage_mult=1.25
+979078,PlatinumNumemon,Mega,1.75,Thruster Metal III,,Platinum Excrement,,TS,single_unverified,0,none,2,,,power=2;stage_mult=1.75
+979079,ShineGreymon,Mega,1.75,Saint Knuckle III,Earth,GeoGrey Sword,Earth,TS,single_unverified,0,none,90,210,50,power=90;stage_mult=1.75
+979080,Clockmon,Champion,1.25,Spell Boost,Null,Chrono Breaker,Null,TS,single_unverified,0,none,60,90,45,power=60;stage_mult=1.25
+979081,BelphemonSM,Mega,1.75,Curse Barrier,Null,Eternal Nightmare,Null,TS,single_unverified,0,none,55,300,50,power=55;stage_mult=1.75
+979082,Mekanorimon,Champion,1.25,Nanomachine Break I,Electricity,Twin Beam,Electricity,UltimatePack,single,0,none,40,10,10,power=40;stage_mult=1.25
+979083,Craniamon,Mega,1.75,Mental Field,Steel,Waltz's End,Steel,TS,single_unverified,0,none,30,,,power=30;stage_mult=1.75
+979087,Shellmon,Champion,1.25,Ocean Wave II,Water,Hydro Blaster,Water,TS,single_unverified,0,none,60,90,45,power=60;stage_mult=1.25
+979088,Lanamon,Champion,1.25,Aqua Pressure I,Water,Rain Stream,Water,TS-alias,single_unverified,0,none,70,80,40,power=70;stage_mult=1.25
+979089,Wolfmon,Champion,1.25,Shine Burst II,Light,Zwei Sieger,Light,TS,single_unverified,0,none,75,85,42,power=75;stage_mult=1.25
+979090,Eaglemon,Mega,1.75,Saint Knuckle I,Light,Mystic Break,Light,UltimatePack,single,0,unmapped_status_24,130,20,10,power=130;stage_mult=1.75
+979096,Marsmon,Mega,1.75,Heavy Strike III,Fire,Corona Sanctions,Fire,TS,single_unverified,0,none,90,230,50,power=90;stage_mult=1.75
+979098,Megadramon,Ultimate,1.5,Crush Blade II,Fire,Eradication Attack,Fire,TS,single_unverified,0,none,30,155,50,power=30;stage_mult=1.5
+979099,Kimeramon,Ultimate,1.5,Wolkenapalm I,Fire,Heat Viper,Fire,TS-alias,single_unverified,0,none,25,200,50,power=25;stage_mult=1.5
+979101,Parrotmon,Ultimate,1.5,Revive,Electricity,Mjölnir Thunder,Electricity,TS,single_unverified,0,none,90,160,50,power=90;stage_mult=1.5
+979102,SkullMeramon,Ultimate,1.5,Wolkenapalm I,Fire,Heavy Metal Fire,Fire,TS-alias,single_unverified,0,none,50,200,50,power=50;stage_mult=1.5
+979103,Pumpkinmon,Ultimate,1.5,Crescent Leaf I,Plant,Trick or Treat,Plant,TS-alias,single_unverified,0,none,80,145,50,power=80;stage_mult=1.5
+979105,Whamon,Ultimate,1.5,Guard Break,Water,Tidal Wave,Water,TS,single_unverified,0,none,45,190,50,power=45;stage_mult=1.5
+979106,SkullSeadramon,Ultimate,1.5,Nanomachine Break I,Electricity,Lightning Javelin,Electricity,TS,single_unverified,0,none,90,160,50,power=90;stage_mult=1.5
+979107,Sirenmon,Ultimate,1.5,Holy Light II,Wind,Symphony No. 1,Wind,TS,single_unverified,0,none,0,50,25,power=0;stage_mult=1.5
+979108,HippoGryphonmon,Ultimate,1.5,Wolkenapalm I,Fire,Heat Wave,Fire,TS-alias,single_unverified,0,none,50,200,50,power=50;stage_mult=1.5
+979109,Nefertimon,Armor,1.25,Holy Light II,Earth,Rosetta Stone,Earth,TS,single_unverified,0,none,75,90,45,power=75;stage_mult=1.25
+979110,Sharkmon,Ultimate,1.5,Lunatic Gate II,Steel,All-Out Bombardment,Steel,TS,single_unverified,0,none,45,175,50,power=45;stage_mult=1.5
+979111,WaruSeadramon,Ultimate,1.5,Hydro Water II,Dark,Darkstrom,Dark,TS,single_unverified,0,none,90,145,50,power=90;stage_mult=1.5
+980000,Abbadomon,,1.0,Shadow Fang I,Dark,Bingerard,Dark,UltimatePack,single,0,none,220,25,12,power=220;stage_mult=1.0
+980001,AegiochusmonB,,1.0,Heavy Strike I,Neutral,Powered Ignition,Neutral,UltimatePack,single,0,none,250,15,10,power=250;stage_mult=1.0
+980002,AegiochusmonD,,1.0,Shadow Fang I,Dark,Triangler,Dark,UltimatePack,single,0,none,40,15,10,power=40;stage_mult=1.0
+980003,AegiochusmonG,,1.0,Crescent Leaf I,Plant,Plant Zone Cradle,Plant,UltimatePack,aoe,5,unmapped_status_4,80,25,12,power=80;stage_mult=1.0
+980004,AegiochusmonW,,1.0,Saint Knuckle I,Light,Lightning Shower,Light,UltimatePack,aoe,5,none,25,25,12,power=25;stage_mult=1.0
+980005,Aegisdramon,,1.0,Aqua Pressure I,Water,Tera Hydro Breath,Water,UltimatePack,single,0,unmapped_status_5,210,10,10,power=210;stage_mult=1.0
+980006,AgumonX,Rookie,1.0,Wolkenapalm I,Fire,Pepper Breath,Fire,UltimatePack,single,0,none,75,5,10,power=75;stage_mult=1.0
+980007,Akatorimon,,1.0,Wolkenapalm I,Fire,Chicken Red Eyes,Fire,UltimatePack,single,0,unmapped_status_5,80,10,10,power=80;stage_mult=1.0
+980008,Allomon,,1.0,Wind Claw I,Wind,Dino Burst,Wind,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980009,Amaterasumon,,1.0,Heavy Strike I,Neutral,Izu no Mitama,Neutral,UltimatePack,single,0,unmapped_status_5,130,15,10,power=130;stage_mult=1.0
+980010,Amphimon,,1.0,Aqua Pressure I,Water,Aqua Zanba,Water,UltimatePack,single,0,none,75,30,15,power=75;stage_mult=1.0
+980016,AngemonPriest,,1.0,Saint Knuckle I,Light,Heaven's Gate,Light,UltimatePack,single,0,unmapped_status_8,105,15,10,power=105;stage_mult=1.0
+980017,Angoramon,Rookie,1.0,Heavy Strike I,Neutral,Double Lariat,Neutral,UltimatePack,single,0,none,40,15,10,power=40;stage_mult=1.0
+980018,Anomalocarimon,,1.0,Ocean Wave II,Water,Stinger Surprise,Water,TS,single_unverified,0,none,35,135,50,power=35;stage_mult=1.0
+980019,Anubismon,,1.0,Saint Knuckle I,Light,Pyramid Power,Light,UltimatePack,aoe,5,none,85,20,10,power=85;stage_mult=1.0
+980020,Apemon,,1.0,Heavy Strike I,Neutral,Mega Bone Stick,Neutral,UltimatePack,single,0,unmapped_status_17,85,10,10,power=85;stage_mult=1.0
+980021,ApolloWhisper,,1.0,Saint Knuckle I,Light,Sol Blaster,Light,UltimatePack,single,0,none,235,40,20,power=235;stage_mult=1.0
+980022,Arbormon,,1.0,Heavy Strike I,Neutral,Roundhouse Punt,Neutral,UltimatePack,single,0,none,75,10,10,power=75;stage_mult=1.0
+980023,Arcturusmon,,1.0,Shadow Fang I,Dark,Black Death,Dark,UltimatePack,single,0,unmapped_status_8,145,25,12,power=145;stage_mult=1.0
+980024,ArgomonMega,,1.0,Shadow Fang I,Dark,Terabyte Disaster,Dark,UltimatePack,single,0,none,20,25,12,power=20;stage_mult=1.0
+980025,ArgomonUlt,,1.0,Shadow Fang I,Dark,Elimination Line,Dark,UltimatePack,single,0,unmapped_status_6,95,15,10,power=95;stage_mult=1.0
+980026,Arresterdra,,1.0,Wolkenapalm I,Fire,Prism Gallet,Fire,UltimatePack,single,0,unmapped_status_19,75,10,10,power=75;stage_mult=1.0
+980027,Asuramon,,1.0,Wolkenapalm I,Fire,Fire Fist of Shiva,Fire,UltimatePack,single,0,none,95,15,10,power=95;stage_mult=1.0
+980028,Baalmon,,1.0,Shadow Fang I,Dark,Kamiuchi,Dark,UltimatePack,single,0,none,100,15,10,power=100;stage_mult=1.0
+980029,Babamon,,1.0,Saint Knuckle I,Light,Empress Haze,Light,UltimatePack,aoe,5,none,95,20,10,power=95;stage_mult=1.0
+980030,Bagramon,,1.0,Shadow Fang I,Dark,Astral Snatcher,Dark,UltimatePack,single,0,none,162,35,18,power=162;stage_mult=1.0
+980031,BagramonDM,,1.0,Shadow Fang I,Dark,God of Death Snatcher,Dark,UltimatePack,single_unverified_target3,0,unmapped_status_9 10 11 12 13 14 15,0,35,18,power=0;stage_mult=1.0
+980032,BarbamonX,,1.0,Shadow Fang I,Dark,Lost in the Demon Palace,Dark,UltimatePack,aoe,5,none,220,40,20,power=220;stage_mult=1.0
+980033,Beastmon,,1.0,Shadow Fang I,Dark,Witch Warp,Dark,UltimatePack,aoe,5,none,40,20,10,power=40;stage_mult=1.0
+980035,BeelStarmonX,,1.0,Heavy Strike I,Neutral,Fly Bullet,Neutral,UltimatePack,single,0,none,160,20,10,power=160;stage_mult=1.0
+980036,BeelzemonX,,1.0,Shadow Fang I,Dark,Gluttony Flare,Dark,UltimatePack,single,0,none,200,40,20,power=200;stage_mult=1.0
+980037,BeelzemonXW,,1.0,Shadow Fang I,Dark,Oblivion Cannon,Dark,UltimatePack,single,0,none,180,35,18,power=180;stage_mult=1.0
+980038,Beetlemon,,1.0,Nanomachine Break I,Electricity,Thunder Fist,Electricity,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980039,BelleStarmon,,1.0,Heavy Strike I,Neutral,Fly Bullet,Neutral,UltimatePack,single,0,unmapped_status_16,40,20,10,power=40;stage_mult=1.0
+980040,BishopChessmon,,1.0,Saint Knuckle I,Light,Bishop Cross,Light,UltimatePack,aoe,5,none,75,15,10,power=75;stage_mult=1.0
+980041,BlackGrowlmon,,1.0,Wolkenapalm I,Fire,Plasma Blade,Fire,UltimatePack,single,0,none,40,10,10,power=40;stage_mult=1.0
+980042,BlackGuilmon,Rookie,1.0,Wolkenapalm I,Fire,Pyro Grenade,Fire,UltimatePack,single,0,none,70,5,10,power=70;stage_mult=1.0
+980043,Bladekuwagamon,,1.0,Nanomachine Break I,Electricity,Air Knife,Electricity,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980044,Blastmon,,1.0,Aqua Pressure I,Water,Ice Crystal Breath,Water,UltimatePack,single,0,none,140,25,12,power=140;stage_mult=1.0
+980046,Bloomlordmon,,1.0,Crescent Leaf I,Plant,Gran del Sol,Plant,UltimatePack,single,0,none,180,35,18,power=180;stage_mult=1.0
+980047,Blossomon,,1.0,Crescent Leaf I,Plant,Spiral Flower,Plant,UltimatePack,aoe,5,none,80,15,10,power=80;stage_mult=1.0
+980048,Boarmon,,1.0,Wolkenapalm I,Fire,Nose Blaster,Fire,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980049,Bokomon,Rookie,1.0,Heavy Strike I,Neutral,Monoshiri Book,Neutral,UltimatePack,single_unverified_target2,0,none,35,10,10,power=35;stage_mult=1.0
+980050,Bullmon,,1.0,Wolkenapalm I,Fire,Matador Dash,Fire,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980051,Bulucomon,Rookie,1.0,Aqua Pressure I,Water,Baby Hail,Water,UltimatePack,single,0,unmapped_status_5,65,10,10,power=65;stage_mult=1.0
+980052,Calumon,,1.0,Aqua Pressure I,Water,Kurumon Prayer,Water,UltimatePack,single_unverified_target3,0,none,30,20,10,power=30;stage_mult=1.0
+980053,Candlemon,Rookie,1.0,Wolkenapalm I,Fire,Dark Fire,Fire,UltimatePack,single,0,none,70,5,10,power=70;stage_mult=1.0
+980054,Cannondramon,,1.0,Wolkenapalm I,Fire,Grenade Storm,Fire,UltimatePack,single,0,unmapped_status_5,150,15,10,power=150;stage_mult=1.0
+980055,Caturamon,,1.0,Comet Hammer I,Earth,Howl of Power,Earth,UltimatePack,aoe,5,none,100,15,10,power=100;stage_mult=1.0
+980056,Cerberumon,,1.0,Critical Bind,Dark,Mad Dog Fire,Dark,TS,single_unverified,0,none,45,185,50,power=45;stage_mult=1.0
+980057,CerberusmonWM,,1.0,Shadow Fang I,Dark,Inferno Divide,Dark,UltimatePack,single,0,unmapped_status_24,85,10,10,power=85;stage_mult=1.0
+980058,CeresmonBird,,1.0,Crescent Leaf I,Plant,Island Freefall,Plant,UltimatePack,single,0,unmapped_status_8,135,10,10,power=135;stage_mult=1.0
+980059,CeresmonMed,,1.0,Crescent Leaf I,Plant,Karpos Hule,Plant,UltimatePack,single,0,unmapped_status_1,145,5,10,power=145;stage_mult=1.0
+980060,Cernumon,,1.0,Wind Claw I,Wind,Celtic Bind,Wind,UltimatePack,single,0,none,20,25,12,power=20;stage_mult=1.0
+980061,Chamblemon,,1.0,Crescent Leaf I,Plant,Chamble Bomb,Plant,UltimatePack,single,0,unmapped_status_1 2 3 4 5 6 7,80,10,10,power=80;stage_mult=1.0
+980062,Chamelemon,,1.0,Heavy Strike I,Neutral,Wide Eyes,Neutral,UltimatePack,single,0,none,65,5,10,power=65;stage_mult=1.0
+980063,ChaosDramX,,1.0,Nanomachine Break I,Electricity,Super Infinity Cannon,Electricity,UltimatePack,aoe,5,unmapped_status_3,120,30,15,power=120;stage_mult=1.0
+980066,ChoHakkaimon,,1.0,Heavy Strike I,Neutral,Home Run Blast,Neutral,UltimatePack,single,0,none,70,15,10,power=70;stage_mult=1.0
+980067,ClavisAngemon,,1.0,Shock Plasma III,Light,The Key,Light,TS,single_unverified,0,none,55,,,power=55;stage_mult=1.0
+980069,CrossUpMerva,,1.0,Shadow Fang I,Dark,Sexy the Cannon,Dark,UltimatePack,single,0,none,210,35,18,power=210;stage_mult=1.0
+980070,CrysPaledramon,,1.0,Aqua Pressure I,Water,Frozen Claw,Water,UltimatePack,single,0,unmapped_status_5,110,15,10,power=110;stage_mult=1.0
+980071,Cutemon,Rookie,1.0,Heavy Strike I,Neutral,Healing Glow,Neutral,UltimatePack,single_unverified_target2,0,unmapped_status_10,35,20,10,power=35;stage_mult=1.0
+980072,DaemonRobe,,1.0,Wolkenapalm I,Fire,Flame Inferno,Fire,UltimatePack,aoe,5,none,100,25,12,power=100;stage_mult=1.0
+980073,Daipenmon,,1.0,Aqua Pressure I,Water,Song of Thunder,Water,UltimatePack,single,0,unmapped_status_5,140,20,10,power=140;stage_mult=1.0
+980075,DarkKnightmonX,,1.0,Shadow Fang I,Dark,Cruel Tornado,Dark,UltimatePack,aoe,5,none,80,20,10,power=80;stage_mult=1.0
+980076,DarkLizardmon,,1.0,Wolkenapalm I,Fire,Dark Flare,Fire,UltimatePack,single,0,none,95,10,10,power=95;stage_mult=1.0
+980077,DarkNightmon,,1.0,Shadow Fang I,Dark,Twin Spear,Dark,UltimatePack,single,0,unmapped_status_19 17,180,18,10,power=180;stage_mult=1.0
+980079,DeadlyAxemon,,1.0,Shadow Fang I,Dark,Aqua Rage,Dark,UltimatePack,aoe,5,none,30,10,10,power=30;stage_mult=1.0
+980080,Deathmon,,1.0,Shadow Fang I,Dark,Death Arrow,Dark,UltimatePack,single,0,unmapped_status_8,135,20,10,power=135;stage_mult=1.0
+980081,DemiMeramon,,1.0,Wolkenapalm I,Fire,Fireball,Fire,UltimatePack,single,0,none,30,2,10,power=30;stage_mult=1.0
+980082,DemiVeemon,,1.0,Heavy Strike I,Neutral,Hop Attack,Neutral,UltimatePack,single,0,none,40,2,10,power=40;stage_mult=1.0
+980083,DemonX,,1.0,Wolkenapalm I,Fire,Flame Inferno,Fire,UltimatePack,single,0,unmapped_status_2,180,5,10,power=180;stage_mult=1.0
+980084,Devidramon,,1.0,Shadow Fang I,Dark,Crimson Claw,Dark,UltimatePack,single,0,none,90,10,10,power=90;stage_mult=1.0
+980085,DiJiangmon,,1.0,Shadow Fang I,Dark,Cursed Impact,Dark,UltimatePack,single,0,none,135,25,12,power=135;stage_mult=1.0
+980086,DiablomonX,,1.0,Shadow Fang I,Dark,Rewind Abyss 13,Dark,UltimatePack,single,0,none,175,25,12,power=175;stage_mult=1.0
+980087,Diarbbitmon,,1.0,Wind Claw I,Wind,Truskmore Advance,Wind,UltimatePack,single,0,none,35,5,10,power=35;stage_mult=1.0
+980088,Dinorexmon,,1.0,Wolkenapalm I,Fire,Demonic Flame,Fire,UltimatePack,single,0,none,180,40,20,power=180;stage_mult=1.0
+980089,Dinotigermon,,1.0,Comet Hammer I,Earth,Highland Fang,Earth,UltimatePack,single,0,none,70,20,10,power=70;stage_mult=1.0
+980090,Doggymon,,1.0,Heavy Strike I,Neutral,Distem Howling,Neutral,UltimatePack,single,0,unmapped_status_2,65,20,10,power=65;stage_mult=1.0
+980091,Dokugamon,,1.0,Crescent Leaf I,Plant,Poison Cobweb,Plant,UltimatePack,aoe,5,poison_dot,0,30,15,power=0;stage_mult=1.0
+980092,Dokunemon,Rookie,1.0,Crescent Leaf I,Plant,Worm Venom,Plant,UltimatePack,single,0,poison_dot,65,5,10,power=65;stage_mult=1.0
+980093,Dolphmon,,1.0,Aqua Pressure I,Water,Blast Away,Water,UltimatePack,single,0,none,35,10,10,power=35;stage_mult=1.0
+980094,DoneDevimon,,1.0,Shadow Fang I,Dark,Mias-spew,Dark,UltimatePack,single,0,none,50,20,10,power=50;stage_mult=1.0
+980095,Dorbickmon,,1.0,Wolkenapalm I,Fire,Dragon Breath Flame,Fire,UltimatePack,single,0,none,140,20,10,power=140;stage_mult=1.0
+980096,Duskmon,,1.0,Shadow Fang I,Dark,Chaos Field,Dark,UltimatePack,single_unverified_target3,0,unmapped_status_9 12 14 25,0,50,25,power=0;stage_mult=1.0
+980097,Ebidramon,,1.0,Heavy Strike I,Neutral,Twin Scissors,Neutral,UltimatePack,single,0,none,75,5,10,power=75;stage_mult=1.0
+980098,Eldoradimon,,1.0,Heavy Strike I,Neutral,Meteor Earthquake,Neutral,UltimatePack,aoe,5,unmapped_status_5,75,10,10,power=75;stage_mult=1.0
+980099,ElecmonViolet,Rookie,1.0,Nanomachine Break I,Electricity,Assassin Bolt,Electricity,UltimatePack,single,0,none,10,5,10,power=10;stage_mult=1.0
+980100,EosChampion,,1.0,Nanomachine Break I,Electricity,Bolt Rip,Electricity,UltimatePack,single,0,unmapped_status_3,70,5,10,power=70;stage_mult=1.0
+980101,Eosmon,,1.0,Heavy Strike I,Neutral,Cruel Rain,Neutral,UltimatePack,aoe,5,unmapped_status_16 17 18 19 24,0,40,20,power=0;stage_mult=1.0
+980102,EosmonUlt,,1.0,Nanomachine Break I,Electricity,Cutting Edge,Electricity,UltimatePack,single,0,unmapped_status_17,95,15,10,power=95;stage_mult=1.0
+980103,Erlangmon,,1.0,Heavy Strike I,Neutral,Howling Celestial Dog,Neutral,UltimatePack,single,0,none,150,25,12,power=150;stage_mult=1.0
+980104,ErlangmonBM,,1.0,Saint Knuckle I,Light,Wanxiang Yiguan,Light,UltimatePack,aoe,5,none,180,25,12,power=180;stage_mult=1.0
+980105,Flamemon,Rookie,1.0,Wolkenapalm I,Fire,Monkey Ball,Fire,UltimatePack,single,0,none,70,5,10,power=70;stage_mult=1.0
+980106,FlareLizamon,,1.0,Wolkenapalm I,Fire,Blaze Buster,Fire,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980107,Flybeemon,,1.0,Nanomachine Break I,Electricity,Lightning Sting,Electricity,UltimatePack,single,0,none,65,10,10,power=65;stage_mult=1.0
+980108,Fujinmon,,1.0,Wind Claw I,Wind,Critical Arms,Wind,UltimatePack,single,0,unmapped_status_16,35,20,10,power=35;stage_mult=1.0
+980109,GabumonX,Rookie,1.0,Wolkenapalm I,Fire,Blue Blaster,Fire,UltimatePack,single,0,unmapped_status_17,60,5,10,power=60;stage_mult=1.0
+980110,Galacticmon,,1.0,Nanomachine Break I,Electricity,Ragnarok Cannon,Electricity,UltimatePack,single,0,none,250,40,20,power=250;stage_mult=1.0
+980111,Gargoylemon,,1.0,Saint Knuckle I,Light,Freezing Wing,Light,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980112,GarurumonX,,1.0,Wolkenapalm I,Fire,Fox Fire,Fire,UltimatePack,single,0,unmapped_status_16 17 18 19,80,15,10,power=80;stage_mult=1.0
+980113,Gesomon,,1.0,Aqua Pressure I,Water,Coral Crusher,Water,UltimatePack,single,0,unmapped_status_2,70,15,10,power=70;stage_mult=1.0
+980114,GigaSeadramon,,1.0,Aqua Pressure I,Water,Giga Sea Destroyer,Water,UltimatePack,single,0,unmapped_status_3,130,20,10,power=130;stage_mult=1.0
+980115,Gigasmon,,1.0,Comet Hammer I,Earth,Quagmire Twister,Earth,UltimatePack,single,0,none,40,15,10,power=40;stage_mult=1.0
+980116,Gigimon,,1.0,Aqua Pressure I,Water,Frothy Spit,Water,UltimatePack,single,0,none,30,2,10,power=30;stage_mult=1.0
+980117,Giromon,,1.0,Heavy Strike I,Neutral,Guillo-Chain Saw,Neutral,UltimatePack,single,0,none,110,15,10,power=110;stage_mult=1.0
+980118,GizamonXT,,1.0,Nanomachine Break I,Electricity,XT Laser,Electricity,UltimatePack,single,0,unmapped_status_5,110,20,10,power=110;stage_mult=1.0
+980119,GizumonAT,,1.0,Heavy Strike I,Neutral,AT Laser,Neutral,UltimatePack,single,0,unmapped_status_19,150,10,10,power=150;stage_mult=1.0
+980120,Gladimon,,1.0,Heavy Strike I,Neutral,Wheel Rush,Neutral,UltimatePack,single,0,none,25,10,10,power=25;stage_mult=1.0
+980121,Goatmon,,1.0,Heavy Strike I,Neutral,Mystic Bell,Neutral,UltimatePack,single,0,unmapped_status_2,70,20,10,power=70;stage_mult=1.0
+980122,Gogmamon,,1.0,Saint Knuckle I,Light,Curse Refraction,Light,UltimatePack,single,0,none,110,25,12,power=110;stage_mult=1.0
+980123,Gokuwmon,,1.0,Shadow Fang I,Dark,Waking Shadow,Dark,UltimatePack,single,0,none,95,15,10,power=95;stage_mult=1.0
+980124,Gorillamon,,1.0,Heavy Strike I,Neutral,Energy Cannon,Neutral,UltimatePack,single,0,unmapped_status_19,150,10,10,power=150;stage_mult=1.0
+980126,Gravimon,,1.0,Comet Hammer I,Earth,Octogravity,Earth,UltimatePack,aoe,5,none,90,20,10,power=90;stage_mult=1.0
+980127,GreymonC,,1.0,Wolkenapalm I,Fire,Blaster Tail,Fire,UltimatePack,single,0,none,110,15,10,power=110;stage_mult=1.0
+980128,GreymonX,,1.0,Wolkenapalm I,Fire,Mega Flame,Fire,UltimatePack,single,0,none,85,10,10,power=85;stage_mult=1.0
+980129,Grottomon,,1.0,Comet Hammer I,Earth,Seismic Sledge,Earth,UltimatePack,single,0,none,75,5,10,power=75;stage_mult=1.0
+980130,GrowmonX,,1.0,Wolkenapalm I,Fire,Exhaust Flame,Fire,UltimatePack,single,0,none,85,10,10,power=85;stage_mult=1.0
+980131,GuilmonX,Rookie,1.0,Wolkenapalm I,Fire,Fire Ball,Fire,UltimatePack,single,0,none,70,5,10,power=70;stage_mult=1.0
+980132,Gulfmon,,1.0,Shadow Fang I,Dark,Black Requiem,Dark,UltimatePack,aoe,5,unmapped_status_4,130,20,10,power=130;stage_mult=1.0
+980133,Gumdramon,Rookie,1.0,Heavy Strike I,Neutral,Ran-gum Break,Neutral,UltimatePack,single,0,none,70,5,10,power=70;stage_mult=1.0
+980134,Gummymon,,1.0,Aqua Pressure I,Water,Acid Bubbles,Water,UltimatePack,single,0,none,30,2,10,power=30;stage_mult=1.0
+980135,Gwappamon,,1.0,Heavy Strike I,Neutral,DJ Shooter,Neutral,UltimatePack,single,0,unmapped_status_18,75,10,10,power=75;stage_mult=1.0
+980136,Harpymon,,1.0,Wind Claw I,Wind,Wind Seeker,Wind,UltimatePack,single,0,none,75,15,10,power=75;stage_mult=1.0
+980137,HeavyLeomon,,1.0,Heavy Strike I,Neutral,Sonic Excavator,Neutral,UltimatePack,single,0,none,180,35,18,power=180;stage_mult=1.0
+980139,Hexeblaumon,,1.0,Aqua Pressure I,Water,Hectoage Blizzard,Water,UltimatePack,aoe,5,none,80,25,12,power=80;stage_mult=1.0
+980140,HououmonX,,1.0,Saint Knuckle I,Light,Starlight Explosion X,Light,UltimatePack,aoe,5,none,130,25,12,power=130;stage_mult=1.0
+980141,Housemon,,1.0,Heavy Strike I,Neutral,Giant Attack,Neutral,UltimatePack,single,0,none,130,20,10,power=130;stage_mult=1.0
+980142,Huankunmon,,1.0,Aqua Pressure I,Water,Tidal Vortex,Water,UltimatePack,aoe,5,none,75,15,10,power=75;stage_mult=1.0
+980143,ImperialdramonB,,1.0,Shadow Fang I,Dark,Positron Laser Lance,Dark,UltimatePack,single,0,unmapped_status_3,140,10,10,power=140;stage_mult=1.0
+980144,Indramon,,1.0,Wind Claw I,Wind,Adhomukha,Wind,UltimatePack,single,0,none,110,15,10,power=110;stage_mult=1.0
+980145,Jagamon,,1.0,Crescent Leaf I,Plant,Smashed Potatoes,Plant,UltimatePack,single,0,unmapped_status_5,80,10,10,power=80;stage_mult=1.0
+980146,JagerLowee,,1.0,Shadow Fang I,Dark,Ebony Blast,Dark,UltimatePack,single,0,none,105,15,10,power=105;stage_mult=1.0
+980147,Jazamon,Rookie,1.0,Heavy Strike I,Neutral,Tap-tapping Pick,Neutral,UltimatePack,single,0,none,75,5,10,power=75;stage_mult=1.0
+980148,Jazardmon,,1.0,Heavy Strike I,Neutral,Sonic Vulcan,Neutral,UltimatePack,single,0,none,90,10,10,power=90;stage_mult=1.0
+980149,Jazarichmon,,1.0,Wolkenapalm I,Fire,Messer Spiral,Fire,UltimatePack,single,0,none,100,15,10,power=100;stage_mult=1.0
+980150,Jellymon,Rookie,1.0,Nanomachine Break I,Electricity,Bibi Thunder,Electricity,UltimatePack,single,0,none,60,5,10,power=60;stage_mult=1.0
+980151,JetMervamon,,1.0,Shadow Fang I,Dark,Love Poison,Dark,UltimatePack,single,0,poison_dot,105,10,10,power=105;stage_mult=1.0
+980152,JetSilphymon,,1.0,Wind Claw I,Wind,Ultra Turbulence,Wind,UltimatePack,single,0,none,125,25,12,power=125;stage_mult=1.0
+980153,Jijimon,,1.0,Comet Hammer I,Earth,Guard Stick,Earth,UltimatePack,single,0,none,25,20,10,power=25;stage_mult=1.0
+980154,Jokermon,,1.0,Heavy Strike I,Neutral,Lunatic Slash,Neutral,UltimatePack,single,0,unmapped_status_24,60,15,10,power=60;stage_mult=1.0
+980155,Jougamon,,1.0,Heavy Strike I,Neutral,Glowing Moon,Neutral,UltimatePack,single_unverified_target3,0,unmapped_status_10 11 25,75,90,45,power=75;stage_mult=1.0
+980156,JunoHysteric,,1.0,Shadow Fang I,Dark,Welcome Demise,Dark,UltimatePack,single,0,unmapped_status_8,155,15,10,power=155;stage_mult=1.0
+980157,JupitermonWM,,1.0,Saint Knuckle I,Light,Keraunos Divide,Light,UltimatePack,single,0,none,140,10,10,power=140;stage_mult=1.0
+980158,JustimonX,,1.0,Heavy Strike I,Neutral,Referee x Hikyaku,Neutral,UltimatePack,single,0,none,165,30,15,power=165;stage_mult=1.0
+980160,Kaguyamon,,1.0,Saint Knuckle I,Light,Taketori Monogatari,Light,UltimatePack,aoe,5,unmapped_status_8,105,25,12,power=105;stage_mult=1.0
+980161,Karatenmon,,1.0,Shadow Fang I,Dark,Harmony Swords,Dark,UltimatePack,single,0,unmapped_status_5,105,20,10,power=105;stage_mult=1.0
+980162,Kausgammamon,,1.0,Heavy Strike I,Neutral,Lamberta Kick,Neutral,UltimatePack,single,0,unmapped_status_18,75,15,10,power=75;stage_mult=1.0
+980163,Kazemon,,1.0,Wind Claw I,Wind,Tempest Twist,Wind,UltimatePack,single,0,unmapped_status_5,85,10,10,power=85;stage_mult=1.0
+980164,KingChessmon,,1.0,Shadow Fang I,Dark,Checkmate,Dark,UltimatePack,single,0,none,70,20,10,power=70;stage_mult=1.0
+980165,KingWhamon,,1.0,Aqua Pressure I,Water,Aqua Jet,Water,UltimatePack,aoe,5,unmapped_status_1 2 3 4 5 6 7,85,29,14,power=85;stage_mult=1.0
+980166,KnightChessmonB,,1.0,Heavy Strike I,Neutral,Big Darts,Neutral,UltimatePack,single,0,unmapped_status_19,75,10,10,power=75;stage_mult=1.0
+980167,KnightChessmonW,,1.0,Saint Knuckle I,Light,Knight Lancer,Light,UltimatePack,single,0,none,75,10,10,power=75;stage_mult=1.0
+980168,KoDokugumon,Rookie,1.0,Shadow Fang I,Dark,Poison Nails,Dark,UltimatePack,single,0,poison_dot,65,5,10,power=65;stage_mult=1.0
+980169,Kokomon,,1.0,Aqua Pressure I,Water,Acid Bubbles,Water,UltimatePack,single,0,none,30,2,10,power=30;stage_mult=1.0
+980170,Kongoumon,,1.0,Saint Knuckle I,Light,Vajra,Light,UltimatePack,aoe,5,none,35,20,10,power=35;stage_mult=1.0
+980171,Korikakumon,,1.0,Heavy Strike I,Neutral,Frozen Arrowheads,Neutral,UltimatePack,single,0,none,115,15,10,power=115;stage_mult=1.0
+980172,Kumamon,,1.0,Aqua Pressure I,Water,Blizzard Blaster,Water,UltimatePack,single,0,none,65,10,10,power=65;stage_mult=1.0
+980173,Kumbhiramon,,1.0,Saint Knuckle I,Light,Krimisa,Light,UltimatePack,aoe,5,none,75,15,10,power=75;stage_mult=1.0
+980174,Kunemon,Rookie,1.0,Nanomachine Break I,Electricity,Electric Thread,Electricity,UltimatePack,single,0,unmapped_status_3,65,5,10,power=65;stage_mult=1.0
+980175,Labramon,Rookie,1.0,Comet Hammer I,Earth,Retrieving,Earth,UltimatePack,single,0,none,65,5,10,power=65;stage_mult=1.0
+980176,Lamortmon,,1.0,Heavy Strike I,Neutral,Calamity Claws,Neutral,UltimatePack,single,0,none,125,5,10,power=125;stage_mult=1.0
+980177,Lampmon,,1.0,Heavy Strike I,Neutral,Golden Smog,Neutral,UltimatePack,single,0,none,120,20,10,power=120;stage_mult=1.0
+980178,LeviamonX,,1.0,Shadow Fang I,Dark,Biting Crush,Dark,UltimatePack,single,0,unmapped_status_8,160,25,12,power=160;stage_mult=1.0
+980179,Lianpumon,,1.0,Shadow Fang I,Dark,Nonuple Mask Attack,Dark,UltimatePack,aoe,5,none,30,10,10,power=30;stage_mult=1.0
+980180,LilimonX,,1.0,Crescent Leaf I,Plant,Flower Cannon,Plant,UltimatePack,single,0,unmapped_status_1,110,2,10,power=110;stage_mult=1.0
+980181,LilithmonX,,1.0,Shadow Fang I,Dark,Nazar Nail,Dark,UltimatePack,single,0,unmapped_status_1,270,50,25,power=270;stage_mult=1.0
+980182,Liollmon,Rookie,1.0,Comet Hammer I,Earth,Lio Claw,Earth,UltimatePack,single,0,none,60,5,10,power=60;stage_mult=1.0
+980183,LoaderLiomon,,1.0,Stone Cleave II,Steel,Bowling Storm,Steel,TS,single_unverified,0,none,25,160,50,power=25;stage_mult=1.0
+980185,Loweemon,,1.0,Shadow Fang I,Dark,Shadow Meteor,Dark,UltimatePack,single,0,none,80,2,10,power=80;stage_mult=1.0
+980186,LucemonLarv,,1.0,Shadow Fang I,Dark,Divine Atonement,Dark,UltimatePack,single,0,unmapped_status_8,130,15,10,power=130;stage_mult=1.0
+980187,Lynxmon,,1.0,Wolkenapalm I,Fire,Thermal Mane,Fire,UltimatePack,aoe,5,none,25,10,10,power=25;stage_mult=1.0
+980188,Madleomon,,1.0,Shadow Fang I,Dark,Beast Blaster,Dark,UltimatePack,single,0,none,110,10,10,power=110;stage_mult=1.0
+980189,MadleomonArm,,1.0,Heavy Strike I,Neutral,The Lion Sleeps Tonight,Neutral,UltimatePack,single,0,none,35,20,10,power=35;stage_mult=1.0
+980190,MadleomonFin,,1.0,Shadow Fang I,Dark,Necrotoxin Claw,Dark,UltimatePack,single,0,unmapped_status_5,105,30,15,power=105;stage_mult=1.0
+980191,MagnadramonX,,1.0,Saint Knuckle I,Light,Holy Blaze,Light,UltimatePack,aoe,5,none,100,25,12,power=100;stage_mult=1.0
+980192,MailBirdramon,,1.0,Wind Claw I,Wind,Plasma Cannon,Wind,UltimatePack,single,0,none,55,15,10,power=55;stage_mult=1.0
+980193,Maildramon,,1.0,Saint Knuckle I,Light,Lightning Spear,Light,UltimatePack,single,0,none,115,10,10,power=115;stage_mult=1.0
+980194,Majiramon,,1.0,Wolkenapalm I,Fire,Flaming Arrowheads,Fire,UltimatePack,aoe,5,none,75,15,10,power=75;stage_mult=1.0
+980195,Makuramon,,1.0,Shadow Fang I,Dark,Raurava,Dark,UltimatePack,single,0,none,110,15,10,power=110;stage_mult=1.0
+980196,MarinDevimon,,1.0,Aqua Pressure I,Water,Dark Deluge,Water,UltimatePack,single,0,unmapped_status_1,110,15,10,power=110;stage_mult=1.0
+980197,MasterTyranno,,1.0,Wolkenapalm I,Fire,Master Fire,Fire,UltimatePack,aoe,5,none,50,20,10,power=50;stage_mult=1.0
+980199,MegidramonX,,1.0,Wolkenapalm I,Fire,Megiddo Flame,Fire,UltimatePack,aoe,5,none,100,50,25,power=100;stage_mult=1.0
+980200,Mephistomon,,1.0,Shadow Fang I,Dark,Black Sabbath,Dark,UltimatePack,single,0,unmapped_status_8,180,30,15,power=180;stage_mult=1.0
+980201,Mercuremon,,1.0,Shadow Fang I,Dark,Dark Reflection,Dark,UltimatePack,single,0,unmapped_status_8,75,10,10,power=75;stage_mult=1.0
+980203,MetalGreymonC,,1.0,Wolkenapalm I,Fire,Giga Blaster,Fire,UltimatePack,single,0,unmapped_status_17,105,15,10,power=105;stage_mult=1.0
+980204,MetalKabuteri,,1.0,Nanomachine Break I,Electricity,Electron Cannon,Electricity,UltimatePack,single,0,none,115,15,10,power=115;stage_mult=1.0
+980205,Metallicdramon,,1.0,Nanomachine Break I,Electricity,Laser Cannon,Electricity,UltimatePack,single,0,unmapped_status_3,120,20,10,power=120;stage_mult=1.0
+980206,Mihiramon,,1.0,Heavy Strike I,Neutral,Tiger Wing Blades,Neutral,UltimatePack,single,0,none,115,15,10,power=115;stage_mult=1.0
+980208,Minotaurmon,,1.0,Attack Charge,Earth,Darkside Quake,Earth,TS,single_unverified,0,none,40,115,50,power=40;stage_mult=1.0
+980209,Mitamamon,,1.0,Nanomachine Break I,Electricity,Kaijinraidou,Electricity,UltimatePack,aoe,5,none,90,20,10,power=90;stage_mult=1.0
+980210,Monitamon,Rookie,1.0,Wind Claw I,Wind,Wind Wheel,Wind,UltimatePack,single,0,none,70,5,10,power=70;stage_mult=1.0
+980211,Monmon,Rookie,1.0,Comet Hammer I,Earth,Baby Sling,Earth,UltimatePack,single,0,none,65,5,10,power=65;stage_mult=1.0
+980212,Murmukusmon,,1.0,Wolkenapalm I,Fire,Gehenna Flame,Fire,UltimatePack,aoe,5,none,90,25,12,power=90;stage_mult=1.0
+980213,Neemon,Rookie,1.0,Comet Hammer I,Earth,I Like Beans,Earth,UltimatePack,aoe,5,unmapped_status_1,15,10,10,power=15;stage_mult=1.0
+980214,Negamon,,1.0,Shadow Fang I,Dark,Downer Eye,Dark,UltimatePack,single,0,none,30,2,10,power=30;stage_mult=1.0
+980215,NeoDevimon,,1.0,Heavy Strike I,Neutral,Guilty Claw,Neutral,UltimatePack,single,0,none,275,10,10,power=275;stage_mult=1.0
+980216,NeoMyotismon,,1.0,Shadow Fang I,Dark,Nightmare Leeches ,Dark,UltimatePack,aoe,5,none,85,15,10,power=85;stage_mult=1.0
+980217,Nezhamon,,1.0,Wolkenapalm I,Fire,Explosive Flame Spear,Fire,UltimatePack,single,0,none,180,30,15,power=180;stage_mult=1.0
+980218,NezhamonCM,,1.0,Wolkenapalm I,Fire,Six Deified Lotuses,Fire,UltimatePack,single,0,none,30,30,15,power=30;stage_mult=1.0
+980219,Ninjamon,,1.0,Wind Claw I,Wind,Iga-Style Sword Draw Skill,Wind,UltimatePack,aoe,5,none,45,10,10,power=45;stage_mult=1.0
+980221,Ogudomon,,1.0,Shadow Fang I,Dark,Oratio Grandiloqua,Dark,UltimatePack,aoe,5,unmapped_status_8,200,25,12,power=200;stage_mult=1.0
+980222,OgudomonX,,1.0,Shadow Fang I,Dark,Destiny Death Destruction,Dark,UltimatePack,single,0,unmapped_status_8,150,15,10,power=150;stage_mult=1.0
+980223,Olegmon,,1.0,Heavy Strike I,Neutral,Broadsword Boomerang,Neutral,UltimatePack,single,0,none,140,20,10,power=140;stage_mult=1.0
+980224,Omekamon,Rookie,1.0,Wolkenapalm I,Fire,Graffiti Rocket,Fire,UltimatePack,aoe,5,none,40,10,10,power=40;stage_mult=1.0
+980225,OphanimonFM,,1.0,Wolkenapalm I,Fire,Flame Hellscythe,Fire,UltimatePack,single,0,none,130,30,15,power=130;stage_mult=1.0
+980226,OphanimonFMX,,1.0,Wolkenapalm I,Fire,Flame Hellscythe,Fire,UltimatePack,single,0,unmapped_status_17,180,15,10,power=180;stage_mult=1.0
+980227,OphanimonX,,1.0,Saint Knuckle I,Light,Divine Light,Light,UltimatePack,aoe,5,none,7,10,10,power=7;stage_mult=1.0
+980228,Opossummon,Rookie,1.0,Wolkenapalm I,Fire,Mad Balloon Bombs,Fire,UltimatePack,aoe,5,unmapped_status_17,60,10,10,power=60;stage_mult=1.0
+980229,Ordinemon,,1.0,Shadow Fang I,Dark,End of the World,Dark,UltimatePack,aoe,5,unmapped_status_2,150,20,10,power=150;stage_mult=1.0
+980230,Ornismon,,1.0,Heavy Strike I,Neutral,Cosmic Ray,Neutral,UltimatePack,aoe,5,none,84,40,20,power=84;stage_mult=1.0
+980231,Pajiramon,,1.0,Heavy Strike I,Neutral,Vahnijvala,Neutral,UltimatePack,single,0,none,180,30,15,power=180;stage_mult=1.0
+980232,Paledramon,,1.0,Aqua Pressure I,Water,Ice Age,Water,UltimatePack,single,0,unmapped_status_5,80,10,10,power=80;stage_mult=1.0
+980233,PalmonX,Rookie,1.0,Crescent Leaf I,Plant,Poison Ivy,Plant,UltimatePack,single,0,poison_dot,75,5,10,power=75;stage_mult=1.0
+980234,Parasimon,,1.0,Nanomachine Break I,Electricity,Electric Bind,Electricity,UltimatePack,single,0,unmapped_status_3,130,5,10,power=130;stage_mult=1.0
+980235,PawnChessmonB,Rookie,1.0,Shadow Fang I,Dark,Pawn Spear,Dark,UltimatePack,single,0,unmapped_status_3,65,5,10,power=65;stage_mult=1.0
+980236,PawnChessmonW,Rookie,1.0,Saint Knuckle I,Light,Pawn Buckler,Light,UltimatePack,single,0,unmapped_status_3,65,5,10,power=65;stage_mult=1.0
+980238,Petaldramon,,1.0,Crescent Leaf I,Plant,Leaf Cyclone,Plant,UltimatePack,single,0,unmapped_status_1 2 3 4 5 6 7,90,10,10,power=90;stage_mult=1.0
+980240,Phascomon,Rookie,1.0,Heavy Strike I,Neutral,Evil Snore,Neutral,UltimatePack,single,0,unmapped_status_4,0,5,10,power=0;stage_mult=1.0
+980241,Piddomon,,1.0,Wolkenapalm I,Fire,Fire Feather,Fire,UltimatePack,aoe,5,none,25,10,10,power=25;stage_mult=1.0
+980242,Pipismon,,1.0,Wind Claw I,Wind,Crazy Sonic,Wind,UltimatePack,aoe,5,unmapped_status_2,65,20,10,power=65;stage_mult=1.0
+980243,PlesiomonX,,1.0,Aqua Pressure I,Water,Fantasy Mist,Water,UltimatePack,aoe,5,unmapped_status_4,125,30,15,power=125;stage_mult=1.0
+980244,Pomumon,Rookie,1.0,Heavy Strike I,Neutral,Fruits Rush,Neutral,UltimatePack,single,0,none,70,5,10,power=70;stage_mult=1.0
+980245,Ponchomon,,1.0,Comet Hammer I,Earth,Tequila Knuckle,Earth,UltimatePack,single,0,unmapped_status_17,75,10,10,power=75;stage_mult=1.0
+980246,Porcupamon,,1.0,Comet Hammer I,Earth,Slap and Rip,Earth,UltimatePack,single,0,none,85,10,10,power=85;stage_mult=1.0
+980247,Prairiemon,,1.0,Comet Hammer I,Earth,Sonic Ear,Earth,UltimatePack,single,0,none,90,10,10,power=90;stage_mult=1.0
+980248,PrinceMameX,,1.0,Heavy Strike I,Neutral,Smile Warhead,Neutral,UltimatePack,single,0,none,115,20,10,power=115;stage_mult=1.0
+980249,Proximamon,,1.0,Wolkenapalm I,Fire,Extinction Cloud,Fire,UltimatePack,single,0,none,150,20,10,power=150;stage_mult=1.0
+980250,Psychemon,Rookie,1.0,Nanomachine Break I,Electricity,Colorful Spark,Electricity,UltimatePack,single,0,unmapped_status_5,65,5,10,power=65;stage_mult=1.0
+980251,Pteromon,Rookie,1.0,Wind Claw I,Wind,Wind Slicer,Wind,UltimatePack,single,0,none,70,10,10,power=70;stage_mult=1.0
+980254,Quantumon,,1.0,Saint Knuckle I,Light,Hazy Time,Light,UltimatePack,single,0,none,100,25,12,power=100;stage_mult=1.0
+980255,Quartzmon,,1.0,Heavy Strike I,Neutral,Gyuputo Particle Cannon,Neutral,UltimatePack,aoe,5,unmapped_status_1 2 3 4 5 6 7 8,20,80,40,power=20;stage_mult=1.0
+980256,QueenChessmon,,1.0,Shadow Fang I,Dark,Princess's Whim,Dark,UltimatePack,aoe,5,none,70,20,10,power=70;stage_mult=1.0
+980257,Queenbeemon,,1.0,Nanomachine Break I,Electricity,Accel Stinger,Electricity,UltimatePack,single,0,none,105,10,10,power=105;stage_mult=1.0
+980258,Quetzalmon,,1.0,Wind Claw I,Wind,Toltecan Wind,Wind,UltimatePack,single,0,none,100,20,10,power=100;stage_mult=1.0
+980259,Rabbitmon,,1.0,Wolkenapalm I,Fire,Carrot Bomber,Fire,UltimatePack,aoe,5,none,40,10,10,power=40;stage_mult=1.0
+980260,Rafflesimon,,1.0,Heavy Strike I,Neutral,Ballet Gun,Neutral,UltimatePack,aoe,5,unmapped_status_3,20,30,15,power=20;stage_mult=1.0
+980261,RagnaLoardmon,,1.0,Wolkenapalm I,Fire,Ignition Prominence,Fire,UltimatePack,aoe,5,none,60,25,12,power=60;stage_mult=1.0
+980262,Raidramon,,1.0,Nanomachine Break I,Electricity,Lightning Blade,Electricity,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980263,Raihimon,,1.0,Shadow Fang I,Dark,Darkness Bluster,Dark,UltimatePack,single,0,none,125,20,10,power=125;stage_mult=1.0
+980264,Ranamon,,1.0,Magic Charge,Water,Rain Stream,Water,TS,single_unverified,0,none,70,80,40,power=70;stage_mult=1.0
+980265,RapidmonX,,1.0,Saint Knuckle I,Light,Laser Gatling Arm,Light,UltimatePack,single,0,none,19,25,12,power=19;stage_mult=1.0
+980266,Reapermon,,1.0,Heavy Strike I,Neutral,Grim Slasher,Neutral,UltimatePack,single,0,unmapped_status_8,145,20,10,power=145;stage_mult=1.0
+980267,Rebellimon,,1.0,Heavy Strike I,Neutral,Maximum Demolisher,Neutral,UltimatePack,single,0,none,110,15,10,power=110;stage_mult=1.0
+980268,RedVegiemon,,1.0,Wolkenapalm I,Fire,Chili Pepper Pummel,Fire,UltimatePack,aoe,5,none,40,10,10,power=40;stage_mult=1.0
+980269,RhinoKabuteri,,1.0,Nanomachine Break I,Electricity,Condenser Storm,Electricity,UltimatePack,single,0,none,190,30,15,power=190;stage_mult=1.0
+980270,Roachmon,,1.0,Comet Hammer I,Earth,Garbage Dump,Earth,UltimatePack,aoe,5,unmapped_status_1 2 3 4 5 6 7,25,10,10,power=25;stage_mult=1.0
+980271,RookChessmon,,1.0,Heavy Strike I,Neutral,Rook Gatling,Neutral,UltimatePack,aoe,5,none,80,15,10,power=80;stage_mult=1.0
+980272,RosemonX,,1.0,Crescent Leaf I,Plant,Rosen Blood,Plant,UltimatePack,single,0,none,200,40,20,power=200;stage_mult=1.0
+980273,Ryugumon,,1.0,Aqua Pressure I,Water,Ceremonial Sea Summon,Water,UltimatePack,aoe,5,none,100,15,10,power=100;stage_mult=1.0
+980274,Sagittarimon,,1.0,Wolkenapalm I,Fire,Judgement Arrow,Fire,UltimatePack,single,0,none,110,15,10,power=110;stage_mult=1.0
+980275,Sakkakumon,,1.0,Shadow Fang I,Dark,Rumble Blend 1-1,Dark,UltimatePack,aoe,5,none,75,15,10,power=75;stage_mult=1.0
+980276,SakuyamonX,,1.0,Saint Knuckle I,Light,Diamond Realm Mandala,Light,UltimatePack,aoe,5,none,95,20,10,power=95;stage_mult=1.0
+980277,Sandiramon,,1.0,Heavy Strike I,Neutral,Treasure Lance,Neutral,UltimatePack,single,0,none,180,30,15,power=180;stage_mult=1.0
+980278,Sanzomon,,1.0,Saint Knuckle I,Light,Endless Barraging Heart,Light,UltimatePack,single,0,unmapped_status_3,105,10,10,power=105;stage_mult=1.0
+980279,SealsDramon,,1.0,Heavy Strike I,Neutral,Death Behind,Neutral,UltimatePack,single,0,unmapped_status_5,70,15,10,power=70;stage_mult=1.0
+980281,Shagaramon,,1.0,Aqua Pressure I,Water,Marine Burst,Water,UltimatePack,aoe,5,none,90,20,10,power=90;stage_mult=1.0
+980282,Shakamon,,1.0,Saint Knuckle I,Light,Satori Henro Shou,Light,UltimatePack,aoe,5,none,80,25,12,power=80;stage_mult=1.0
+980283,Shawujinmon,,1.0,Guard Field,Water,Kouyoujou: Hydro Descent,Water,TS,single_unverified,0,none,50,195,50,power=50;stage_mult=1.0
+980284,Sheepmon,,1.0,Heavy Strike I,Neutral,Wool Grenade,Neutral,UltimatePack,single,0,none,95,10,10,power=95;stage_mult=1.0
+980285,ShoutmonX4,,1.0,Wolkenapalm I,Fire,Burning Star Crusher,Fire,UltimatePack,single,0,unmapped_status_6,95,30,15,power=95;stage_mult=1.0
+980286,Sinduramon,,1.0,Nanomachine Break I,Electricity,Positron Pulse,Electricity,UltimatePack,aoe,5,none,110,30,15,power=110;stage_mult=1.0
+980289,SkullKnight,,1.0,Shadow Fang I,Dark,Spear Needle,Dark,UltimatePack,single,0,none,20,10,10,power=20;stage_mult=1.0
+980291,SkullMammothX,,1.0,Heavy Strike I,Neutral,Giant Crush Bone,Neutral,UltimatePack,single,0,none,135,10,10,power=135;stage_mult=1.0
+980292,Soulmon,,1.0,Shadow Fang I,Dark,Necro Magic,Dark,UltimatePack,aoe,5,none,30,15,10,power=30;stage_mult=1.0
+980293,Soundbirdmon,Rookie,1.0,Shadow Fang I,Dark,Giga Scream,Dark,UltimatePack,single,0,unmapped_status_2,55,20,10,power=55;stage_mult=1.0
+980294,Sunarizamon,Rookie,1.0,Comet Hammer I,Earth,Sand Blast,Earth,UltimatePack,single,0,none,60,5,10,power=60;stage_mult=1.0
+980295,Swanmon,,1.0,Wind Claw I,Wind,Down Tornado,Wind,UltimatePack,single,0,unmapped_status_5,85,10,10,power=85;stage_mult=1.0
+980296,Swimmon,Rookie,1.0,Aqua Pressure I,Water,Slash Fin,Water,UltimatePack,single,0,unmapped_status_4,55,5,10,power=55;stage_mult=1.0
+980298,Tactimon,,1.0,Heavy Strike I,Neutral,Ichino-dachi,Neutral,UltimatePack,single,0,none,350,50,25,power=350;stage_mult=1.0
+980299,TakutoumomWM,,1.0,Heavy Strike I,Neutral,Annihilation Formation,Neutral,UltimatePack,single,0,none,180,35,18,power=180;stage_mult=1.0
+980300,Takutoumon,,1.0,Heavy Strike I,Neutral,Iron Sky Crush,Neutral,UltimatePack,aoe,5,none,200,50,25,power=200;stage_mult=1.0
+980301,Taotiemon,,1.0,Shadow Fang I,Dark,Gorge Horns,Dark,UltimatePack,single,0,unmapped_status_6,105,15,10,power=105;stage_mult=1.0
+980302,Taowushoumon,,1.0,Shadow Fang I,Dark,Thunderous Upheaval,Dark,UltimatePack,single,0,none,250,40,20,power=250;stage_mult=1.0
+980303,Targetmon,,1.0,Comet Hammer I,Earth,Haguhagu Sneaker,Earth,UltimatePack,single,0,none,8,25,12,power=8;stage_mult=1.0
+980304,TeslaJellymon,,1.0,Nanomachine Break I,Electricity,Volt Sprite,Electricity,UltimatePack,single,0,unmapped_status_3,100,20,10,power=100;stage_mult=1.0
+980305,Thetismon,,1.0,Heavy Strike I,Neutral,Biri Smasher,Neutral,UltimatePack,single,0,unmapped_status_28,0,44,22,power=0;stage_mult=1.0
+980306,Thundermon,,1.0,Nanomachine Break I,Electricity,Thunder Volt,Electricity,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980307,Tinkermon,Rookie,1.0,Shadow Fang I,Dark,Speed Nightmare,Dark,UltimatePack,single,0,none,75,10,10,power=75;stage_mult=1.0
+980308,TogemonX,,1.0,Heavy Strike I,Neutral,Prickly Bam Bam,Neutral,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980309,Tortamon,,1.0,Comet Hammer I,Earth,Strong Carapace,Earth,UltimatePack,single,0,unmapped_status_17,70,10,10,power=70;stage_mult=1.0
+980310,Toucanmon,,1.0,Heavy Strike I,Neutral,Egg Attack,Neutral,UltimatePack,single,0,none,30,10,10,power=30;stage_mult=1.0
+980311,Troopmon,,1.0,Shadow Fang I,Dark,Khoroso Attack,Dark,UltimatePack,single,0,unmapped_status_17,50,10,10,power=50;stage_mult=1.0
+980312,Tylomon,,1.0,Aqua Pressure I,Water,Torpedo Attack,Water,UltimatePack,single,0,none,80,10,10,power=80;stage_mult=1.0
+980314,UlforceFuture,,1.0,Saint Knuckle I,Light,Future Holy Sword,Light,UltimatePack,single,0,none,20,25,12,power=20;stage_mult=1.0
+980316,UltimateChaos,,1.0,Shadow Fang I,Dark,Broken Destruction,Dark,UltimatePack,single,0,unmapped_status_8,222,15,10,power=222;stage_mult=1.0
+980317,Vajramon,,1.0,Heavy Strike I,Neutral,Terra Blade,Neutral,UltimatePack,single,0,unmapped_status_8,0,15,10,power=0;stage_mult=1.0
+980318,Vikaralamon,,1.0,Comet Hammer I,Earth,Bao Ran,Earth,UltimatePack,single,0,none,110,15,10,power=110;stage_mult=1.0
+980319,Vilemon,,1.0,Shadow Fang I,Dark,Nightmare Shocker,Dark,UltimatePack,single,0,unmapped_status_24,100,20,10,power=100;stage_mult=1.0
+980320,Viximon,,1.0,Comet Hammer I,Earth,Killing Stone,Earth,UltimatePack,single,0,none,15,2,10,power=15;stage_mult=1.0
+980322,Volcdramon,,1.0,Wolkenapalm I,Fire,Volcanic Fount,Fire,UltimatePack,aoe,5,none,80,20,10,power=80;stage_mult=1.0
+980323,Voltobautamon,,1.0,Shadow Fang I,Dark,Palazzi Valzer,Dark,UltimatePack,single,0,none,-3,39,20,power=-3;stage_mult=1.0
+980325,WarGrowlmonB,,1.0,Comet Hammer I,Earth,Hammer Edge,Earth,UltimatePack,single,0,none,110,10,10,power=110;stage_mult=1.0
+980326,WarGrowlmonX,,1.0,Heavy Strike I,Neutral,Atomic Megalo Blaster,Neutral,UltimatePack,single,0,none,140,15,10,power=140;stage_mult=1.0
+980327,WaruMonzaemon,,1.0,Shadow Fang I,Dark,Heart Break Attack,Dark,UltimatePack,single,0,unmapped_status_16 17 18,10,15,10,power=10;stage_mult=1.0
+980328,WaruSeadramon,,1.0,Hydro Water II,Dark,Darkstrom,Dark,TS,single_unverified,0,none,90,145,50,power=90;stage_mult=1.0
+980329,Wezengamamon,,1.0,Nanomachine Break I,Electricity,Albion,Electricity,UltimatePack,single,0,unmapped_status_17,75,10,10,power=75;stage_mult=1.0
+980331,Xingtianmon,,1.0,Heavy Strike I,Neutral,Thunderous Roar,Neutral,UltimatePack,single,0,unmapped_status_5 16,0,15,10,power=0;stage_mult=1.0
+980332,Xiquemon,,1.0,Heavy Strike I,Neutral,Frozen Claw,Neutral,UltimatePack,single,0,unmapped_status_2,150,10,10,power=150;stage_mult=1.0
+980334,Yasyamon,,1.0,Heavy Strike I,Neutral,Double Strike,Neutral,UltimatePack,single,0,none,60,15,10,power=60;stage_mult=1.0
+980335,Yihumon,,1.0,Wind Claw I,Wind,Ravaging Storm,Wind,UltimatePack,aoe,5,none,115,30,15,power=115;stage_mult=1.0
+980336,Zephyrmon,,1.0,Heavy Strike I,Neutral,Plasma Paws,Neutral,UltimatePack,single,0,unmapped_status_1,95,15,10,power=95;stage_mult=1.0

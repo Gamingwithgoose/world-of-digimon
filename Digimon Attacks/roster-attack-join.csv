@@ -1,0 +1,252 @@
+entry,species,signature_id,signature,element,icon,power,sp,basic_candidate,learn1,learn2
+977200,Agumon,20501,Pepper Breath,Fire,ui_icon_skill_001,50,55,Wolkenapalm I,,
+977201,Greymon,23261,Mega Flame,Fire,ui_icon_skill_001,40,120,Magma Fall II,Magma Fall II,
+977202,Palmon,23481,Poison Ivy,Plant,ui_icon_skill_003,45,55,Crescent Leaf I,,
+977203,Togemon,23491,Needle Spray,Plant,ui_icon_skill_003,35,110,Meditator,Meditator,
+977204,Lillymon,23591,Flower Cannon,Plant,ui_icon_skill_003,80,145,Meditator,Meditator,Revive
+977205,Rosemon,20571,Thorn Whip,Plant,ui_icon_skill_003,90,280,Attack Reflect,Attack Reflect,Power Energy III
+977206,MetalGreymon,23021,Giga Destroyer,Fire,ui_icon_skill_001,90,155,Magma Fall II,Magma Fall II,Critical Field
+977207,WarGreymon,20271,Terra Force,Fire,ui_icon_skill_001,95,225,Attack Field,Attack Field,Saint Knuckle III
+977208,Gabumon,21511,Blue Blaster,Fire,ui_icon_skill_001,45,55,Wolkenapalm I,,
+977209,Garurumon,20121,Fox Fire,Fire,ui_icon_skill_001,70,95,Critical Field,Critical Field,
+977210,WereGarurumon,21401,Wolf Claw,Null,ui_icon_skill_000,45,160,Awesome Quake II,Awesome Quake II,Hate Charge
+977211,MetalGarurumon,21351,Ice Wolf Claw,Ice,ui_icon_skill_002,20,,Crush Blade III,Crush Blade III,Acceleration Boost
+977213,Birdramon,23081,Meteor Wing,Fire,ui_icon_skill_001,40,120,Revive,Revive,
+977214,Garudamon,23091,Shadow Wing,Fire,ui_icon_skill_001,50,200,Gale Storm II,Gale Storm II,Wolkenapalm III
+977216,Tentomon,23031,Super Shocker,Electricity,ui_icon_skill_005,50,60,Nanomachine Break I,,
+977217,Kabuterimon,23041,Electro Shocker,Electricity,ui_icon_skill_005,60,90,Character Reversal,Character Reversal,
+977219,HerculesKabuterimon,23061,Giga Blaster,Electricity,ui_icon_skill_005,95,225,Magic Charge,Magic Charge,Void Ray III
+977220,Gomamon,23431,Marching Fishes,Water,ui_icon_skill_004,50,55,Aqua Pressure I,,
+977221,Ikkakumon,23441,Harpoon Torpedo,Null,ui_icon_skill_000,75,100,Hydro Water II,Hydro Water II,
+977222,Zudomon,23451,Vulcan's Hammer,Electricity,ui_icon_skill_005,90,160,Hydro Water II,Hydro Water II,Ocean Wave II
+977223,Vikemon,23461,Arctic Blizzard,Ice,ui_icon_skill_002,60,,Heavy Strike III,Heavy Strike III,Curse Barrier
+977224,Patamon,20961,Air Shot,Wind,ui_icon_skill_007,50,55,Wind Claw I,,
+977225,Angemon,20871,Heaven's Knuckle,Light,ui_icon_skill_009,65,90,Meditator,Meditator,
+977227,Seraphimon,23151,Strike of the Seven Stars,Light,ui_icon_skill_009,13,220,X-Heal,X-Heal,Restore
+977230,Angewomon,21481,Celestial Arrow,Light,ui_icon_skill_009,90,155,Normalize,Normalize,Shine Burst II
+977231,Ophanimon,24211,EDEN's Javelin,Light,ui_icon_skill_009,85,205,Magic Reflect,Magic Reflect,Power Energy III
+977232,Betamon,23891,Electric Shock,Electricity,ui_icon_skill_005,25,75,Nanomachine Break I,,
+977233,Seadramon,23471,Ice Blast,Ice,ui_icon_skill_002,70,90,Idle Bubble,Idle Bubble,
+977234,MegaSeadramon,21321,Lightning Javelin,Electricity,ui_icon_skill_005,90,160,Magic Charge,Magic Charge,Hydro Water II
+977235,MetalSeadramon,24341,River of Power,Light,ui_icon_skill_009,95,225,Idle Bubble,Idle Bubble,Shine Burst III
+977236,Wormmon,23921,Sticky Net,Plant,ui_icon_skill_003,40,50,Crescent Leaf I,,
+977237,Stingmon,20911,Spiking Strike,Plant,ui_icon_skill_003,65,110,Rune Forest II,Rune Forest II,
+977238,JewelBeemon,24841,Spike Buster,Plant,ui_icon_skill_003,25,190,Guard Charge,Guard Charge,Stone Cleave II
+980018,Anomalocarimon,26051,Stinger Surprise,Water,ui_icon_skill_004,35,135,Ocean Wave II,Ocean Wave II,Curse Barrier
+980056,Cerberumon,22231,Mad Dog Fire,Dark,ui_icon_skill_010,45,185,Critical Bind,Critical Bind,Attack Charge
+980067,ClavisAngemon,26131,The Key,Light,ui_icon_skill_009,55,,Shock Plasma III,Shock Plasma III,Restore
+980183,LoaderLiomon,24791,Bowling Storm,Steel,ui_icon_skill_006,25,160,Stone Cleave II,Stone Cleave II,Critical Charge
+980208,Minotaurmon,20171,Darkside Quake,Earth,ui_icon_skill_008,40,115,Attack Charge,Attack Charge,
+980264,Ranamon,21621,Rain Stream,Water,ui_icon_skill_004,70,80,Magic Charge,Magic Charge,Venom Trap
+980283,Shawujinmon,20761,Kouyoujou: Hydro Descent,Water,ui_icon_skill_004,50,195,Guard Field,Guard Field,Character Reversal
+980313,Ukkomon,0,,,,,,,,
+980328,WaruSeadramon,21331,Darkstrom,Dark,ui_icon_skill_010,90,145,Hydro Water II,Hydro Water II,Ripping Net
+977241,Punimon,24371,Acid Bubbles,Null,ui_icon_skill_000,0,,Heavy Strike I,,
+977242,Botamon,23171,Acid Bubbles,Null,ui_icon_skill_000,0,,Heavy Strike I,,
+977243,Poyomon,23201,Acid Bubbles,Fire,ui_icon_skill_001,35,25,Wolkenapalm I,,
+977244,Koromon,23221,Bubbles,Water,ui_icon_skill_004,40,30,Aqua Pressure I,,
+977245,Tanemon,25121,Adhesive Bubble Blow,Null,ui_icon_skill_000,0,,Heavy Strike I,,
+977247,Tokomon,23251,Bite,Null,ui_icon_skill_000,45,35,Heavy Strike I,,
+977248,Nyaromon,25151,Fox Tail,Null,ui_icon_skill_000,30,30,Heavy Strike I,,
+977254,Paildramon,24081,Death Parade Blaster,Null,ui_icon_skill_000,15,210,Acceleration Boost,Acceleration Boost,Heavy Strike II
+977255,ImperialdramonDM,27321,Mega Death,Dark,ui_icon_skill_010,80,305,Wolkenapalm III,Wolkenapalm III,Heavy Strike III
+977256,Hawkmon,27061,Feather Slash,Wind,ui_icon_skill_007,50,55,Wind Claw I,,
+977257,Aquilamon,20151,Glide Horn,Wind,ui_icon_skill_007,65,90,Heavy Strike II,Heavy Strike II,
+977258,Silphymon,27201,Top Gun,Wind,ui_icon_skill_007,90,150,Power Energy II,Power Energy II,Speed Field
+977259,Valkyrimon,27731,Fenrir Sword,Ice,ui_icon_skill_002,90,220,Gale Storm III,Gale Storm III,Restore
+977260,Armadillomon,27071,Diamond Shell,Earth,ui_icon_skill_008,45,50,Comet Hammer I,,
+977261,Ankylomon,27111,Tail Hammer,Earth,ui_icon_skill_008,65,85,Awesome Quake II,Awesome Quake II,
+977262,Shakkoumon,27231,Disaster Blaster,Light,ui_icon_skill_009,80,150,Attack Reflect,Attack Reflect,Character Reversal
+977264,Guilmon,20901,Rock Breaker,Fire,ui_icon_skill_001,45,60,Wolkenapalm I,,
+977268,Renamon,23911,Diamond Storm,Plant,ui_icon_skill_003,50,55,Crescent Leaf I,,
+977269,Kyubimon,23951,Fox Tail Inferno,Fire,ui_icon_skill_001,70,95,Reset Body,Reset Body,
+977270,Taomon,24051,Talisman of Light,Dark,ui_icon_skill_010,80,140,Attack Reflect,Attack Reflect,Dispel
+977271,Sakuyamon,24251,Amethyst Mandala,Light,ui_icon_skill_009,55,290,Hell Crusher III,Hell Crusher III,Magic Field
+977272,Terriermon,27011,Terrier Tornado,Wind,ui_icon_skill_007,30,70,Wind Claw I,,
+977273,Gargomon,27101,Dumdum Uppercut,Steel,ui_icon_skill_006,65,80,Crush Blade II,Crush Blade II,
+977274,Rapidmon,27221,Golden Triangle,Electricity,ui_icon_skill_005,80,155,Nanomachine Break II,Nanomachine Break II,Power Energy III
+977277,Bakemon,20131,Death Charm,,,15,,Venom Trap,Venom Trap,
+977279,Piedmon,24271,Trump Sword,Wind,ui_icon_skill_007,70,315,Critical Break,Critical Break,Attack Reflect
+977281,Devimon,20931,Death Claw,Dark,ui_icon_skill_010,65,95,Mental Break,Mental Break,
+977283,VenomMyotismon,26001,Venom Infusion,Null,ui_icon_skill_000,85,225,Mental Break,Mental Break,Wolkenapalm III
+977284,Monodramon,24581,Knuckle Beater,Null,ui_icon_skill_000,60,60,Heavy Strike I,,
+977285,Strikedramon,20161,Fang Strike,Fire,ui_icon_skill_001,65,90,Full Metal Pile II,Full Metal Pile II,
+977286,Cyberdramon,27191,Desolation Claw,Null,ui_icon_skill_000,85,175,Thunder Fall II,Thunder Fall II,Guard Field
+977287,Justimon,27371,Justice Kick,Null,ui_icon_skill_000,105,245,Attack Field,Attack Field,Speed Field
+977288,Solarmon,27281,Shiny Ring,Light,ui_icon_skill_009,10,55,Saint Knuckle I,,
+977289,Starmon,20141,Meteor Shower,Earth,ui_icon_skill_008,10,110,Hate Charge,Hate Charge,
+977290,SuperStarmon,20791,Haley Storm,Light,ui_icon_skill_009,90,155,Shine Burst II,Shine Burst II,Attack Field
+977291,PrinceMamemon,24291,Smile Warhead,Null,ui_icon_skill_000,95,230,Critical Field,Critical Field,Saint Knuckle III
+977292,Ryudamon,21901,Iai Blade,Steel,ui_icon_skill_006,45,50,Crush Blade I,,
+977293,Ginryumon,21911,Metal Armor Blade,Steel,ui_icon_skill_006,65,85,Critical Field,Critical Field,
+977294,Hisyaryumon,21921,Legendary Dragon Blade,Steel,ui_icon_skill_006,80,190,Heavy Strike II,Heavy Strike II,Thruster Metal II
+977295,Ouryumon,21931,Eiseiryuojin,Electricity,ui_icon_skill_005,90,,Acceleration Boost,Acceleration Boost,Guard Field
+977296,Lunamon,20021,Tearing Shot,Water,ui_icon_skill_004,50,55,Aqua Pressure I,,
+977297,Lekismon,20031,Moon Night Bomb,Water,ui_icon_skill_004,60,85,Frozen Bullet II,Frozen Bullet II,
+977298,Crescemon,20041,Lunatic Dance,Ice,ui_icon_skill_002,20,165,X-Heal,X-Heal,Magic Field
+977299,Dianamon,27332,Arrow of Artemis,Ice,ui_icon_skill_002,90,250,Magic Break,Magic Break,X-Aura
+978301,Sangloupmon,20301,Sticker Blade,Dark,ui_icon_skill_010,20,85,Nightmare II,Nightmare II,
+978304,Kotemon,22191,Hothead,Fire,ui_icon_skill_001,50,55,Wolkenapalm I,,
+978306,Knightmon,27181,Berserk Sword,Steel,ui_icon_skill_006,120,160,Hate Charge,Hate Charge,Curse Barrier
+978307,SlashAngemon,26141,Golden Ripper,Steel,ui_icon_skill_006,30,210,Saint Knuckle III,Saint Knuckle III,X-Revive
+978308,FunBeemon,20421,Gear Stinger,Null,ui_icon_skill_000,20,60,Heavy Strike I,,
+978309,Waspmon,24541,Turbo Stinger,Electricity,ui_icon_skill_005,15,105,Speed Bind,Speed Bind,
+978310,CannonBeemon,27271,Nitro Stinger,Electricity,ui_icon_skill_005,85,160,Power Energy II,Power Energy II,Attack Field
+978311,TigerVespamon,27451,Mach Stinger V,Electricity,ui_icon_skill_005,15,245,Heavy Strike III,Heavy Strike III,Void Ray III
+978312,Lalamon,20561,Seed Blast,Plant,ui_icon_skill_003,15,55,Crescent Leaf I,,
+978313,Sunflowmon,20581,Sunshine Beam,Plant,ui_icon_skill_003,105,95,Holy Light II,Holy Light II,
+978314,Lilamon,20731,Lila Shower,Plant,ui_icon_skill_003,50,195,Normalize,Normalize,Holy Light II
+978316,ToyAgumon,27081,Plastic Blaze,Null,ui_icon_skill_000,50,60,Heavy Strike I,,
+978317,Tankmon,26211,Hyper Cannon,Fire,ui_icon_skill_001,105,100,Wolkenapalm II,Wolkenapalm II,
+978318,Tankdramon,27701,Striver Cannon,Fire,ui_icon_skill_001,125,165,Thunder Fall III,Thunder Fall III,Wolkenapalm III
+978319,Gundramon,21941,Gewalt Schwärmer,Steel,ui_icon_skill_006,35,290,Wolkenapalm III,Wolkenapalm III,Thunder Fall III
+978320,Shamamon,25771,Shama Hammer,Null,ui_icon_skill_000,50,60,Heavy Strike I,,
+978321,Fugamon,25791,Evil Hurricane,Wind,ui_icon_skill_007,40,115,Comet Hammer II,Comet Hammer II,
+978325,BaoHuckmon,21151,Fif Cross,Null,ui_icon_skill_000,12,100,Full Metal Pile II,Full Metal Pile II,
+978326,SaviorHuckmon,21161,Trident Saber,Null,ui_icon_skill_000,25,165,Attack Charge,Attack Charge,Void Ray III
+978327,Jesmon,27491,Judgment of the Blade,Null,ui_icon_skill_000,18,260,Attack Field,Attack Field,Magma Fall III
+978332,Otamamon,25821,Lullaby Bubble,Water,ui_icon_skill_004,40,50,Aqua Pressure I,,
+978333,Gekomon,23991,Symphony Crusher,Water,ui_icon_skill_004,60,100,Magic Field,Magic Field,
+978335,Bacchusmon,21791,Cook of the Abyss,Null,ui_icon_skill_000,90,260,Character Reversal,Character Reversal,Hate Charge
+978336,Dorumon,21121,Metal Cannon,Steel,ui_icon_skill_006,50,50,Crush Blade I,,
+978337,Dorugamon,23961,Power Metal,Steel,ui_icon_skill_006,70,85,Speed Field,Speed Field,
+978338,DoruGreymon,24071,Metal Meteor,Steel,ui_icon_skill_006,50,180,Crush Blade II,Crush Blade II,Mental Field
+978339,Dorugoramon,20191,Brave Metal,Steel,ui_icon_skill_006,95,205,Attack Field,Attack Field,Void Ray III
+978340,Elecmon,25641,Sparkling Thunder,Electricity,ui_icon_skill_005,40,55,Nanomachine Break I,,
+978341,Aegiomon,21832,Attract Echo,Null,ui_icon_skill_000,0,,Shock Plasma II,Shock Plasma II,Thunder Fall II
+978342,Aegiochusmon,21841,Bolt Break Knockdown,Electricity,ui_icon_skill_005,25,155,Curse Barrier,Curse Barrier,Heavy Strike II
+978343,Jupitermon,21682,Wide Plasment,Electricity,ui_icon_skill_005,55,,Shine Burst III,Shine Burst III,Nanomachine Break III
+978344,Muchomon,26231,Tropical Beak,Null,ui_icon_skill_000,15,55,Heavy Strike I,,
+978345,Airdramon,20111,Spinning Needle,Wind,ui_icon_skill_007,40,115,Guard Bind,Guard Bind,
+978346,AeroVeedramon,24001,Dragon Impulse,Wind,ui_icon_skill_007,90,150,Power Energy II,Power Energy II,Void Ray II
+978351,SaberLeomon,24241,Howling Crusher,Wind,ui_icon_skill_007,95,220,Heavy Strike III,Heavy Strike III,Acceleration Boost
+978353,Sukamon,23131,Poop,,,1,,Curse Barrier,Curse Barrier,
+978354,Etemon,23111,Love Serenade,Null,ui_icon_skill_000,0,,Awesome Quake II,Awesome Quake II,Hate Charge
+978355,KingEtemon,21272,,,,,,Ripping Net,Ripping Net,Shadow Fang III
+978358,SkullSatamon,20061,Nail Bone,Dark,ui_icon_skill_010,50,190,Hell Crusher II,Hell Crusher II,Speed Break
+978359,Barbamon,20361,Pandemonium Lost,Dark,ui_icon_skill_010,70,305,Character Reversal,Character Reversal,Void Ray III
+978360,Gaomon,20551,Double Backhand,Wind,ui_icon_skill_007,25,70,Wind Claw I,,
+978361,Gaogamon,20681,Spiral Blow,Wind,ui_icon_skill_007,70,90,Speed Field,Speed Field,
+978362,MachGaogamon,20741,Winning Knuckle,Wind,ui_icon_skill_007,90,150,Crush Blade II,Crush Blade II,Status Barrier
+978363,MirageGaogamon,20951,Full Moon Blaster,Light,ui_icon_skill_009,95,240,Gale Storm III,Gale Storm III,Curse Barrier
+978364,Floramon,26111,Rain of Pollen,Plant,ui_icon_skill_003,20,65,Crescent Leaf I,,
+978365,Kiwimon,26101,Pummel Peck,Fire,ui_icon_skill_001,15,90,Revive,Revive,
+978368,Dracomon,22081,Baby Breath,Fire,ui_icon_skill_001,50,55,Wolkenapalm I,,
+978370,Wingdramon,22101,Blaze Sonic Breath,Fire,ui_icon_skill_001,80,185,Magma Fall II,Magma Fall II,Wind Claw II
+978371,Slayerdramon,22131,Tenryu Slash,Fire,ui_icon_skill_001,90,280,Gale Storm III,Gale Storm III,Void Ray III
+978372,Impmon,20811,Summon,Null,ui_icon_skill_000,60,60,Heavy Strike I,,
+978374,Astamon,22371,Mad Dog Fire,Dark,ui_icon_skill_010,25,150,Wolkenapalm II,Wolkenapalm II,Heavy Strike III
+978376,Hagurumon,20091,Cog Crusher,Dark,ui_icon_skill_010,50,55,Shadow Fang I,,
+978377,Guardromon,23411,Destruction Grenade,Fire,ui_icon_skill_001,65,100,Acceleration Boost,Acceleration Boost,
+978378,Andromon,23421,Spiral Sword,Electricity,ui_icon_skill_005,80,165,Thruster Metal II,Thruster Metal II,Critical Charge
+978379,HiAndromon,24261,Atomic Ray,Electricity,ui_icon_skill_005,95,240,Guard Break,Guard Break,Thunder Fall III
+978380,Gazimon,25691,Electric Stun Blast,Null,ui_icon_skill_000,25,70,Heavy Strike I,,
+978381,Dobermon,22221,Grau Lärm,Null,ui_icon_skill_000,0,,Ripping Net,Ripping Net,
+978383,Plutomon,21801,Hell's Gate,Dark,ui_icon_skill_010,90,210,Wolkenapalm III,Wolkenapalm III,Critical Break
+978384,Shoutmon,26821,Rock Soul,Fire,ui_icon_skill_001,40,60,Wolkenapalm I,,
+978385,ZubaEagermon,26981,Vantheon,Steel,ui_icon_skill_006,30,90,Acceleration Boost,Acceleration Boost,
+978386,Duramon,26991,Blinded,Steel,ui_icon_skill_006,70,150,Curse Barrier,Curse Barrier,Heavy Strike III
+978387,Durandamon,27001,Zwei Glänze,Steel,ui_icon_skill_006,90,230,Guard Field,Guard Field,Mental Field
+978388,Kokuwamon,26091,Mini Scissor Claw,Electricity,ui_icon_skill_005,45,60,Nanomachine Break I,,
+978389,Kuwagamon,23671,Scissor Claw,Plant,ui_icon_skill_003,70,90,Character Reversal,Character Reversal,
+978390,Okuwamon,24011,Double Scissor Claw,Plant,ui_icon_skill_003,85,200,Heavy Strike II,Heavy Strike II,Critical Charge
+978391,GranKuwagamon,24231,Dimension Scissor,Plant,ui_icon_skill_003,100,230,Attack Break,Attack Break,Heavy Strike III
+978392,Keramon,26261,Crazy Giggle,Dark,ui_icon_skill_010,50,55,Shadow Fang I,,
+978393,Kurisarimon,26301,Data Crusher,Dark,ui_icon_skill_010,60,85,Reset Body,Reset Body,
+978394,Infermon,26271,Spider Shooter,Dark,ui_icon_skill_010,23,155,Heavy Strike II,Heavy Strike II,Panic Wisp
+978395,Diaboromon,26321,Catastrophe Cannon,Dark,ui_icon_skill_010,35,220,Speed Break,Speed Break,Heavy Strike III
+978399,Vulcanusmon,21781,Appropriate Works,Steel,ui_icon_skill_006,25,215,Character Reversal,Character Reversal,Acceleration Boost
+978400,Gizamon,25941,Spiral Edge,Null,ui_icon_skill_000,55,65,Heavy Strike I,,
+978401,Cyclonemon,24521,Hyper Heat,Fire,ui_icon_skill_001,65,90,Critical Charge,Critical Charge,
+978402,Grademon,20261,Cross Blade,Steel,ui_icon_skill_006,80,135,Critical Charge,Critical Charge,Acceleration Boost
+978403,Dynasmon,27381,Wyvern's Breath,Fire,ui_icon_skill_001,115,,Speed Break,Speed Break,Shadow Fang III
+978404,Kudamon,20531,Blinding Ray,Null,ui_icon_skill_000,0,,Heavy Strike I,,
+978405,Reppamon,20771,Rolling Tackle,Steel,ui_icon_skill_006,30,85,Curse Barrier,Curse Barrier,
+978408,Zubamon,26971,Twenty Dive,Steel,ui_icon_skill_006,40,55,Crush Blade I,,
+978412,Lopmon,27501,Blazing Ice,Ice,ui_icon_skill_002,50,55,Icicle Edge I,,
+978413,Turuiemon,21021,Gauntlet Claw,Steel,ui_icon_skill_006,20,80,Acceleration Boost,Acceleration Boost,
+978414,Antylamon,27311,Bunny Blades,Wind,ui_icon_skill_007,40,150,Aura,Aura,Meditator
+978416,Hyokomon,25731,Downward Cleave,Steel,ui_icon_skill_006,45,65,Crush Blade I,,
+978417,Buraimon,25741,Dual Swallow Reversal,Steel,ui_icon_skill_006,30,90,Shine Burst II,Shine Burst II,
+978420,Falcomon,27051,Ninja Blade,Steel,ui_icon_skill_006,25,65,Crush Blade I,,
+978421,Peckmon,27021,Kunai Wing,Steel,ui_icon_skill_006,30,115,Wind Claw II,Wind Claw II,
+978423,Ravemon,27401,Ame no Ohabari,Electricity,ui_icon_skill_005,55,310,Speed Break,Speed Break,Shadow Fang III
+978424,Penmon,26221,Super Slap,Null,ui_icon_skill_000,15,55,Heavy Strike I,,
+978429,Coelamon,21301,Fossil Bite,Water,ui_icon_skill_004,60,80,Guard Field,Guard Field,
+978431,Pukumon,21961,Needle Squall,Steel,ui_icon_skill_006,30,295,Venom Trap,Venom Trap,Guard Field
+978432,Kamemon,20521,Pointer Arrow,Water,ui_icon_skill_004,45,60,Aqua Pressure I,,
+978433,Gawappamon,20511,DJ Shooter,Water,ui_icon_skill_004,70,90,Texture Blow,Texture Blow,
+978435,JumboGamemon,20981,Megaton Hydro Laser,Water,ui_icon_skill_004,90,295,Guard Field,Guard Field,Magic Reflect
+978437,Golemon,20051,Crimson Curse,Null,ui_icon_skill_000,0,,Guard Field,Guard Field,
+978439,Boltmon,24311,Tomahawk Stinger,Steel,ui_icon_skill_006,130,185,Guard Break,Guard Break,Thunder Fall III
+978440,Coronamon,21361,Corona Flame,Fire,ui_icon_skill_001,45,75,Wolkenapalm I,,
+978441,Firamon,21371,Flame Dive,Fire,ui_icon_skill_001,70,95,Shine Burst II,Shine Burst II,
+978442,Flaremon,21381,Crimson Wave of the Beast King,Fire,ui_icon_skill_001,90,155,Heavy Strike II,Heavy Strike II,Void Ray II
+978443,Apollomon,21731,Sol Blaster,Fire,ui_icon_skill_001,60,,Shine Burst III,Shine Burst III,Attack Field
+978444,Bearmon,22341,Bear Fist,Null,ui_icon_skill_000,55,65,Heavy Strike I,,
+978446,GrapLeomon,24031,The King of Fists,Wind,ui_icon_skill_007,80,145,Wind Claw II,Wind Claw II,Void Ray III
+978447,BanchoLeomon,20491,Flashy Boss Punch,Light,ui_icon_skill_009,90,225,Speed Field,Speed Field,Status Barrier
+978449,Woodmon,23931,Branch Drain,Plant,ui_icon_skill_003,65,95,Revive,Revive,
+979000,SkullGreymon,24041,Oblivion Bird,Fire,ui_icon_skill_001,90,155,Hell Crusher II,Hell Crusher II,Wolkenapalm II
+979001,RizeGreymon,20711,Trident Revolver,Fire,ui_icon_skill_001,50,130,Crush Blade II,Crush Blade II,Burst Flame III
+979003,GeoGreymon,20541,Mega Burst,Fire,ui_icon_skill_001,70,95,Hate Charge,Hate Charge,
+979004,Raptordramon,20251,Ambush Crunch,Steel,ui_icon_skill_006,65,80,Critical Field,Critical Field,
+979006,Numemon,20701,Poop Toss,,,5,,Reset Body,Reset Body,
+979009,Drimogemon,23731,Drill Spin,Earth,ui_icon_skill_008,65,115,Awesome Quake II,Awesome Quake II,
+979010,Geremon,27291,Hyper Smell,Null,ui_icon_skill_000,0,,Character Reversal,Character Reversal,
+979013,Wizardmon,23771,Thunder Cloud,Electricity,ui_icon_skill_005,70,100,Spell Boost,Spell Boost,
+979014,Snimon,25971,Shadow Sickle,Dark,ui_icon_skill_010,60,105,Guard Bind,Guard Bind,
+979015,TyrantKabuterimon,21281,Shine of Bee,Fire,ui_icon_skill_001,110,,Guard Break,Guard Break,Rune Forest III
+979016,Mojyamon,23711,Icicle Rod,Ice,ui_icon_skill_002,70,90,Critical Break,Critical Break,
+979019,Ceresmon,21761,Island Freefall,Plant,ui_icon_skill_003,55,285,Restore,Restore,X-Revive
+979020,RosemonBM,27791,Aguichant Lèvres,Light,ui_icon_skill_009,95,,X-Heal,X-Heal,Power Energy III
+979022,IceDevimon,27301,Frost Claw,Ice,ui_icon_skill_002,65,100,Texture Blow,Texture Blow,
+979023,Plesiomon,24501,,,,,,X-Heal,X-Heal,Frozen Bullet III
+979027,ClavisAngemon,26131,The Key,Light,ui_icon_skill_009,55,,Shock Plasma III,Shock Plasma III,Restore
+979030,Junomon,21701,Needle Hive,Dark,ui_icon_skill_010,30,210,Acceleration Boost,Acceleration Boost,Shine Burst III
+979031,Mastemon,27481,Chaos Degradation,Null,ui_icon_skill_000,65,,X-Revive,X-Revive,Nightmare III
+979032,Dokugumon,25921,Venom Blast,Plant,ui_icon_skill_003,60,80,Critical Bind,Critical Bind,
+979033,Dinobeemon,20231,Hell Masquerade,Plant,ui_icon_skill_003,25,175,Rune Forest II,Rune Forest II,Speed Field
+979034,Tyrannomon,23631,Fire Breath,Fire,ui_icon_skill_001,70,95,Guard Break,Guard Break,
+979036,Megidramon,20471,Megiddo Flame,Fire,ui_icon_skill_001,55,265,Crush Blade III,Crush Blade III,Attack Field
+979038,Venusmon,21721,Peace Fantasia,,,10,,Restore,Restore,X-Revive
+979039,Kuzuhamon,27541,Taizoukai Mandala,Dark,ui_icon_skill_010,55,280,Shine Burst III,Shine Burst III,Mental Break
+979040,Tuskmon,25981,Slamming Tusk,Null,ui_icon_skill_000,85,90,Attack Field,Attack Field,
+979041,Meramon,20101,Burning Fist,Fire,ui_icon_skill_001,20,90,Burst Flame II,Burst Flame II,
+979042,BlueMeramon,21771,Cold Flame,Ice,ui_icon_skill_002,90,155,Attack Bind,Attack Bind,Attack Field
+979043,Enbarrmon,29201,Dead Angle Horn,Dark,ui_icon_skill_010,70,135,Safety Guard,Safety Guard,Idle Bubble
+979046,Deltamon,22281,Triple Forces,Null,ui_icon_skill_000,25,100,Hate Charge,Hate Charge,
+979047,GoldNumemon,21131,Goldurian Rush,,,2,,Saint Knuckle II,Saint Knuckle II,
+979049,Monochromon,23691,Volcanic Strike,Fire,ui_icon_skill_001,70,95,Heavy Strike II,Heavy Strike II,
+979050,Gaiomon,27441,Will-O'-Wisp Slash,Fire,ui_icon_skill_001,45,225,Acceleration Boost,Acceleration Boost,Shadow Fang III
+979052,Icemon,27581,Iceball Bomb,Ice,ui_icon_skill_002,15,110,Hate Charge,Hate Charge,
+979054,Musyamon,22201,Kirisute Gomen,Steel,ui_icon_skill_006,65,110,Critical Charge,Critical Charge,
+979056,Zanbamon,22251,Vorpal Blade,Steel,ui_icon_skill_006,100,290,Heavy Strike III,Heavy Strike III,Crush Blade III
+979058,Flymon,25861,Brown Stingers,Plant,ui_icon_skill_003,60,85,Nanomachine Break II,Nanomachine Break II,
+979060,Lilithmon,20341,Phantom Pain,Dark,ui_icon_skill_010,55,280,Nightmare III,Nightmare III,Restore
+979061,Blimpmon,24631,Zeppelin Explosion,Fire,ui_icon_skill_001,60,115,Hate Charge,Hate Charge,
+979062,Raremon,25901,Sludge,Null,ui_icon_skill_000,0,,Ocean Wave II,Ocean Wave II,
+979063,Darkdramon,27711,Dark Roar,Dark,ui_icon_skill_010,90,240,Heavy Strike III,Heavy Strike III,Guard Break
+979064,Witchmon,26011,Baluluna Gale,Wind,ui_icon_skill_007,60,85,Gale Storm II,Gale Storm II,
+979066,Gankoomon,26881,Quake! Blast! Fire! Father!,Fire,ui_icon_skill_001,25,240,Heavy Strike III,Heavy Strike III,Acceleration Boost
+979068,Alphamon,24161,Blade of the Dragon King,Light,ui_icon_skill_009,90,220,Restore,Restore,X-Revive
+979073,MetalEtemon,23122,,,,,,Character Reversal,Character Reversal,Panic Wisp
+979075,Ebemon,24511,Brain Rupture,Null,ui_icon_skill_000,0,,Thunder Fall III,Thunder Fall III,Character Reversal
+979076,Leomon,20721,Fist of the Beast King,Earth,ui_icon_skill_008,70,85,Heavy Strike II,Heavy Strike II,
+979077,Nanimon,23751,Poop Dunk,,,5,,Panic Wisp,Panic Wisp,
+979078,PlatinumNumemon,20691,Platinum Excrement,,,2,,Thruster Metal III,Thruster Metal III,Attack Break
+979079,ShineGreymon,20941,GeoGrey Sword,Earth,ui_icon_skill_008,90,210,Saint Knuckle III,Saint Knuckle III,Comet Hammer III
+979080,Clockmon,23981,Chrono Breaker,Null,ui_icon_skill_000,60,90,Spell Boost,Spell Boost,
+979081,BelphemonSM,24391,Eternal Nightmare,Null,ui_icon_skill_000,55,300,Curse Barrier,Curse Barrier,Hell Crusher III
+979083,Craniamon,27341,Waltz's End,Steel,ui_icon_skill_006,30,,Mental Field,Mental Field,Guard Field
+979087,Shellmon,23681,Hydro Blaster,Water,ui_icon_skill_004,60,90,Ocean Wave II,Ocean Wave II,
+979089,Wolfmon,26801,Zwei Sieger,Light,ui_icon_skill_009,75,85,Shine Burst II,Shine Burst II,Safety Guard
+979096,Marsmon,21741,Corona Sanctions,Fire,ui_icon_skill_001,90,230,Heavy Strike III,Heavy Strike III,Idle Bubble
+979098,Megadramon,23011,Eradication Attack,Fire,ui_icon_skill_001,30,155,Crush Blade II,Crush Blade II,Thunder Fall II
+979101,Parrotmon,24141,Mjölnir Thunder,Electricity,ui_icon_skill_005,90,160,Revive,Revive,Critical Charge
+979105,Whamon,20211,Tidal Wave,Water,ui_icon_skill_004,45,190,Guard Break,Guard Break,Icicle Edge II
+979106,SkullSeadramon,29081,Lightning Javelin,Electricity,ui_icon_skill_005,90,160,Nanomachine Break I,,
+979107,Sirenmon,22321,Symphony No. 1,Wind,ui_icon_skill_007,0,50,Holy Light II,Holy Light II,X-Heal
+979109,Nefertimon,21471,Rosetta Stone,Earth,ui_icon_skill_008,75,90,Holy Light II,Holy Light II,Safety Guard
+979110,Sharkmon,29071,All-Out Bombardment,Steel,ui_icon_skill_006,45,175,Lunatic Gate II,Lunatic Gate II,Tidal Stream II
+979111,WaruSeadramon,21331,Darkstrom,Dark,ui_icon_skill_010,90,145,Hydro Water II,Hydro Water II,Ripping Net

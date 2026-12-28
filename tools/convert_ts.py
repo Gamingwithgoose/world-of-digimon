@@ -76,6 +76,11 @@ def animation_map(doc, prefix, log):
         selected[want] = clips.get(pick)
         if pick and not clips[pick]["name"].lower().startswith(prefix):
             log(f"shared rig {prefix}: {want} <- {clips[pick]['name']}")
+    # Betamon (chr389) keeps the native bn01 battle idle. fe02 field idle
+    # is a hopping cycle and must not be substituted. bn02 is selected
+    # only for chr389: moves() transplants its extended tail into Stand.
+    if prefix == "chr389":
+        selected["bn02"] = clips.get("bn02")
     return selected
 
 
@@ -485,6 +490,7 @@ def rig(n, source):
     w8 = w8.astype("u1")
     r = SimpleNamespace(
         n=n,
+        prefix=source.prefix,
         d=d,
         parts=parts,
         pos=pos,
@@ -845,7 +851,57 @@ def moves(r):
         a[:, :, 7:] = np.maximum(0.0001, a[:, :, 7:])
         return a
 
-    stand = cyclic_pose(clip("bn01"))
+    # Betamon (chr389) leg/tail fix (Codex report 2026-12-28 01:34 CST).
+    # Native bn01 is preserved whole, including the right knee's 7
+    # translation keys that stabilize the foot; the earlier local Stand
+    # leg mirror removed that compensation and is gone. bn01's tail is
+    # curled (tip X .149-.205); bn02's is extended rearward (.026-.036),
+    # so bn02 tail channels transplant into Stand. Other species and
+    # other actions keep native motion untouched.
+    betamon = (
+        getattr(r, "prefix", None) == "chr389"
+        and {"j_shippo1", "j_shippo2", "j_momo_l", "j_momo_r",
+             "j_hiza_l", "j_hiza_r"} <= set(bones)
+    )
+
+    def global_rots(a):
+        """Per-frame global rotation matrices, scale stripped."""
+        g = fk(mats(a), r.par)[:, :, :3, :3]
+        return g / np.maximum(1e-12, np.linalg.norm(g, axis=-2, keepdims=True))
+
+    def set_global_rot(a, joint, want):
+        """Write local quaternions so joint's global rotation is want."""
+        g = global_rots(a)
+        parent = r.par[joint]
+        if parent >= 0:
+            local = np.swapaxes(g[:, parent], -1, -2) @ want
+        else:
+            local = want
+        a[:, joint, 3:7] = np.array([mat_quat(m) for m in local])
+        continuous(a[:, joint, 3:7])
+
+    stand = clip("bn01")
+    if betamon and "bn02" in r.native:
+        tail_src = clip("bn02")
+        # Resample bn02 to bn01 normalized phase using blend.
+        pos = np.linspace(0, len(tail_src) - 1, len(stand))
+        lo = np.floor(pos).astype(int)
+        hi = np.minimum(lo + 1, len(tail_src) - 1)
+        tail = np.array([
+            blend(tail_src[a], tail_src[b], f)
+            for a, b, f in zip(lo, hi, pos - lo)
+        ])
+        shippo1, shippo2 = bones["j_shippo1"], bones["j_shippo2"]
+        if center is not None:
+            # Express bn02 world shippo1 rotation relative to bn01 center:
+            # keep the tail's pose relative to center, in bn01's frame.
+            g1, g2 = global_rots(stand), global_rots(tail)
+            rel = np.swapaxes(g2[:, center], -1, -2) @ g2[:, shippo1]
+            set_global_rot(stand, shippo1, g1[:, center] @ rel)
+        # bn02 local shippo2 rotation, before cyclic_pose.
+        stand[:, shippo2, 3:7] = tail[:, shippo2, 3:7]
+        continuous(stand[:, shippo2, 3:7])
+    stand = cyclic_pose(stand)
     idle = stand[0]
 
     def intro(a, n=5):
@@ -922,6 +978,58 @@ def moves(r):
         ready = special[: split + 1]
         fire = end(special[split:])
         roar = end(victory)
+    if betamon:
+        # Final Walk/Run paired hind stroke: reflect left thigh/knee
+        # global rotations by S R S, S=diag(-1,1,1), converted back to
+        # right-parent local; hip offsets (translations) are kept.
+        def hind_stroke(a):
+            a = cyclic_pose(a)
+            reflect = np.diag([-1.0, 1.0, 1.0])
+            for left_name, right_name in (("j_momo_l", "j_momo_r"),
+                                          ("j_hiza_l", "j_hiza_r")):
+                g = global_rots(a)
+                want = reflect @ g[:, bones[left_name]] @ reflect
+                set_global_rot(a, bones[right_name], want)
+            # Match lowest right paw Y to left via 2 small world Z
+            # rotations around the right hip, limited .10 rad per pass.
+            left_chain = joints("j_momo_l", "j_hiza_l", "j_kakato_l")
+            right_chain = joints("j_momo_r", "j_hiza_r", "j_kakato_r")
+            hip = bones["j_momo_r"]
+            for _ in range(2):
+                if not (np.isin(r.j[:, 0], left_chain).any()
+                        and np.isin(r.j[:, 0], right_chain).any()):
+                    break
+                v = r.skin(a)
+                left_y = v[:, np.isin(r.j[:, 0], left_chain), 1].min(1)
+                right_y = v[:, np.isin(r.j[:, 0], right_chain), 1].min(1)
+                g = fk(mats(a), r.par)
+                hip_pos = g[:, hip, :3, 3]
+                paw = v[:, np.isin(r.j[:, 0], right_chain)]
+                lowest = paw[np.arange(len(a)), paw[:, :, 1].argmin(1)]
+                dx = lowest[:, 0] - hip_pos[:, 0]
+                delta = np.where(
+                    np.abs(dx) > 1e-6,
+                    np.clip((left_y - right_y) / np.where(dx == 0, 1, dx),
+                            -0.10, 0.10),
+                    0.0,
+                )
+                if not np.any(delta):
+                    break
+                cos, sin = np.cos(delta), np.sin(delta)
+                rz = np.zeros((len(a), 3, 3))
+                rz[:, 0, 0], rz[:, 0, 1] = cos, -sin
+                rz[:, 1, 0], rz[:, 1, 1] = sin, cos
+                rz[:, 2, 2] = 1
+                set_global_rot(a, hip, rz @ global_rots(a)[:, hip])
+            # Lift root only for ground penetration.
+            floor = r.skin(a)[:, :, 1].min(1)
+            a[:, r.par < 0, 1] -= np.minimum(0, floor)[:, None]
+            a = cyclic_pose(a)  # close the loop
+            continuous(a[:, :, 3:7])
+            return a
+
+        walk = hind_stroke(walk)
+        run = hind_stroke(run)
     clips = []
 
     def add(i, label, a, dur=None, speed=0):

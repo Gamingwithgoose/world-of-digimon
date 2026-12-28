@@ -121,20 +121,32 @@ def normalize(name, files):
     return factor, float(body[5]-body[2]), float(z[0]), bool(z.any()), boxes[0,:6].copy()
 
 
+BASELINE = np.array([-.875,-.024,-1.122])
+FACING = 6.17
+
+
 def framing(box):
-    # Project all corners of the entire Stand animation at the viewer's
-    # default yaw. Fit width AND height, allowing for the near side of
-    # long bodies. The supplied Agumon pose fixes the camera origin.
-    x,y,h = np.array(np.meshgrid(box[::3],box[1::3],box[2::3]),float).reshape(3,-1)
-    c,s = math.cos(6.17),math.sin(6.17)
+    """Nearest X, projected Y/Z midpoint and fitted extent of Stand at home yaw."""
+    x,y,z = np.array(np.meshgrid(box[::3],box[1::3],box[2::3]),float).reshape(3,-1)
+    c,s = math.cos(FACING),math.sin(FACING)
     x,y = c*x-s*y,s*x+c*y
-    def axis(v, slope):
-        hi,lo = max(v+slope*x),min(v-slope*x)
-        return (hi-lo)/(2*slope),(hi+lo)/2
-    vertical = math.tan(math.radians(22.5))*.86
-    dx,right = axis(y,vertical*316/331)
-    dz,up = axis(h,vertical)
-    return np.array([max(dx,dz),right,up])
+    size = max(np.ptp(y)*331/316, np.ptp(z))
+    return np.array([max(x),(min(y)+max(y))/2,(min(z)+max(z))/2]),size
+
+
+def calibrate(frames):
+    # SetModelScale changes size uniformly. SetPosition translates the result
+    # in distance / horizontal / vertical order. Align the closest plane and
+    # both projected centers to the calibrated model without estimating FOV.
+    reference,extent = frames['agumon']
+    fits = {}
+    for key,(anchor,size) in frames.items():
+        if size<=0 or not np.isfinite(size):
+            raise ValueError('Invalid Stand bounds for '+key)
+        scale = extent/size
+        position = BASELINE.copy() if key=='agumon' else BASELINE+reference-scale*anchor
+        fits[key] = (*position,scale)
+    return fits
 
 
 def registry(data):
@@ -155,10 +167,15 @@ def generate(data, fits):
     if begin in data:
         a,tail = data.split(begin)
         data = a.rstrip()+'\n'+tail.split(end)[1].lstrip('\n')
-    lines = [begin,'D.CameraFitByName = {']
+    lines = [begin,'D.CameraFitByName = {','  -- depth, right, up. Uniform preview scales are stored separately.']
     for key, values in sorted(fits.items()):
-        lines.append('  ["%s"] = {%.5f, %.5f, %.5f},' % (key,*values))
-    lines += ['}', 'D.CameraFit = {}']
+        lines.append('  ["%s"] = {%.5f, %.5f, %.5f},' % (key,*values[:3]))
+    lines += ['}', 'D.PreviewScale = {}', 'D.PreviewAsset = {}']
+    names = {p.stem.lower():p.stem for p in (ROOT/'client').glob('*/*.m2')}
+    for key,values in sorted(fits.items()):
+        lines.append('D.PreviewScale[D.CameraFitByName["%s"]] = %.8f' % (key,values[3]))
+        lines.append('D.PreviewAsset[D.CameraFitByName["%s"]] = "%s"' % (key,names[key]))
+    lines += ['D.CameraFit = {}']
     missing = {}
     ids = registry(data)
     aliases = {'wolfmon':'lobomon', 'omnishoutmon (ultimate':'omnishoutmon'}
@@ -185,6 +202,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data',type=Path,help='Faction Free DigiviceUI/Data.lua')
     parser.add_argument('backup',type=Path,help='new local backup directory')
+    parser.add_argument('--camera-only',action='store_true',help='Read poses without changing model files')
     args = parser.parse_args()
     data = args.data.read_bytes().decode('utf-8')
     newline = '\r\n' if '\r\n' in data else '\n'
@@ -196,8 +214,11 @@ def main():
         name = p.stem
         key = name.lower()
         skin = p.with_name(name+'00.skin')
-        files = {f.name:f.read_bytes() for f in (p,skin)}
-        result = normalize(name,files)
+        files = {p.name:p.read_bytes()}
+        result = None
+        if not args.camera_only:
+            files[skin.name] = skin.read_bytes()
+            result = normalize(name,files)
         if result:
             factor,h,dz,shifted,box = result
             if factor!=1 or shifted:
@@ -211,22 +232,22 @@ def main():
             b = files[p.name]
             _, offset = pair(b,28)
             box = np.array(struct.unpack_from('<6f',b,offset+32))
-            h = box[5]-box[2]-2*PAD
+            h = struct.unpack_from('<f',b,208)[0]-struct.unpack_from('<f',b,196)[0]
             factor,dz = 1.,0.
         frames[key] = framing(box)
         rows.append([name,factor,DISPLAY.get(key,1.),h,dz])
-    origin = frames['agumon'] + [-.875,-.024,-1.122]
-    fits = {key:origin-v for key,v in frames.items()}
+    fits = calibrate(frames)
     if not np.isfinite(list(fits.values())).all():
         raise ValueError('Invalid camera fit')
     generated = generate(data.replace('\r\n','\n'),fits).replace('\n',newline)
     save(args.data,generated.encode('utf-8'),args.backup/'DigiviceUI'/args.data.name)
     with (args.backup/'applied.csv').open('w',newline='') as f:
         writer = csv.writer(f)
-        writer.writerow(['model','factor','external_DisplayScale','height','idle_delta','depth','right','up'])
+        writer.writerow(['model','factor','external_DisplayScale','height','idle_delta','depth','right','up','preview_scale'])
         for row in rows:
             writer.writerow([*row,*fits[row[0].lower()]])
     print('Models',len(rows),'resized',scaled,'clearance adjusted',lifted,'changed pairs',changed)
+    print('Agumon',fits['agumon'],'facing',FACING)
     print('Depth range',min(v[0] for v in fits.values()),max(v[0] for v in fits.values()))
 
 

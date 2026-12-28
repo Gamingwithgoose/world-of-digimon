@@ -56,6 +56,7 @@
 #include <string>
 #include <unordered_map>
 #include "digivice_species.h"
+#include "digivice_attacks.h"
 
 namespace Digivice
 {
@@ -74,17 +75,15 @@ enum SpellId : uint32
     SpellRevivePartner = 977303,
     SpellMendPartner = 977304,
     SpellFeedPartner = 977305,
-    SpellPepperBreath = 977306, // Agumon (stage 1)
-    SpellClaw = 977307,         // Agumon + Greymon
-    SpellMegaFlame = 977308     // Greymon (stage 2)
+    // Legacy 977306-977309 retired: attacks live in 981000 block
+    // (digivice_attacks.h). Claw/Vicious Rend removed 2026-12-28.
 };
 
 // Learned by the player on partner pick. Pepper Breath / Claw / Mega Flame
 // are also in petcreateinfo_spells so they appear on the partner's pet bar.
-constexpr std::array<uint32, 8> PartnerSpells = {
+constexpr std::array<uint32, 5> PartnerSpells = {
     SpellCallPartner, SpellDismissPartner, SpellRevivePartner,
-    SpellMendPartner, SpellFeedPartner, SpellPepperBreath,
-    SpellClaw, SpellMegaFlame
+    SpellMendPartner, SpellFeedPartner
 };
 
 // Main-pet summon spells blocked while the partner is out. Standard 3.3.5a
@@ -172,6 +171,9 @@ struct State
     uint32 Exp = 0;           // progress toward next Digimon level
     bool Loaded = false;
     uint32 FollowTimer = 0;
+    float Rage = 0.0f;              // 0-100, session only
+    uint32 SignatureCooldown = 0;    // ms remaining
+    uint32 RageTimer = 0;
 };
 
 // Keyed by character GUID counter. Loaded on login, written through on change.
@@ -275,7 +277,24 @@ float StageMultiplier(uint8 stage)
     switch (stage) { case 0: return 0.60f; case 1: return 0.80f; case 3: return 1.25f;
         case 4: return 1.50f; case 5: return 1.75f; case 6: return 2.00f; default: return 1.00f; }
 }
-uint32 ExpForNextLevel(uint8 level) { return level >= 80 ? 0 : 100u * level * level; }
+// Digimon EXP curve: exact player_xp_for_level table (Faction Free DB,
+// exported by Trey 2026-12-27) divided by 4. Partner gains 25% of player
+// EXP, so partner levels at the same pace as the player at every level,
+// including the level 60 and 70 curve jumps.
+uint32 ExpForNextLevel(uint8 level)
+{
+    static constexpr uint32 Table[79] = {
+        100, 225, 350, 525, 700, 900, 1125, 1350, 1625, 1900,
+        2200, 2525, 2850, 3225, 3600, 4000, 4425, 4850, 5325, 5800,
+        6300, 6825, 7350, 7925, 8500, 9100, 9725, 10350, 11075, 11850,
+        12700, 13625, 14650, 15700, 16775, 17900, 19025, 20200, 21425, 22675,
+        23950, 25250, 26575, 27950, 29375, 30800, 32275, 33775, 35300, 36875,
+        38475, 40100, 41775, 43475, 45200, 46975, 48750, 50575, 52450, 72500,
+        79250, 87250, 96500, 107000, 118750, 131750, 146250, 162000, 179250, 380950,
+        384900, 388925, 392950, 396975, 401050, 405175, 409350, 413475, 417700
+    };
+    return (level >= 1 && level <= 79) ? Table[level - 1] : 0;
+}
 
 bool IsPartnerOut(Player* player)
 {
@@ -347,9 +366,10 @@ void ApplyStageStats(Player* player, Pet* pet, State const& state)
 }
 
 // Manual digivolve/de-digivolve via DigiviceUI addon messages.
-// Digivolve: edge must exist From=current, Digimon level >= ReqLevel
-// (Champion21/Ultimate41/Mega61/Mega+71). De-digivolve: reverse edge,
-// locked until Digimon level 5+ (all de-digivolutions).
+// Digivolve: edge must exist From=current, Digimon level >= that edge's
+// ReqLevel from actual CS/TS evolution data (per-evolution, e.g.
+// Agumon->Greymon 20, Agumon->SkullGreymon 34; NOT stage gates).
+// De-digivolve: reverse edge, locked until Digimon level 5+.
 bool EvolveTo(Player* player, State& state, uint32 target, bool deDigivolve)
 {
     if (!state.PartnerEntry || target == StageEntry(state)) return false;
@@ -493,9 +513,16 @@ bool SummonPartner(Player* player, State& state)
     pet->SetStandState(UNIT_STAND_STATE_STAND);
     // Signature moves on the pet bar (petcreateinfo_spells does not exist
     // in this fork, so teach the pet directly on summon).
-    if (entry == AgumonEntry()) { pet->learnSpell(SpellPepperBreath); pet->learnSpell(SpellClaw); }
-    else if (entry == GreymonEntry()) { pet->learnSpell(SpellMegaFlame); pet->learnSpell(SpellClaw); }
-    else if (entry == 977202) { pet->learnSpell(977309); } // Palmon: Poison Ivy
+    // Table-driven attacks (981000 block): basic autocast, signature
+    // manual rage-gated. Remove legacy/stock attacks from the bar.
+    for (uint32 legacy : {977306u, 977307u, 977308u, 977309u, 17253u /*Vicious Rend*/})
+        pet->removeSpell(legacy, false, false);
+    if (SpeciesAttack const* atk = FindSpeciesAttack(entry))
+    {
+        if (atk->basic) pet->learnSpell(atk->basic);
+        if (atk->signature) pet->learnSpell(atk->signature);
+        // TODO(verify-in-fork): pet autocast API; basic on, signature off.
+    }
     // Fresh-summon initialization, identical for manual call and
     // post-evolution resummon (the revive/resummon path that produced
     // correct animations in testing): clear motion, set follow spot,
@@ -508,6 +535,7 @@ bool SummonPartner(Player* player, State& state)
 
 void DismissPartner(Player* player)
 {
+    if (State* state = LoadState(player)) { state->Rage = 0; state->SignatureCooldown = 0; }
     if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
         player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
 }
@@ -553,18 +581,17 @@ void HandleAddonMessage(Player* player, std::string const& rawMsg)
     else if (msg == "DISMISS_PARTNER") DismissPartner(player); // addon path, bypasses spell script
     if (state->PartnerEntry) SendState(player, *state);
 }
-// EXP: kill credit while partner out/alive. Per-kill cap 15% of level,
-// grey-mob falloff. TODO(verify-in-fork): creature-kill player hook.
-void AwardPartnerExp(Player* player, uint8 mobLevel)
+// EXP: partner receives 25% of EXP granted to the player (kills and
+// quests) while partner is out. Digimon curve is 100*level^2, a quarter
+// of the player's 400 at level 1, so 25% share keeps partner pace
+// matched to player pace. Trey design 2026-12-27.
+void AwardPartnerExp(Player* player, uint32 playerExp)
 {
     State* state = LoadState(player);
     if (!state || !state->PartnerEntry || state->Level >= 80) return;
     if (!IsPartnerOut(player)) return;
-    int diff = int(mobLevel) - int(state->Level);
-    if (diff < -5) return;
-    uint32 need = ExpForNextLevel(state->Level);
-    uint32 gain = uint32(need * (diff >= 0 ? 0.10f : 0.05f));
-    if (gain > need * 15 / 100) gain = need * 15 / 100;
+    uint32 gain = playerExp / 4;
+    if (!gain) return;
     state->Exp += gain;
     while (state->Level < 80 && state->Exp >= ExpForNextLevel(state->Level))
     {
@@ -616,7 +643,10 @@ void SendState(Player* player, State const& state)
         std::to_string(ExpForNextLevel(state.Level)) + "," +
         std::to_string(atk) + "," + std::to_string(def) + "," +
         std::to_string(intel) + "," + std::to_string(spi) + "," +
-        std::to_string(spd));
+        std::to_string(spd) + "," +
+        std::to_string(uint32(state.Rage)) + "," +
+        std::to_string(state.Rage >= 100.0f && !state.SignatureCooldown ? 1 : 0) + "," +
+        std::to_string(state.SignatureCooldown / 1000));
 }
 void OpenDigiviceWindow(Player* player, State const& state)
 {
@@ -647,15 +677,17 @@ public:
         PLAYERHOOK_ON_LEVEL_CHANGED,
         PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT,
         PLAYERHOOK_ON_UPDATE,
-        PLAYERHOOK_ON_CREATURE_KILL
+        PLAYERHOOK_ON_GIVE_EXP
     }) { }
 
-    void OnPlayerCreatureKill(Player* player, Creature* killed) override
+    // Partner EXP: 25% of player EXP from kills and quests while out.
+    // Replaces creature-kill hook, which missed gains (second kill gave
+    // no partner EXP in Trey's 2026-12-27 test) and ignored quest EXP.
+    void OnPlayerGiveXP(Player* player, uint32& amount, Unit* /*victim*/, uint8 /*xpSource*/) override
     {
-        if (!gConfig.GetConfigValue<bool>(Config::Enabled) || !killed)
+        if (!gConfig.GetConfigValue<bool>(Config::Enabled) || !amount)
             return;
-        // Partner EXP: kill credit while partner is out and alive.
-        AwardPartnerExp(player, killed->GetLevel());
+        AwardPartnerExp(player, amount);
         if (State* state = LoadState(player); state && state->PartnerEntry)
             SendState(player, *state); // refresh Digivice EXP display
     }
@@ -719,6 +751,20 @@ public:
         auto it = gStates.find(player->GetGUID().GetCounter());
         if (it == gStates.end() || !it->second.PartnerEntry) return;
         State& state = it->second;
+        // Rage: ~17s sustained combat to 100 (5.9/s), decay out of combat.
+        if (state.SignatureCooldown > diff) state.SignatureCooldown -= diff;
+        else state.SignatureCooldown = 0;
+        if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()) && pet->IsAlive())
+        {
+            float const before = state.Rage;
+            if (pet->IsInCombat() || player->IsInCombat())
+                state.Rage = std::min(100.0f, state.Rage + diff * 0.0059f);
+            else
+                state.Rage = std::max(0.0f, state.Rage - diff * 0.005f);
+            state.RageTimer += diff;
+            if (state.RageTimer >= 1000 && uint32(before) != uint32(state.Rage))
+            { state.RageTimer = 0; SendState(player, state); }
+        }
         state.FollowTimer += diff;
         if (state.FollowTimer < 500) return; // tighter follow, less lagging behind
         state.FollowTimer = 0;
@@ -1013,22 +1059,42 @@ private:
         Player* player = OwnerPlayer();
         State* state = LoadState(player);
         uint32 const spellId = GetSpellInfo()->Id;
-        if (state && spellId == SpellPepperBreath && StageEntry(*state) != AgumonEntry())
+        if (!state) return SPELL_FAILED_DONT_REPORT;
+        if (IsSignatureSpell(spellId))
         {
-            SendMessage(player, "That form cannot use Pepper Breath.");
-            return SPELL_FAILED_DONT_REPORT;
-        }
-        if (state && spellId == SpellMegaFlame && StageEntry(*state) != GreymonEntry())
-        {
-            SendMessage(player, "Your partner has not evolved yet.");
-            return SPELL_FAILED_DONT_REPORT;
+            if (state->SignatureCooldown)
+            { SendMessage(player, "Signature attack is recharging."); return SPELL_FAILED_DONT_REPORT; }
+            if (state->Rage < 100.0f)
+            { SendMessage(player, "Signature attack needs full rage."); return SPELL_FAILED_DONT_REPORT; }
         }
         return SPELL_CAST_OK;
+    }
+
+    void HandleCast()
+    {
+        Player* player = OwnerPlayer();
+        State* state = player ? LoadState(player) : nullptr;
+        if (!state) return;
+        uint32 const spellId = GetSpellInfo()->Id;
+        if (IsSignatureSpell(spellId))
+        {
+            state->Rage = 0;
+            state->SignatureCooldown = 20000;
+            SendState(player, *state);
+        }
+        else if (IsBasicSpell(spellId))
+        {
+            // Energy cost charged to pet Focus/energy pool.
+            if (SpeciesAttack const* atk = FindSpeciesAttack(StageEntry(*state)))
+                if (Pet* pet = player->GetPet())
+                    pet->ModifyPower(pet->getPowerType(), -int32(atk->energy));
+        }
     }
 
     void Register() override
     {
         OnCheckCast += SpellCheckCastFn(spell_digivice_partner_attack::CheckCast);
+        OnCast += SpellCastFn(spell_digivice_partner_attack::HandleCast);
     }
 };
 
