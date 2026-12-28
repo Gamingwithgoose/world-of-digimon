@@ -251,6 +251,15 @@ SpeciesInfo const* FindSpecies(uint32 entry)
 }
 bool IsPartnerRookie(uint32 entry)
 {
+    // Removed from starter selection (Trey, 2026-12-27); species stay in
+    // the server/data so evolution routes referencing them do not break.
+    // Ukkomon, Swimmon, Soundbirdmon, SistermonNoir, Phascomon,
+    // Opossummon, Omekamon, Liollmon, Angoramon, Zubamon, Chuumon.
+    constexpr std::array<uint32, 11> StarterRemoved = {
+        980313, 980296, 980293, 980287, 980240, 980228,
+        980224, 980182, 980017, 978408, 978352
+    };
+    for (uint32 r : StarterRemoved) if (r == entry) return false;
     for (uint32 r : PartnerRookies) if (r == entry) return true;
     return false;
 }
@@ -363,6 +372,13 @@ bool EvolveTo(Player* player, State& state, uint32 target, bool deDigivolve)
     }
     SpeciesInfo const* sp = FindSpecies(target);
     if (!sp) return false;
+    // Same-stage edges (e.g. Rookie -> Rookie ToyAgumon/Shoutmon from
+    // Terriermon) are data errors, never valid evolution routes.
+    if (SpeciesInfo const* cur = FindSpecies(StageEntry(state)); cur && cur->Stage == sp->Stage)
+    {
+        SendMessage(player, "That evolution is not available.");
+        return false;
+    }
     float healthPct = 100.0f;
     if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
     {
@@ -394,7 +410,7 @@ void SyncPartnerLevel(Player* player)
         // TODO(verify-in-fork): SetLevel alone may not recompute stats in
         // this fork; check InitializeStatsForLevel / UpdateStats, and that
         // family (Ferocity) stat scaling follows the new level.
-        if (State* st = LoadState(player)) pet->SetLevel(st->Level);
+        if (State* st = LoadState(player)) { pet->SetLevel(st->Level); pet->SetObjectScale(1.0f); }
         if (State* state = LoadState(player))
         {
             gBaseStats.erase(pet->GetGUID().GetCounter()); // level changed: recapture base
@@ -470,6 +486,16 @@ bool SummonPartner(Player* player, State& state)
     }
 
     pet->SetLevel(state.Level);
+    // Partners spawned at owner-level pet scale, then shrank when the
+    // Digimon's own level was applied. Pin object scale so DisplayScale
+    // locks in creature_template_model are the final size, no shrink pop.
+    pet->SetObjectScale(1.0f);
+    pet->SetStandState(UNIT_STAND_STATE_STAND);
+    // Signature moves on the pet bar (petcreateinfo_spells does not exist
+    // in this fork, so teach the pet directly on summon).
+    if (entry == AgumonEntry()) { pet->learnSpell(SpellPepperBreath); pet->learnSpell(SpellClaw); }
+    else if (entry == GreymonEntry()) { pet->learnSpell(SpellMegaFlame); pet->learnSpell(SpellClaw); }
+    else if (entry == 977202) { pet->learnSpell(977309); } // Palmon: Poison Ivy
     // Fresh-summon initialization, identical for manual call and
     // post-evolution resummon (the revive/resummon path that produced
     // correct animations in testing): clear motion, set follow spot,
@@ -523,6 +549,8 @@ void HandleAddonMessage(Player* player, std::string const& rawMsg)
     else if (msg.rfind("DIGIVOLVE:", 0) == 0) EvolveTo(player, *state, arg(), false);
     else if (msg.rfind("DE_DIGIVOLVE:", 0) == 0) EvolveTo(player, *state, arg(), true);
     else if (msg == "OPEN_PARTNER") SendAddon(player, "OPEN_PARTNER");
+    else if (msg == "CALL_PARTNER") SummonPartner(player, *state);
+    else if (msg == "DISMISS_PARTNER") DismissPartner(player); // addon path, bypasses spell script
     if (state->PartnerEntry) SendState(player, *state);
 }
 // EXP: kill credit while partner out/alive. Per-kill cap 15% of level,
@@ -564,8 +592,31 @@ void SendAddon(Player* player, std::string const& msg)
 }
 void SendState(Player* player, State const& state)
 {
+    // STATE:entry,level,maxLevel,hp,hpMax,sp,spMax,exp,expMax,atk,def,int,spi,spd
+    // Addon parses extra fields optionally; older addon builds ignore them.
+    uint32 hp = 0, hpMax = 0, sp = 0, spMax = 0;
+    uint32 atk = 0, def = 0, intel = 0, spi = 0, spd = 0;
+    if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
+    {
+        hp = pet->GetHealth();
+        hpMax = pet->GetMaxHealth();
+        sp = pet->GetPower(pet->getPowerType());
+        spMax = pet->GetMaxPower(pet->getPowerType());
+        atk = uint32(pet->GetStat(STAT_STRENGTH));
+        def = pet->GetArmor();
+        intel = uint32(pet->GetStat(STAT_INTELLECT));
+        spi = uint32(pet->GetStat(STAT_SPIRIT));
+        spd = uint32(pet->GetStat(STAT_AGILITY));
+    }
     SendAddon(player, "STATE:" + std::to_string(StageEntry(state)) + "," +
-        std::to_string(uint32(state.Level)) + ",80");
+        std::to_string(uint32(state.Level)) + ",80," +
+        std::to_string(hp) + "," + std::to_string(hpMax) + "," +
+        std::to_string(sp) + "," + std::to_string(spMax) + "," +
+        std::to_string(state.Exp) + "," +
+        std::to_string(ExpForNextLevel(state.Level)) + "," +
+        std::to_string(atk) + "," + std::to_string(def) + "," +
+        std::to_string(intel) + "," + std::to_string(spi) + "," +
+        std::to_string(spd));
 }
 void OpenDigiviceWindow(Player* player, State const& state)
 {
@@ -658,7 +709,7 @@ public:
         if (it == gStates.end() || !it->second.PartnerEntry) return;
         State& state = it->second;
         state.FollowTimer += diff;
-        if (state.FollowTimer < 1000) return;
+        if (state.FollowTimer < 500) return; // tighter follow, less lagging behind
         state.FollowTimer = 0;
         Pet* pet = player->GetPet();
         if (pet && IsPartnerEntry(pet->GetEntry()) && pet->IsAlive() && !pet->IsInCombat())
