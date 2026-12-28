@@ -410,7 +410,7 @@ void SyncPartnerLevel(Player* player)
         // TODO(verify-in-fork): SetLevel alone may not recompute stats in
         // this fork; check InitializeStatsForLevel / UpdateStats, and that
         // family (Ferocity) stat scaling follows the new level.
-        if (State* st = LoadState(player)) { pet->SetLevel(st->Level); pet->SetObjectScale(1.0f); }
+        if (State* st = LoadState(player)) pet->SetLevel(st->Level);
         if (State* state = LoadState(player))
         {
             gBaseStats.erase(pet->GetGUID().GetCounter()); // level changed: recapture base
@@ -486,10 +486,10 @@ bool SummonPartner(Player* player, State& state)
     }
 
     pet->SetLevel(state.Level);
-    // Partners spawned at owner-level pet scale, then shrank when the
-    // Digimon's own level was applied. Pin object scale so DisplayScale
-    // locks in creature_template_model are the final size, no shrink pop.
-    pet->SetObjectScale(1.0f);
+    // NOTE: do not SetObjectScale here. Pinning it to 1.0 made Agumon
+    // huge again in Trey's 2026-12-27 test; verified sizes come from
+    // DisplayScale locks + pet level scaling. Shrink pop is cosmetic
+    // and preferable to wrong final size until root-caused properly.
     pet->SetStandState(UNIT_STAND_STATE_STAND);
     // Signature moves on the pet bar (petcreateinfo_spells does not exist
     // in this fork, so teach the pet directly on summon).
@@ -646,8 +646,19 @@ public:
         PLAYERHOOK_ON_LOGOUT,
         PLAYERHOOK_ON_LEVEL_CHANGED,
         PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT,
-        PLAYERHOOK_ON_UPDATE
+        PLAYERHOOK_ON_UPDATE,
+        PLAYERHOOK_ON_CREATURE_KILL
     }) { }
+
+    void OnPlayerCreatureKill(Player* player, Creature* killed) override
+    {
+        if (!gConfig.GetConfigValue<bool>(Config::Enabled) || !killed)
+            return;
+        // Partner EXP: kill credit while partner is out and alive.
+        AwardPartnerExp(player, killed->GetLevel());
+        if (State* state = LoadState(player); state && state->PartnerEntry)
+            SendState(player, *state); // refresh Digivice EXP display
+    }
 
     void OnPlayerLogin(Player* player) override
     {
@@ -712,7 +723,11 @@ public:
         if (state.FollowTimer < 500) return; // tighter follow, less lagging behind
         state.FollowTimer = 0;
         Pet* pet = player->GetPet();
-        if (pet && IsPartnerEntry(pet->GetEntry()) && pet->IsAlive() && !pet->IsInCombat())
+        // Never re-assert follow during combat: MoveFollow overrides the
+        // partner's move to attack its target. Only reposition when both
+        // player and partner are out of combat and partner has no victim.
+        if (pet && IsPartnerEntry(pet->GetEntry()) && pet->IsAlive() &&
+            !pet->IsInCombat() && !player->IsInCombat() && !pet->GetVictim())
             ApplyFollowPosition(player, pet, state);
     }
 

@@ -224,7 +224,7 @@ def flame_ramp():
     return Image.fromarray(np.broadcast_to(ramp[:,None,:],(128,128,3)).astype('u1'))
 
 
-def mesh(g,names,add_flame=False):
+def mesh(g,names,add_flame=False,geometry_only=False):
     # Use the actual color sampler on each mesh. Keep separate charts across seams.
     parts=[]; charts=[]; total=0
     for m in g.meshes:
@@ -277,7 +277,7 @@ def mesh(g,names,add_flame=False):
         _,retain,remap=np.unique(np.column_stack((tags,pos,nor,uv,j,w)),axis=0,return_index=True,return_inverse=True)
         tri=remap[tri]
     else: retain=slice(None)
-    diffuse=atlas(charts)
+    diffuse=None if geometry_only else atlas(charts)
     uv=np.concatenate([v for k,v in charts])
     pos,nor,uv,j,w=[x[retain] for x in (pos,nor,uv,j,w)]
     if len(pos)>65535: pos,nor,uv,j,w,tri=simplify(pos,nor,uv,j,w,tri)
@@ -705,9 +705,7 @@ def fk(x,pa,piv):
 # Yard references measured from the TS Stand bounds by stage. The interval
 # permits variation inside a stage. Direct TS counterparts take precedence.
 #                         typical, short, tall, maximum horizontal span
-SIZE={1:(.50,.42,.68,.94),2:(.63,.48,.82,1.10),3:(1.16,.95,1.85,2.55),
-      4:(2.18,1.60,3.45,5.05),5:(2.91,2.23,3.90,6.15),
-      6:(3.36,2.40,4.85,6.1),7:(3.85,3.10,5.15,6.7),8:(2.16,1.85,2.5,3.5)}
+from roster_fit import SIZE, normalize
 # Calibrated once from the prior model's deformed Stand height, not its
 # incorrect 1.12-yard collision box. Repeated conversions must not compound.
 NOIR_HEIGHT=4*.5672
@@ -944,7 +942,9 @@ def convert(name,key,stage,intermediate_only=False):
     m2,skin,peak=build(name,dg,acts,offset,ranges)
     check_export(m2,skin,dg)
     notes.extend([f'bones={len(pa)}',f'palette={peak}',f'sections={len(ranges)}','skin=OK'])
-    return {name+'.m2':m2,name+'00.skin':skin,name+'.blp':body_blp(diffuse),**intermediate},notes
+    files={name+'.m2':m2,name+'00.skin':skin,name+'.blp':body_blp(diffuse),**intermediate}
+    normalize(name,files)
+    return files,notes
 
 class Blob:
     def __init__(self, header_size):

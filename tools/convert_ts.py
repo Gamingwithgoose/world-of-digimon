@@ -470,6 +470,13 @@ def rig(n, source):
             x[:, :, 3:7] = np.array([mat_quat(z) for z in rotm.reshape(-1, 3, 3)]).reshape(
                 len(x), len(keep), 4
             )
+        # Hidden attachments can carry inverse near-zero scales or enormous
+        # compensating translations. After axis projection these no longer
+        # cancel. Do not let them set the floor and viewer size of the body.
+        span = max(float(np.ptp(pos, axis=0).max()), 1e-5)
+        invalid = np.linalg.norm(x[:, :, :3] - offset, axis=2) > 20 * span
+        x[:, :, :3] = np.where(invalid[:, :, None], offset, x[:, :, :3])
+        x[:, :, 7:] = np.where(x[:, :, 7:] > 100, 1., x[:, :, 7:])
         continuous(x[:, :, 3:7])
         return x
 
@@ -1311,6 +1318,8 @@ def convert(path, name, folder, log):
     cs = moves(r)
     files = {}
     build(r, cs, files)
+    from roster_fit import normalize
+    normalize(name, files)
     gltf(r, cs, files)
     blp(r, files)
     folder.mkdir(exist_ok=True, parents=True)

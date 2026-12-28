@@ -1,0 +1,44 @@
+--- a/DigiviceUI.lua
++++ b/DigiviceUI.lua
+@@ -348,13 +348,8 @@
+ 
+   -- SharedXML/Util/ModelMixin.lua uses X for distance, Y for right,
+   -- Z for up. Use the creature preview camera at its native model scale.
+-  local HOME, NEAR, FAR = -0.35, 0.65, -8
+-  -- Universal fit-to-screen: per-species camera fit generated from model
+-  -- bounding boxes (DigiviceUI.CameraFit[entry] = {depth,right,up}).
+-  -- Falls back to Trey's Agumon baseline until that data is generated.
++  local near, far = 0.65, -8
+   local depth, horizontal, vertical, facing = -0.875, -0.024, -1.122, 6.17
+-  local fit = DigiviceUI.CameraFit and DigiviceUI.CameraFit[entry]
+-  if fit then depth, horizontal, vertical = fit[1], fit[2], fit[3] end
+   local button, lastX, lastY
+   local current, request, waiting, settle, age = nil, 0
+   local function clamp(value, low, high)
+@@ -376,8 +371,16 @@
+   local function reset()
+     stop()
+     depth, horizontal, vertical, facing = -0.875, -0.024, -1.122, 6.17
+-    local fit = DigiviceUI.CameraFit and DigiviceUI.CameraFit[entry]
++    local entry = current and tonumber(current.entry)
++    local fit = entry and DigiviceUI.CameraFit and DigiviceUI.CameraFit[entry]
++    if not fit and current and DigiviceUI.CameraFitByName then
++      local stem = current.model and current.model:match("([^\\/]+)%.[mM]2$")
++      local key = stem or current.name
++      if key then fit = DigiviceUI.CameraFitByName[key:lower()] end
++    end
+     if fit then depth, horizontal, vertical = fit[1], fit[2], fit[3] end
++    -- Preserve fine zoom even when the initial fit is outside legacy limits.
++    far, near = math.min(-8, depth - 3), math.max(0.65, depth + 0.4)
+     apply()
+   end
+   local function loaded()
+@@ -435,7 +438,7 @@
+   end)
+   model:SetScript("OnHide", stop)
+   model:SetScript("OnMouseWheel", function(self, delta)
+-    depth = clamp(depth + 0.035 * delta, FAR, NEAR)
++    depth = clamp(depth + 0.035 * delta, far, near)
+     self:SetPosition(depth, horizontal, vertical)
+     if DigiviceUIDB.debug then
+       print(string.format("|cff7ab8ffDigivice:|r depth %.3f right %.3f up %.3f facing %.2f",
