@@ -4,7 +4,88 @@
 namespace Digivice {
 struct SpeciesInfo { uint32 Entry; char const* Name; uint8 Stage; };
 struct EvolutionEdge { uint32 From; uint32 To; uint8 ReqLevel; };
-inline constexpr std::array<SpeciesInfo, 459> SpeciesTable = {{
+inline constexpr std::array<SpeciesInfo, 541> SpeciesTable = {{
+    {979113, "Aldamon", 5},
+    {979114, "AncientWisemon", 5},
+    {979115, "Apocalymon", 6},
+    {979116, "Armageddemon", 6},
+    {979117, "Arukenimon", 4},
+    {979118, "AvengeKidmon", 5},
+    {979119, "BanchoGolemon", 5},
+    {979120, "BanchoMamemon", 5},
+    {979121, "Beowolfmon", 5},
+    {979122, "BigMamemon", 4},
+    {979123, "BlackKingNumemon", 4},
+    {979124, "Brachiomon", 4},
+    {979125, "Breakdramon", 5},
+    {979126, "BurningGreymon", 4},
+    {979127, "Callismon", 5},
+    {979128, "Calmaramon", 4},
+    {979129, "CatchMamemon", 4},
+    {979130, "Chaosdramon", 5},
+    {979131, "Chaosmon", 6},
+    {979132, "Choromon", 0},
+    {979133, "DarkSuperStarmon", 4},
+    {979134, "Datamon", 4},
+    {979135, "Digitamamon", 4},
+    {979136, "Digmon", 3},
+    {979137, "Divermon", 4},
+    {979138, "Dodomon", 0},
+    {979139, "Dorimon", 1},
+    {979140, "EmperorGreymon", 6},
+    {979141, "ExTyrannomon", 4},
+    {979142, "Flamedramon", 3},
+    {979143, "Garbagemon", 4},
+    {979144, "Gigadramon", 4},
+    {979145, "GraceNovamon", 6},
+    {979146, "GreatGrizzlymon", 4},
+    {979147, "GroundLocomon", 5},
+    {979148, "Groundramon", 4},
+    {979149, "Halsemon", 3},
+    {979150, "Kapurimon", 1},
+    {979151, "KendoGarurumon", 4},
+    {979152, "Kuramon", 0},
+    {979153, "Leviamon", 5},
+    {979154, "Locomon", 4},
+    {979155, "Lotosmon", 5},
+    {979156, "Lucemon", 2},
+    {979157, "Machinedramon", 5},
+    {979158, "MagnaGarurumon", 5},
+    {979159, "MagnaKidmon", 5},
+    {979160, "Magnamon", 3},
+    {979161, "Mamemon", 4},
+    {979162, "Mammothmon", 4},
+    {979163, "MarineAngemon", 5},
+    {979164, "MasterBlimpmon", 4},
+    {979165, "Merukimon", 5},
+    {979166, "Mervamon", 5},
+    {979167, "MetalMamemon", 4},
+    {979168, "MetalTyrannomon", 4},
+    {979169, "Millenniummon", 5},
+    {979170, "Minervamon", 5},
+    {979171, "Mistymon", 4},
+    {979172, "Monzaemon", 4},
+    {979173, "Mummymon", 4},
+    {979174, "Neptunemon", 5},
+    {979175, "Orochimon", 4},
+    {979176, "Pagumon", 1},
+    {979177, "Pandamon", 4},
+    {979178, "Parallelmon", 5},
+    {979179, "Pharaohmon", 5},
+    {979180, "Piximon", 4},
+    {979181, "RustTyrannomon", 5},
+    {979182, "Shurimon", 3},
+    {979183, "SkullBaluchimon", 4},
+    {979184, "Submarimon", 3},
+    {979185, "Susanomon", 6},
+    {979186, "Titamon", 5},
+    {979187, "Triceramon", 4},
+    {979188, "Tsumemon", 1},
+    {979189, "Vademon", 4},
+    {979190, "Wanyamon", 1},
+    {979191, "Wisemon", 4},
+    {979192, "ZombiePlutomon", 5},
+    {980262, "Raidramon", 3},
     {977200, "Agumon", 2},
     {977201, "Greymon", 3},
     {977202, "Palmon", 2},
@@ -330,7 +411,7 @@ inline constexpr std::array<SpeciesInfo, 459> SpeciesTable = {{
     {979081, "Belphemon SM", 5},
     {979082, "Mekanorimon", 3},
     {979083, "Craniamon", 5},
-    {979084, "OmniShoutmon (Ultimate", 3},
+    {979084, "OmniShoutmon", 4},
     {979085, "no Champion)", 3},
     {979086, "Cherubimon (Black)", 5},
     {979087, "Shellmon", 3},
@@ -356,6 +437,7 @@ inline constexpr std::array<SpeciesInfo, 459> SpeciesTable = {{
     {979107, "Sirenmon", 4},
     {979108, "HippoGryphonmon", 4},
     {979109, "Nefertimon", 3},
+    {979112, "LadyDevimon", 4},
     {979110, "Sharkmon", 4},
     {979111, "WaruSeadramon", 4},
     {980006, "AgumonX", 2},
@@ -565,12 +647,12 @@ inline constexpr std::array<uint32, 98> PartnerRookies = {{
     980235, // PawnChessmonBlack
     980236, // PawnChessmonWhite
 }};
-inline constexpr std::array<EvolutionEdge, 687> EvolutionEdges = {{
+inline constexpr std::array<EvolutionEdge, 1586> EvolutionEdges = {{
     {977200, 977201, 16},
     {977200, 979003, 15},
     {977200, 979004, 15},
-    {977200, 979005, 14},
-    {977200, 979006, 12},
+    {977200, 979034, 14},
+    {977200, 979041, 14},
     {977200, 979097, 71},
     {977201, 977206, 30},
     {977201, 979000, 28},
@@ -653,8 +735,8 @@ inline constexpr std::array<EvolutionEdge, 687> EvolutionEdges = {{
     {977226, 978307, 55},
     {977226, 979026, 55},
     {977226, 979027, 60},
-    {977228, 977221, 15},
     {977228, 977229, 16},
+    {977228, 979072, 16}, // Salamon -> BlackGatomon
     {977228, 978301, 15},
     {977228, 978381, 15},
     {977228, 979009, 15},
@@ -1253,5 +1335,918 @@ inline constexpr std::array<EvolutionEdge, 687> EvolutionEdges = {{
     {980236, 980167, 14},
     {980167, 980040, 30},
     {980040, 980256, 55},
+    {977248, 977268, 7}, // pre-evolution fill
+    {977247, 977276, 7}, // pre-evolution fill
+    {977246, 977280, 7}, // pre-evolution fill
+    {977244, 977284, 7}, // pre-evolution fill
+    {977251, 977288, 7}, // pre-evolution fill
+    {977246, 978300, 7}, // pre-evolution fill
+    {977244, 978316, 7}, // pre-evolution fill
+    {977246, 978320, 7}, // pre-evolution fill
+    {977250, 978332, 7}, // pre-evolution fill
+    {977246, 978336, 7}, // pre-evolution fill
+    {977246, 978348, 7}, // pre-evolution fill
+    {977246, 978360, 7}, // pre-evolution fill
+    {977246, 978372, 7}, // pre-evolution fill
+    {977251, 978376, 7}, // pre-evolution fill
+    {977246, 978380, 7}, // pre-evolution fill
+    {977251, 978388, 7}, // pre-evolution fill
+    {977251, 978392, 7}, // pre-evolution fill
+    {977247, 978412, 7}, // pre-evolution fill
+    {977246, 978444, 7}, // pre-evolution fill
+    {977247, 978452, 7}, // pre-evolution fill
+    {977244, 980006, 7}, // pack starter prev AgumonX
+    {977248, 980017, 7}, // pack starter prev Angoramon
+    {977244, 980042, 7}, // pack starter prev BlackGuilmon
+    {977247, 980049, 7}, // pack starter prev Bokomon
+    {977250, 980051, 7}, // pack starter prev Bulucomon
+    {977251, 980053, 7}, // pack starter prev Candlemon
+    {977251, 980068, 7}, // pack starter prev Commandramon
+    {977247, 980071, 7}, // pack starter prev Cutemon
+    {977251, 980092, 7}, // pack starter prev Dokunemon
+    {977246, 980099, 7}, // pack starter prev ElecmonViolet
+    {977244, 980105, 7}, // pack starter prev Flamemon
+    {977246, 980109, 7}, // pack starter prev GabumonX
+    {977244, 980131, 7}, // pack starter prev GuilmonX
+    {977244, 980133, 7}, // pack starter prev Gumdramon
+    {977251, 980147, 7}, // pack starter prev Jazamon
+    {977250, 980150, 7}, // pack starter prev Jellymon
+    {977251, 980168, 7}, // pack starter prev KoDokugumon
+    {977251, 980174, 7}, // pack starter prev Kunemon
+    {977248, 980175, 7}, // pack starter prev Labramon
+    {977246, 980182, 7}, // pack starter prev Liollmon
+    {977251, 980210, 7}, // pack starter prev Monitamon
+    {977246, 980211, 7}, // pack starter prev Monmon
+    {977247, 980213, 7}, // pack starter prev Neemon
+    {977251, 980224, 7}, // pack starter prev Omekamon
+    {977248, 980228, 7}, // pack starter prev Opossummon
+    {977245, 980233, 7}, // pack starter prev PalmonX
+    {977251, 980235, 7}, // pack starter prev PawnChessmonBlack
+    {977251, 980236, 7}, // pack starter prev PawnChessmonWhite
+    {977247, 980240, 7}, // pack starter prev Phascomon
+    {977245, 980244, 7}, // pack starter prev Pomumon
+    {977246, 980250, 7}, // pack starter prev Psychemon
+    {977249, 980251, 7}, // pack starter prev Pteromon
+    {977247, 980287, 7}, // pack starter prev SistermonNoir
+    {977249, 980293, 7}, // pack starter prev Soundbirdmon
+    {977244, 980294, 7}, // pack starter prev Sunarizamon
+    {977250, 980296, 7}, // pack starter prev Swimmon
+    {977249, 980307, 7}, // pack starter prev Tinkermon
+    {977247, 980313, 7}, // pack starter prev Ukkomon
+    {980006, 980128, 16}, // pack starter next AgumonX
+    {980017, 980297, 15}, // pack starter next Angoramon
+    {980042, 980041, 15}, // pack starter next BlackGuilmon
+    {980049, 979013, 14}, // pack starter next Bokomon
+    {980051, 980232, 15}, // pack starter next Bulucomon
+    {980053, 979041, 14}, // pack starter next Candlemon
+    {980068, 980279, 15}, // pack starter next Commandramon
+    {980071, 977229, 16}, // pack starter next Cutemon
+    {980092, 979058, 14}, // pack starter next Dokunemon
+    {980099, 979076, 15}, // pack starter next ElecmonViolet
+    {980105, 979041, 14}, // pack starter next Flamemon
+    {980109, 980112, 15}, // pack starter next GabumonX
+    {980131, 980130, 15}, // pack starter next GuilmonX
+    {980133, 980026, 15}, // pack starter next Gumdramon
+    {980147, 980148, 14}, // pack starter next Jazamon
+    {980150, 980304, 15}, // pack starter next Jellymon
+    {980168, 979032, 16}, // pack starter next KoDokugumon
+    {980174, 979058, 14}, // pack starter next Kunemon
+    {980175, 979076, 15}, // pack starter next Labramon
+    {980182, 979076, 15}, // pack starter next Liollmon
+    {980210, 980219, 14}, // pack starter next Monitamon
+    {980211, 979076, 15}, // pack starter next Monmon
+    {980213, 979006, 12}, // pack starter next Neemon
+    {980224, 978353, 12}, // pack starter next Omekamon
+    {980228, 977229, 16}, // pack starter next Opossummon
+    {980233, 980308, 16}, // pack starter next PalmonX
+    {980235, 980166, 14}, // pack starter next PawnChessmonBlack
+    {980236, 980167, 14}, // pack starter next PawnChessmonWhite
+    {980240, 977277, 13}, // pack starter next Phascomon
+    {980244, 980238, 14}, // pack starter next Pomumon
+    {980250, 977209, 15}, // pack starter next Psychemon
+    {980251, 977257, 14}, // pack starter next Pteromon
+    {980287, 980288, 21}, // pack starter next SistermonNoir
+    {980293, 977213, 14}, // pack starter next Soundbirdmon
+    {980294, 978437, 14}, // pack starter next Sunarizamon
+    {980296, 980312, 14}, // pack starter next Swimmon
+    {980307, 980163, 14}, // pack starter next Tinkermon
+    {980313, 977225, 16}, // pack starter next Ukkomon
+    // Missing CS/TS routes added 2026-12-28 (Codex gap list, 526 edges; ReqLevel = target's existing gate)
+    {977200, 978353, 12}, // CS Agumon -> Sukamon
+    {977200, 979094, 15}, // CS Agumon -> Agunimon
+    {977202, 978313, 14}, // CS Palmon -> Sunflowmon
+    {977202, 978389, 14}, // CS Palmon -> Kuwagamon
+    {977202, 979059, 14}, // CS Palmon -> MudFrigimon
+    {977203, 978362, 26}, // CS Togemon -> MachGaogamon
+    {977204, 979029, 55}, // CS Lillymon -> Magnadramon
+    {977208, 978337, 14}, // CS Gabumon -> Dorugamon
+    {977208, 979021, 14}, // CS Gabumon -> Frigimon
+    {977208, 979028, 16}, // CS Gabumon -> Veedramon
+    {977208, 979089, 15}, // CS Gabumon -> Wolfmon
+    {977209, 977222, 30}, // CS Garurumon -> Zudomon
+    {977209, 978338, 30}, // CS Garurumon -> DoruGreymon
+    {977209, 978350, 28}, // CS Garurumon -> IceLeomon
+    {977210, 978363, 55}, // CS WereGarurumon -> MirageGaogamon
+    {977212, 977217, 14}, // CS Biyomon -> Kabuterimon
+    {977212, 977269, 14}, // CS Biyomon -> Kyubimon
+    {977212, 978345, 14}, // CS Biyomon -> Airdramon
+    {977213, 978346, 30}, // CS Birdramon -> AeroVeedramon
+    {977213, 978406, 30}, // CS Birdramon -> Chirinmon
+    {977213, 978422, 30}, // CS Birdramon -> Crowmon
+    {977213, 979108, 26}, // CS Birdramon -> HippoGryphonmon
+    {977214, 977287, 50}, // CS Garudamon -> Justimon
+    {977214, 978367, 55}, // CS Garudamon -> Varodurumon
+    {977214, 978423, 55}, // CS Garudamon -> Ravemon
+    {977216, 977237, 14}, // CS Tentomon -> Stingmon
+    {977217, 978450, 28}, // CS Kabuterimon -> Cherrymon
+    {977218, 978391, 45}, // CS MegaKabuterimon -> GranKuwagamon
+    {977218, 979029, 55}, // CS MegaKabuterimon -> Magnadramon
+    {977220, 977261, 15}, // CS Gomamon -> Ankylomon
+    {977220, 977285, 15}, // CS Gomamon -> Strikedramon
+    {977220, 979051, 16}, // CS Gomamon -> Sorcermon
+    {977220, 979052, 15}, // CS Gomamon -> Icemon
+    {977221, 978362, 26}, // CS Ikkakumon -> MachGaogamon
+    {977222, 977211, 55}, // CS Zudomon -> MetalGarurumon
+    {977224, 977213, 14}, // CS Patamon -> Birdramon
+    {977224, 977229, 16}, // CS Patamon -> Gatomon
+    {977224, 977253, 14}, // CS Patamon -> ExVeemon
+    {977224, 978405, 16}, // CS Patamon -> Reppamon
+    {977225, 977214, 30}, // CS Angemon -> Garudamon
+    {977225, 978326, 30}, // CS Angemon -> SaviorHuckmon
+    {977226, 977259, 50}, // CS MagnaAngemon -> Valkyrimon
+    {977226, 979053, 60}, // CS MagnaAngemon -> LordKnightmon
+    {977226, 979079, 55}, // CS MagnaAngemon -> ShineGreymon
+    {977228, 978325, 16}, // CS Salamon -> BaoHuckmon
+    {977228, 978405, 16}, // CS Salamon -> Reppamon
+    {977228, 979021, 14}, // CS Salamon -> Frigimon
+    {977228, 979051, 16}, // CS Salamon -> Sorcermon
+    {977229, 977204, 30}, // CS Gatomon -> Lillymon
+    {977230, 977259, 50}, // CS Angewomon -> Valkyrimon
+    {977232, 978333, 14}, // CS Betamon -> Gekomon
+    {977232, 978345, 14}, // CS Betamon -> Airdramon
+    {977232, 979067, 14}, // CS Betamon -> ShellNumemon
+    {977233, 978334, 26}, // CS Seadramon -> ShogunGekomon
+    {977234, 979023, 50}, // CS MegaSeadramon -> Plesiomon
+    {977236, 977217, 14}, // CS Wormmon -> Kabuterimon
+    {977236, 978309, 14}, // CS Wormmon -> Waspmon
+    {977236, 978389, 14}, // CS Wormmon -> Kuwagamon
+    {977236, 979022, 15}, // CS Wormmon -> IceDevimon
+    {977237, 978394, 30}, // CS Stingmon -> Infermon
+    {977244, 978324, 9}, // CS Koromon -> Huckmon
+    {977245, 977268, 7}, // CS Tanemon -> Renamon
+    {977246, 977284, 7}, // CS Tsunomon -> Monodramon
+    {977247, 977256, 7}, // CS Tokomon -> Hawkmon
+    {977247, 978420, 9}, // CS Tokomon -> Falcomon
+    {977248, 977260, 7}, // CS Nyaromon -> Armadillomon
+    {977248, 977272, 8}, // CS Nyaromon -> Terriermon
+    {977249, 977236, 8}, // CS Yokomon -> Wormmon
+    {977249, 978340, 7}, // CS Yokomon -> Elecmon
+    {977249, 978448, 8}, // CS Yokomon -> Mushroomon
+    {977250, 977232, 8}, // CS Bukamon -> Betamon
+    {977252, 977285, 15}, // CS Veemon -> Strikedramon
+    {977252, 979089, 15}, // CS Veemon -> Wolfmon
+    {977253, 977226, 30}, // CS ExVeemon -> MagnaAngemon
+    {977253, 978370, 30}, // CS ExVeemon -> Wingdramon
+    {977256, 977213, 14}, // CS Hawkmon -> Birdramon
+    {977256, 978345, 14}, // CS Hawkmon -> Airdramon
+    {977256, 978421, 14}, // CS Hawkmon -> Peckmon
+    {977256, 979041, 14}, // CS Hawkmon -> Meramon
+    {977257, 978346, 30}, // CS Aquilamon -> AeroVeedramon
+    {977257, 979108, 26}, // CS Aquilamon -> HippoGryphonmon
+    {977258, 977215, 50}, // CS Silphymon -> Phoenixmon
+    {977258, 977271, 55}, // CS Silphymon -> Sakuyamon
+    {977258, 978403, 60}, // CS Silphymon -> Dynasmon
+    {977258, 978427, 50}, // CS Silphymon -> Gryphonmon
+    {977260, 978317, 14}, // CS Armadillomon -> Tankmon
+    {977260, 978401, 14}, // CS Armadillomon -> Cyclonemon
+    {977260, 979010, 12}, // CS Armadillomon -> Geremon
+    {977260, 979047, 18}, // CS Armadillomon -> GoldNumemon
+    {977261, 977226, 30}, // CS Ankylomon -> MagnaAngemon
+    {977261, 979000, 28}, // CS Ankylomon -> SkullGreymon
+    {977262, 978415, 55}, // CS Shakkoumon -> Cherubimon (Good)
+    {977262, 979037, 60}, // CS Shakkoumon -> ChaosGallantmon
+    {977264, 979041, 14}, // CS Guilmon -> Meramon
+    {977264, 979094, 15}, // CS Guilmon -> Agunimon
+    {977265, 977206, 30}, // CS Growlmon -> MetalGreymon
+    {977266, 979063, 50}, // CS WarGrowlmon -> Darkdramon
+    {977268, 977209, 15}, // CS Renamon -> Garurumon
+    {977268, 978413, 14}, // CS Renamon -> Turuiemon
+    {977268, 978449, 14}, // CS Renamon -> Woodmon
+    {977270, 977299, 55}, // CS Taomon -> Dianamon
+    {977272, 977221, 15}, // CS Terriermon -> Ikkakumon
+    {977272, 977229, 16}, // CS Terriermon -> Gatomon
+    {977272, 979012, 13}, // CS Terriermon -> Unimon
+    {977273, 977266, 30}, // CS Gargomon -> WarGrowlmon
+    {977273, 978414, 28}, // CS Gargomon -> Antylamon
+    {977274, 978311, 50}, // CS Rapidmon -> TigerVespamon
+    {977277, 978302, 28}, // CS Bakemon -> Matadormon
+    {977277, 979103, 26}, // CS Bakemon -> Pumpkinmon
+    {977278, 977283, 55}, // CS Phantomon -> VenomMyotismon
+    {977278, 978359, 60}, // CS Phantomon -> Barbamon
+    {977280, 977269, 14}, // CS DemiDevimon -> Kyubimon
+    {977280, 978393, 16}, // CS DemiDevimon -> Kurisarimon
+    {977281, 979002, 30}, // CS Devimon -> MetalGreymonVirus
+    {977281, 979042, 28}, // CS Devimon -> BlueMeramon
+    {977282, 977279, 50}, // CS Myotismon -> Piedmon
+    {977282, 978303, 50}, // CS Myotismon -> GranDracmon
+    {977282, 978359, 60}, // CS Myotismon -> Barbamon
+    {977284, 978337, 14}, // CS Monodramon -> Dorugamon
+    {977284, 978369, 14}, // CS Monodramon -> Coredramon (Blue)
+    {977285, 977210, 28}, // CS Strikedramon -> WereGarurumon
+    {977286, 979068, 60}, // CS Cyberdramon -> Alphamon
+    {977288, 978437, 14}, // CS Solarmon -> Golemon
+    {977288, 979010, 12}, // CS Solarmon -> Geremon
+    {977288, 979080, 14}, // CS Solarmon -> Clockmon
+    {977289, 977298, 30}, // CS Starmon -> Crescemon
+    {977290, 979066, 60}, // CS SuperStarmon -> Gankoomon
+    {977290, 979078, 65}, // CS SuperStarmon -> PlatinumNumemon
+    {977292, 979004, 15}, // CS Ryudamon -> Raptordramon
+    {977293, 977234, 30}, // CS Ginryumon -> MegaSeadramon
+    {977293, 978310, 28}, // CS Ginryumon -> CannonBeemon
+    {977294, 979026, 55}, // CS Hisyaryumon -> Goldramon
+    {977296, 977229, 16}, // CS Lunamon -> Gatomon
+    {977296, 978301, 15}, // CS Lunamon -> Sangloupmon
+    {977297, 978362, 26}, // CS Lekismon -> MachGaogamon
+    {977297, 978414, 28}, // CS Lekismon -> Antylamon
+    {977298, 978407, 60}, // CS Crescemon -> Kentaurosmon
+    {978300, 977281, 16}, // CS Dracmon -> Devimon
+    {978300, 979062, 12}, // CS Dracmon -> Raremon
+    {978302, 977279, 50}, // CS Matadormon -> Piedmon
+    {978302, 977283, 55}, // CS Matadormon -> VenomMyotismon
+    {978306, 978387, 60}, // CS Knightmon -> Durandamon
+    {978306, 979083, 60}, // CS Knightmon -> Craniamon
+    {978308, 977203, 16}, // CS FunBeemon -> Togemon
+    {978308, 979004, 15}, // CS FunBeemon -> Raptordramon
+    {978308, 979048, 14}, // CS FunBeemon -> Guardromon (Gold)
+    {978309, 977218, 28}, // CS Waspmon -> MegaKabuterimon
+    {978309, 978390, 26}, // CS Waspmon -> Okuwamon
+    {978312, 978449, 14}, // CS Lalamon -> Woodmon
+    {978312, 979017, 12}, // CS Lalamon -> Vegiemon
+    {978313, 977230, 30}, // CS Sunflowmon -> Angewomon
+    {978316, 977289, 14}, // CS ToyAgumon -> Starmon
+    {978316, 978353, 12}, // CS ToyAgumon -> Sukamon
+    {978316, 978377, 14}, // CS ToyAgumon -> Guardromon
+    {978316, 979048, 14}, // CS ToyAgumon -> Guardromon (Gold)
+    {978316, 979080, 14}, // CS ToyAgumon -> Clockmon
+    {978317, 978306, 30}, // CS Tankmon -> Knightmon
+    {978317, 978310, 28}, // CS Tankmon -> CannonBeemon
+    {978317, 978322, 26}, // CS Tankmon -> Volcanomon
+    {978317, 978378, 28}, // CS Tankmon -> Andromon
+    {978322, 979073, 45}, // CS Volcanomon -> MetalEtemon
+    {978324, 978385, 20}, // CS Huckmon -> ZubaEagermon
+    {978324, 979018, 20}, // CS Huckmon -> PlatinumSukamon
+    {978324, 979049, 14}, // CS Huckmon -> Monochromon
+    {978326, 977259, 50}, // CS SaviorHuckmon -> Valkyrimon
+    {978326, 978371, 55}, // CS SaviorHuckmon -> Slayerdramon
+    {978332, 978429, 14}, // CS Otamamon -> Coelamon
+    {978332, 979062, 12}, // CS Otamamon -> Raremon
+    {978333, 977234, 30}, // CS Gekomon -> MegaSeadramon
+    {978333, 979105, 28}, // CS Gekomon -> Whamon
+    {978334, 977223, 50}, // CS ShogunGekomon -> Vikemon
+    {978334, 979023, 50}, // CS ShogunGekomon -> Plesiomon
+    {978336, 978309, 14}, // CS Dorumon -> Waspmon
+    {978336, 978377, 14}, // CS Dorumon -> Guardromon
+    {978336, 978401, 14}, // CS Dorumon -> Cyclonemon
+    {978337, 978402, 30}, // CS Dorugamon -> Grademon
+    {978337, 978406, 30}, // CS Dorugamon -> Chirinmon
+    {978338, 978407, 60}, // CS DoruGreymon -> Kentaurosmon
+    {978340, 977209, 15}, // CS Elecmon -> Garurumon
+    {978340, 978353, 12}, // CS Elecmon -> Sukamon
+    {978340, 979010, 12}, // CS Elecmon -> Geremon
+    {978340, 979076, 16}, // CS Elecmon -> Leomon
+    {978340, 979077, 12}, // CS Elecmon -> Nanimon
+    {978345, 977206, 30}, // CS Airdramon -> MetalGreymon
+    {978345, 977234, 30}, // CS Airdramon -> MegaSeadramon
+    {978345, 978370, 30}, // CS Airdramon -> Wingdramon
+    {978346, 978403, 60}, // CS AeroVeedramon -> Dynasmon
+    {978346, 978423, 55}, // CS AeroVeedramon -> Ravemon
+    {978350, 978447, 55}, // CS IceLeomon -> BanchoLeomon
+    {978352, 979062, 12}, // CS Chuumon -> Raremon
+    {978352, 979077, 12}, // CS Chuumon -> Nanimon
+    {978353, 977290, 28}, // CS Sukamon -> SuperStarmon
+    {978354, 977279, 50}, // CS Etemon -> Piedmon
+    {978354, 979078, 65}, // CS Etemon -> PlatinumNumemon
+    {978356, 977265, 15}, // CS Goblimon -> Growlmon
+    {978356, 978361, 15}, // CS Goblimon -> Gaogamon
+    {978356, 979005, 14}, // CS Goblimon -> Coredramon (Green)
+    {978356, 979035, 16}, // CS Goblimon -> Greymon (Blue)
+    {978356, 979077, 12}, // CS Goblimon -> Nanimon
+    {978357, 977210, 28}, // CS Ogremon -> WereGarurumon
+    {978357, 979102, 28}, // CS Ogremon -> SkullMeramon
+    {978358, 978303, 50}, // CS SkullSatamon -> GranDracmon
+    {978358, 978395, 55}, // CS SkullSatamon -> Diaboromon
+    {978358, 979044, 60}, // CS SkullSatamon -> Creepymon
+    {978360, 977203, 16}, // CS Gaomon -> Togemon
+    {978360, 977273, 15}, // CS Gaomon -> Gargomon
+    {978360, 978301, 15}, // CS Gaomon -> Sangloupmon
+    {978360, 978357, 14}, // CS Gaomon -> Ogremon
+    {978361, 977210, 28}, // CS Gaogamon -> WereGarurumon
+    {978361, 978446, 26}, // CS Gaogamon -> GrapLeomon
+    {978362, 978447, 55}, // CS MachGaogamon -> BanchoLeomon
+    {978368, 977293, 14}, // CS Dracomon -> Ginryumon
+    {978369, 979042, 28}, // CS Coredramon (Blue) -> BlueMeramon
+    {978370, 978347, 60}, // CS Wingdramon -> UlforceVeedramon
+    {978370, 978403, 60}, // CS Wingdramon -> Dynasmon
+    {978372, 978357, 14}, // CS Impmon -> Ogremon
+    {978372, 979022, 15}, // CS Impmon -> IceDevimon
+    {978372, 979051, 16}, // CS Impmon -> Sorcermon
+    {978372, 979072, 16}, // CS Impmon -> BlackGatomon
+    {978376, 977289, 14}, // CS Hagurumon -> Starmon
+    {978376, 979018, 20}, // CS Hagurumon -> PlatinumSukamon
+    {978376, 979047, 18}, // CS Hagurumon -> GoldNumemon
+    {978377, 978446, 26}, // CS Guardromon -> GrapLeomon
+    {978378, 978311, 50}, // CS Andromon -> TigerVespamon
+    {978380, 978393, 16}, // CS Gazimon -> Kurisarimon
+    {978380, 979076, 16}, // CS Gazimon -> Leomon
+    {978380, 979077, 12}, // CS Gazimon -> Nanimon
+    {978385, 977278, 28}, // CS ZubaEagermon -> Phantomon
+    {978386, 978311, 50}, // CS Duramon -> TigerVespamon
+    {978386, 978327, 60}, // CS Duramon -> Jesmon
+    {978389, 978310, 28}, // CS Kuwagamon -> CannonBeemon
+    {978390, 978395, 55}, // CS Okuwamon -> Diaboromon
+    {978392, 977277, 13}, // CS Keramon -> Bakemon
+    {978392, 979013, 14}, // CS Keramon -> Wizardmon
+    {978392, 979018, 20}, // CS Keramon -> PlatinumSukamon
+    {978393, 977270, 30}, // CS Kurisarimon -> Taomon
+    {978393, 977286, 28}, // CS Kurisarimon -> Cyberdramon
+    {978394, 977283, 55}, // CS Infermon -> VenomMyotismon
+    {978394, 978375, 60}, // CS Infermon -> Beelzemon
+    {978396, 977221, 15}, // CS Syakomon -> Ikkakumon
+    {978396, 977233, 14}, // CS Syakomon -> Seadramon
+    {978396, 978333, 14}, // CS Syakomon -> Gekomon
+    {978401, 978338, 30}, // CS Cyclonemon -> DoruGreymon
+    {978401, 979098, 26}, // CS Cyclonemon -> Megadramon
+    {978402, 977295, 50}, // CS Grademon -> Ouryumon
+    {978402, 978311, 50}, // CS Grademon -> TigerVespamon
+    {978402, 978339, 50}, // CS Grademon -> Dorugoramon
+    {978404, 978421, 14}, // CS Kudamon -> Peckmon
+    {978404, 979047, 18}, // CS Kudamon -> GoldNumemon
+    {978405, 977274, 28}, // CS Reppamon -> Rapidmon
+    {978406, 977211, 55}, // CS Chirinmon -> MetalGarurumon
+    {978406, 977227, 55}, // CS Chirinmon -> Seraphimon
+    {978408, 977293, 14}, // CS Zubamon -> Ginryumon
+    {978408, 978325, 16}, // CS Zubamon -> BaoHuckmon
+    {978408, 979047, 18}, // CS Zubamon -> GoldNumemon
+    {978412, 977273, 15}, // CS Lopmon -> Gargomon
+    {978412, 977281, 16}, // CS Lopmon -> Devimon
+    {978412, 979013, 14}, // CS Lopmon -> Wizardmon
+    {978412, 979072, 16}, // CS Lopmon -> BlackGatomon
+    {978413, 977286, 28}, // CS Turuiemon -> Cyberdramon
+    {978414, 978395, 55}, // CS Antylamon -> Diaboromon
+    {978420, 977237, 14}, // CS Falcomon -> Stingmon
+    {978420, 977253, 14}, // CS Falcomon -> ExVeemon
+    {978420, 977257, 14}, // CS Falcomon -> Aquilamon
+    {978421, 978414, 28}, // CS Peckmon -> Antylamon
+    {978422, 977295, 50}, // CS Crowmon -> Ouryumon
+    {978429, 977234, 30}, // CS Coelamon -> MegaSeadramon
+    {978429, 977294, 30}, // CS Coelamon -> Hisyaryumon
+    {978429, 978378, 28}, // CS Coelamon -> Andromon
+    {978429, 978398, 28}, // CS Coelamon -> Dragomon
+    {978436, 977261, 15}, // CS Gotsumon -> Ankylomon
+    {978436, 978317, 14}, // CS Gotsumon -> Tankmon
+    {978436, 979080, 14}, // CS Gotsumon -> Clockmon
+    {978437, 979103, 26}, // CS Golemon -> Pumpkinmon
+    {978438, 977299, 55}, // CS Meteormon -> Dianamon
+    {978438, 979075, 45}, // CS Meteormon -> Ebemon
+    {978446, 978323, 50}, // CS GrapLeomon -> PileVolcanomon
+    {978448, 978313, 14}, // CS Mushroomon -> Sunflowmon
+    {978448, 979017, 12}, // CS Mushroomon -> Vegiemon
+    {978448, 979059, 14}, // CS Mushroomon -> MudFrigimon
+    {978450, 979039, 55}, // CS Cherrymon -> Kuzuhamon
+    {979000, 979044, 60}, // CS SkullGreymon -> Creepymon
+    {979000, 979079, 55}, // CS SkullGreymon -> ShineGreymon
+    {979001, 978371, 55}, // CS RizeGreymon -> Slayerdramon
+    {979001, 979050, 50}, // CS RizeGreymon -> Gaiomon
+    {979002, 977207, 55}, // CS MetalGreymonVirus -> WarGreymon
+    {979002, 979050, 50}, // CS MetalGreymonVirus -> Gaiomon
+    {979002, 979086, 55}, // CS MetalGreymonVirus -> Cherubimon (Black)
+    {979002, 979095, 55}, // CS MetalGreymonVirus -> BlackWarGreymon
+    {979003, 979000, 28}, // CS GeoGreymon -> SkullGreymon
+    {979004, 978338, 30}, // CS Raptordramon -> DoruGreymon
+    {979004, 978386, 40}, // CS Raptordramon -> Duramon
+    {979010, 978354, 26}, // CS Geremon -> Etemon
+    {979013, 977282, 30}, // CS Wizardmon -> Myotismon
+    {979013, 979102, 28}, // CS Wizardmon -> SkullMeramon
+    {979017, 977218, 28}, // CS Vegiemon -> MegaKabuterimon
+    {979017, 978314, 30}, // CS Vegiemon -> Lilamon
+    {979018, 978354, 26}, // CS PlatinumSukamon -> Etemon
+    {979021, 977222, 30}, // CS Frigimon -> Zudomon
+    {979022, 977282, 30}, // CS IceDevimon -> Myotismon
+    {979022, 978398, 28}, // CS IceDevimon -> Dragomon
+    {979022, 978450, 28}, // CS IceDevimon -> Cherrymon
+    {979028, 977266, 30}, // CS Veedramon -> WarGrowlmon
+    {979033, 977255, 55}, // CS Dinobeemon -> Imperialdramon DM
+    {979034, 979002, 30}, // CS Tyrannomon -> MetalGreymonVirus
+    {979034, 979098, 26}, // CS Tyrannomon -> Megadramon
+    {979035, 978306, 30}, // CS Greymon (Blue) -> Knightmon
+    {979035, 978338, 30}, // CS Greymon (Blue) -> DoruGreymon
+    {979035, 979002, 30}, // CS Greymon (Blue) -> MetalGreymonVirus
+    {979041, 978322, 26}, // CS Meramon -> Volcanomon
+    {979041, 978350, 28}, // CS Meramon -> IceLeomon
+    {979042, 978359, 60}, // CS BlueMeramon -> Barbamon
+    {979042, 978439, 50}, // CS BlueMeramon -> Boltmon
+    {979042, 979044, 60}, // CS BlueMeramon -> Creepymon
+    {979042, 979063, 50}, // CS BlueMeramon -> Darkdramon
+    {979047, 979078, 65}, // CS GoldNumemon -> PlatinumNumemon
+    {979048, 978378, 28}, // CS Guardromon (Gold) -> Andromon
+    {979048, 978402, 30}, // CS Guardromon (Gold) -> Grademon
+    {979049, 979000, 28}, // CS Monochromon -> SkullGreymon
+    {979051, 978414, 28}, // CS Sorcermon -> Antylamon
+    {979052, 977222, 30}, // CS Icemon -> Zudomon
+    {979059, 978438, 26}, // CS MudFrigimon -> Meteormon
+    {979059, 979103, 26}, // CS MudFrigimon -> Pumpkinmon
+    {979062, 977278, 28}, // CS Raremon -> Phantomon
+    {979062, 978358, 28}, // CS Raremon -> SkullSatamon
+    {979062, 979002, 30}, // CS Raremon -> MetalGreymonVirus
+    {979067, 977234, 30}, // CS ShellNumemon -> MegaSeadramon
+    {979067, 978334, 26}, // CS ShellNumemon -> ShogunGekomon
+    {979072, 979112, 28}, // BlackGatomon -> LadyDevimon
+    {979072, 977286, 28}, // CS BlackGatomon -> Cyberdramon
+    {979072, 978306, 30}, // CS BlackGatomon -> Knightmon
+    {979076, 977206, 30}, // CS Leomon -> MetalGreymon
+    {979076, 978402, 30}, // CS Leomon -> Grademon
+    {979076, 978438, 26}, // CS Leomon -> Meteormon
+    {979077, 978438, 26}, // CS Nanimon -> Meteormon
+    {979089, 977210, 28}, // CS Wolfmon -> WereGarurumon
+    {979089, 978306, 30}, // CS Wolfmon -> Knightmon
+    {979094, 978302, 28}, // CS Agunimon -> Matadormon
+    {979094, 979001, 30}, // CS Agunimon -> RizeGreymon
+    {979094, 979102, 28}, // CS Agunimon -> SkullMeramon
+    {979098, 978347, 60}, // CS Megadramon -> UlforceVeedramon
+    {979098, 979026, 55}, // CS Megadramon -> Goldramon
+    {979098, 979095, 55}, // CS Megadramon -> BlackWarGreymon
+    {979102, 979066, 60}, // CS SkullMeramon -> Gankoomon
+    {979103, 978439, 50}, // CS Pumpkinmon -> Boltmon
+    {979103, 978451, 50}, // CS Pumpkinmon -> Puppetmon
+    {979105, 977235, 50}, // CS Whamon -> MetalSeadramon
+    {979108, 977227, 55}, // CS HippoGryphonmon -> Seraphimon
+    {979108, 978367, 55}, // CS HippoGryphonmon -> Varodurumon
+    {977206, 979050, 50}, // CS+TS MetalGreymon -> Gaiomon
+    {977252, 979028, 16}, // CS+TS Veemon -> Veedramon
+    {977253, 979001, 30}, // CS+TS ExVeemon -> RizeGreymon
+    {977253, 979033, 30}, // CS+TS ExVeemon -> Dinobeemon
+    {977257, 978422, 30}, // CS+TS Aquilamon -> Crowmon
+    {977260, 978437, 14}, // CS+TS Armadillomon -> Golemon
+    {977261, 978438, 26}, // CS+TS Ankylomon -> Meteormon
+    {977281, 978358, 28}, // CS+TS Devimon -> SkullSatamon
+    {977281, 978394, 30}, // CS+TS Devimon -> Infermon
+    {977285, 978326, 30}, // CS+TS Strikedramon -> SaviorHuckmon
+    {978301, 977282, 30}, // CS+TS Sangloupmon -> Myotismon
+    {978309, 977274, 28}, // CS+TS Waspmon -> Rapidmon
+    {978313, 977204, 30}, // CS+TS Sunflowmon -> Lillymon
+    {978325, 979001, 30}, // CS+TS BaoHuckmon -> RizeGreymon
+    {978337, 979001, 30}, // CS+TS Dorugamon -> RizeGreymon
+    {978345, 979098, 26}, // CS+TS Airdramon -> Megadramon
+    {978369, 978346, 30}, // CS+TS Coredramon (Blue) -> AeroVeedramon
+    {978389, 978450, 28}, // CS+TS Kuwagamon -> Cherrymon
+    {978437, 978322, 26}, // CS+TS Golemon -> Volcanomon
+    {978449, 977270, 30}, // CS+TS Woodmon -> Taomon
+    {978449, 979103, 26}, // CS+TS Woodmon -> Pumpkinmon
+    {979001, 979079, 55}, // CS+TS RizeGreymon -> ShineGreymon
+    {979003, 979001, 30}, // CS+TS GeoGreymon -> RizeGreymon
+    {979004, 978402, 30}, // CS+TS Raptordramon -> Grademon
+    {979005, 977266, 30}, // CS+TS Coredramon (Green) -> WarGrowlmon
+    {979006, 978354, 26}, // CS+TS Numemon -> Etemon
+    {979010, 977290, 28}, // CS+TS Geremon -> SuperStarmon
+    {979012, 977226, 30}, // CS+TS Unimon -> MagnaAngemon
+    {979012, 979108, 26}, // CS+TS Unimon -> HippoGryphonmon
+    {979021, 977230, 30}, // CS+TS Frigimon -> Angewomon
+    {979021, 977298, 30}, // CS+TS Frigimon -> Crescemon
+    {979028, 977286, 28}, // CS+TS Veedramon -> Cyberdramon
+    {979033, 978391, 45}, // CS+TS Dinobeemon -> GranKuwagamon
+    {979041, 979042, 28}, // CS+TS Meramon -> BlueMeramon
+    {979048, 978386, 40}, // CS+TS Guardromon (Gold) -> Duramon
+    {979052, 978350, 28}, // CS+TS Icemon -> IceLeomon
+    {979052, 978438, 26}, // CS+TS Icemon -> Meteormon
+    {979062, 978398, 28}, // CS+TS Raremon -> Dragomon
+    {979076, 978350, 28}, // CS+TS Leomon -> IceLeomon
+    {979076, 978446, 26}, // CS+TS Leomon -> GrapLeomon
+    {979077, 977290, 28}, // CS+TS Nanimon -> SuperStarmon
+    {979080, 978306, 30}, // CS+TS Clockmon -> Knightmon
+    {979080, 978378, 28}, // CS+TS Clockmon -> Andromon
+    {979098, 979036, 55}, // CS+TS Megadramon -> Megidramon
+    {979102, 978375, 60}, // CS+TS SkullMeramon -> Beelzemon
+    {979102, 978439, 50}, // CS+TS SkullMeramon -> Boltmon
+    {979103, 977205, 55}, // CS+TS Pumpkinmon -> Rosemon
+    {979105, 979023, 50}, // CS+TS Whamon -> Plesiomon
+    {979108, 978427, 50}, // CS+TS HippoGryphonmon -> Gryphonmon
+    {977254, 978339, 50}, // TS Paildramon -> Dorugoramon
+    {977254, 979063, 50}, // TS Paildramon -> Darkdramon
+    {977257, 979101, 30}, // TS Aquilamon -> Parrotmon
+    {977265, 978338, 30}, // TS Growlmon -> DoruGreymon
+    {977269, 978382, 28}, // TS Kyubimon -> Cerberusmon
+    {977269, 979042, 28}, // TS Kyubimon -> BlueMeramon
+    {977269, 979043, 28}, // TS Kyubimon -> Enbarrmon
+    {977273, 978362, 26}, // TS Gargomon -> MachGaogamon
+    {977274, 978379, 55}, // TS Rapidmon -> HiAndromon
+    {977278, 977271, 55}, // TS Phantomon -> Sakuyamon
+    {977278, 978423, 55}, // TS Phantomon -> Ravemon
+    {977278, 979081, 60}, // TS Phantomon -> Belphemon SM
+    {977289, 978322, 26}, // TS Starmon -> Volcanomon
+    {977293, 978418, 41}, // TS Ginryumon -> Butenmon
+    {977293, 979000, 28}, // TS Ginryumon -> SkullGreymon
+    {977297, 977210, 28}, // TS Lekismon -> WereGarurumon
+    {977297, 978446, 26}, // TS Lekismon -> GrapLeomon
+    {978301, 978374, 28}, // TS Sangloupmon -> Astamon
+    {978305, 978402, 30}, // TS Dinohyumon -> Grademon
+    {978305, 978434, 26}, // TS Dinohyumon -> Shaujinmon
+    {978309, 978318, 26}, // TS Waspmon -> Tankdramon
+    {978313, 978366, 30}, // TS Sunflowmon -> Deramon
+    {978313, 979103, 26}, // TS Sunflowmon -> Pumpkinmon
+    {978316, 977273, 15}, // TS ToyAgumon -> Gargomon
+    {978321, 977214, 30}, // TS Fugamon -> Garudamon
+    {978321, 978358, 28}, // TS Fugamon -> SkullSatamon
+    {978333, 979107, 30}, // TS Gekomon -> Sirenmon
+    {978345, 977294, 30}, // TS Airdramon -> Hisyaryumon
+    {978349, 977222, 30}, // TS Hyogamon -> Zudomon
+    {978349, 977278, 28}, // TS Hyogamon -> Phantomon
+    {978352, 979010, 12}, // TS Chuumon -> Geremon
+    {978361, 978326, 30}, // TS Gaogamon -> SaviorHuckmon
+    {978365, 978314, 30}, // TS Kiwimon -> Lilamon
+    {978365, 978450, 28}, // TS Kiwimon -> Cherrymon
+    {978365, 979107, 30}, // TS Kiwimon -> Sirenmon
+    {978381, 978302, 28}, // TS Dobermon -> Matadormon
+    {978384, 977273, 15}, // TS Shoutmon -> Gargomon
+    {978385, 977266, 30}, // TS ZubaEagermon -> WarGrowlmon
+    {978385, 978306, 30}, // TS ZubaEagermon -> Knightmon
+    {978385, 978402, 30}, // TS ZubaEagermon -> Grademon
+    {978389, 978430, 30}, // TS Kuwagamon -> Scorpiomon
+    {978389, 979099, 41}, // TS Kuwagamon -> Kimeramon
+    {978393, 978398, 28}, // TS Kurisarimon -> Dragomon
+    {978401, 977286, 28}, // TS Cyclonemon -> Cyberdramon
+    {978405, 977230, 30}, // TS Reppamon -> Angewomon
+    {978405, 977234, 30}, // TS Reppamon -> MegaSeadramon
+    {978405, 978338, 30}, // TS Reppamon -> DoruGreymon
+    {978413, 978302, 28}, // TS Turuiemon -> Matadormon
+    {978413, 978362, 26}, // TS Turuiemon -> MachGaogamon
+    {978417, 977214, 30}, // TS Buraimon -> Garudamon
+    {978417, 978386, 40}, // TS Buraimon -> Duramon
+    {978421, 977282, 30}, // TS Peckmon -> Myotismon
+    {978421, 978406, 30}, // TS Peckmon -> Chirinmon
+    {978429, 979106, 28}, // TS Coelamon -> SkullSeadramon
+    {978429, 979111, 30}, // TS Coelamon -> WaruSeadramon
+    {978433, 978334, 26}, // TS Gawappamon -> ShogunGekomon
+    {978441, 978326, 30}, // TS Firamon -> SaviorHuckmon
+    {978445, 977210, 28}, // TS Grizzlymon -> WereGarurumon
+    {979001, 978407, 60}, // TS RizeGreymon -> Kentaurosmon
+    {979003, 977286, 28}, // TS GeoGreymon -> Cyberdramon
+    {979004, 978318, 26}, // TS Raptordramon -> Tankdramon
+    {979005, 979000, 28}, // TS Coredramon (Green) -> SkullGreymon
+    {979012, 978406, 30}, // TS Unimon -> Chirinmon
+    {979014, 977238, 30}, // TS Snimon -> JewelBeemon
+    {979014, 977278, 28}, // TS Snimon -> Phantomon
+    {979014, 978390, 26}, // TS Snimon -> Okuwamon
+    {979016, 977222, 30}, // TS Mojyamon -> Zudomon
+    {979017, 978334, 26}, // TS Vegiemon -> ShogunGekomon
+    {979021, 978350, 28}, // TS Frigimon -> IceLeomon
+    {979021, 978438, 26}, // TS Frigimon -> Meteormon
+    {979022, 977298, 30}, // TS IceDevimon -> Crescemon
+    {979022, 978350, 28}, // TS IceDevimon -> IceLeomon
+    {979022, 979043, 28}, // TS IceDevimon -> Enbarrmon
+    {979025, 977274, 28}, // TS Centarumon -> Rapidmon
+    {979025, 978378, 28}, // TS Centarumon -> Andromon
+    {979028, 978370, 30}, // TS Veedramon -> Wingdramon
+    {979032, 977218, 28}, // TS Dokugumon -> MegaKabuterimon
+    {979032, 978394, 30}, // TS Dokugumon -> Infermon
+    {979033, 978311, 50}, // TS Dinobeemon -> TigerVespamon
+    {979034, 977206, 30}, // TS Tyrannomon -> MetalGreymon
+    {979042, 979096, 55}, // TS BlueMeramon -> Marsmon
+    {979043, 978407, 60}, // TS Enbarrmon -> Kentaurosmon
+    {979046, 977206, 30}, // TS Deltamon -> MetalGreymon
+    {979046, 979099, 41}, // TS Deltamon -> Kimeramon
+    {979046, 979110, 28}, // TS Deltamon -> Sharkmon
+    {979047, 979111, 30}, // TS GoldNumemon -> WaruSeadramon
+    {979048, 978310, 28}, // TS Guardromon (Gold) -> CannonBeemon
+    {979049, 978382, 28}, // TS Monochromon -> Cerberusmon
+    {979051, 977226, 30}, // TS Sorcermon -> MagnaAngemon
+    {979052, 977298, 30}, // TS Icemon -> Crescemon
+    {979054, 977294, 30}, // TS Musyamon -> Hisyaryumon
+    {979054, 978402, 30}, // TS Musyamon -> Grademon
+    {979054, 978418, 41}, // TS Musyamon -> Butenmon
+    {979055, 977290, 28}, // TS Deputymon -> SuperStarmon
+    {979058, 977218, 28}, // TS Flymon -> MegaKabuterimon
+    {979058, 977238, 30}, // TS Flymon -> JewelBeemon
+    {979058, 978390, 26}, // TS Flymon -> Okuwamon
+    {979058, 979098, 26}, // TS Flymon -> Megadramon
+    {979059, 978366, 30}, // TS MudFrigimon -> Deramon
+    {979059, 978414, 28}, // TS MudFrigimon -> Antylamon
+    {979062, 978334, 26}, // TS Raremon -> ShogunGekomon
+    {979064, 977204, 30}, // TS Witchmon -> Lillymon
+    {979064, 977230, 30}, // TS Witchmon -> Angewomon
+    {979065, 978354, 26}, // TS Minotarumon -> Etemon
+    {979065, 978446, 26}, // TS Minotarumon -> GrapLeomon
+    {979067, 979111, 30}, // TS ShellNumemon -> WaruSeadramon
+    {979074, 978414, 28}, // TS Wendigomon -> Antylamon
+    {979074, 979102, 28}, // TS Wendigomon -> SkullMeramon
+    {979076, 978442, 14}, // TS Leomon -> Flaremon
+    {979077, 978322, 26}, // TS Nanimon -> Volcanomon
+    {979077, 978354, 26}, // TS Nanimon -> Etemon
+    {979080, 977222, 30}, // TS Clockmon -> Zudomon
+    {979082, 979098, 26}, // TS Mekanorimon -> Megadramon
+    {979084, 978323, 50}, // TS OmniShoutmon (Ultimate -> PileVolcanomon
+    {979084, 978387, 60}, // TS OmniShoutmon (Ultimate -> Durandamon
+    {979087, 978430, 30}, // TS Shellmon -> Scorpiomon
+    {979087, 979105, 28}, // TS Shellmon -> Whamon
+    {979099, 978303, 50}, // TS Kimeramon -> GranDracmon
+    {979101, 979090, 50}, // TS Parrotmon -> Eaglemon
+    {979106, 977235, 50}, // TS SkullSeadramon -> MetalSeadramon
+    {979107, 979019, 61}, // TS Sirenmon -> Ceresmon
+    {979108, 978403, 60}, // TS HippoGryphonmon -> Dynasmon
+    {979108, 979090, 50}, // TS HippoGryphonmon -> Eaglemon
+    {979110, 977235, 50}, // TS Sharkmon -> MetalSeadramon
+    {979111, 977235, 50}, // TS WaruSeadramon -> MetalSeadramon
+    {979111, 979036, 55}, // TS WaruSeadramon -> Megidramon
+    {979094, 979113, 42}, // orphan wiring
+    {979126, 979113, 42}, // orphan wiring
+    {979113, 979140, 55}, // orphan wiring
+    {979191, 979114, 42}, // orphan wiring
+    {980201, 979114, 42}, // orphan wiring
+    {979114, 979185, 55}, // orphan wiring
+    {977279, 979115, 55}, // orphan wiring
+    {979157, 979115, 55}, // orphan wiring
+    {977235, 979115, 55}, // orphan wiring
+    {978451, 979115, 55}, // orphan wiring
+    {978395, 979116, 55}, // orphan wiring
+    {978394, 979116, 55}, // orphan wiring
+    {980091, 979117, 28}, // orphan wiring
+    {979032, 979117, 28}, // orphan wiring
+    {979014, 979117, 28}, // orphan wiring
+    {979074, 979117, 28}, // orphan wiring
+    {978393, 979117, 28}, // orphan wiring
+    {979117, 979060, 42}, // orphan wiring
+    {979117, 979155, 42}, // orphan wiring
+    {979117, 979015, 42}, // orphan wiring
+    {979117, 980132, 42}, // orphan wiring
+    {979173, 979118, 42}, // orphan wiring
+    {979189, 979118, 42}, // orphan wiring
+    {979118, 980095, 16}, // orphan wiring
+    {978437, 979119, 42}, // orphan wiring
+    {979161, 979120, 42}, // orphan wiring
+    {979089, 979121, 42}, // orphan wiring
+    {979151, 979121, 42}, // orphan wiring
+    {979082, 979122, 28}, // orphan wiring
+    {979041, 979122, 28}, // orphan wiring
+    {979122, 978435, 42}, // orphan wiring
+    {979122, 977275, 42}, // orphan wiring
+    {979122, 979011, 42}, // orphan wiring
+    {979006, 979123, 28}, // orphan wiring
+    {979047, 979123, 28}, // orphan wiring
+    {979067, 979123, 28}, // orphan wiring
+    {979062, 979123, 28}, // orphan wiring
+    {979010, 979123, 28}, // orphan wiring
+    {979123, 979078, 42}, // orphan wiring
+    {979123, 979073, 42}, // orphan wiring
+    {979123, 977291, 42}, // orphan wiring
+    {980309, 979124, 28}, // orphan wiring
+    {979010, 979124, 28}, // orphan wiring
+    {979018, 979124, 28}, // orphan wiring
+    {979124, 980315, 16}, // orphan wiring
+    {979124, 980054, 42}, // orphan wiring
+    {979124, 977235, 42}, // orphan wiring
+    {979124, 979036, 42}, // orphan wiring
+    {979148, 979125, 42}, // orphan wiring
+    {979187, 979125, 42}, // orphan wiring
+    {978338, 979125, 42}, // orphan wiring
+    {980105, 979126, 28}, // orphan wiring
+    {979094, 979126, 28}, // orphan wiring
+    {979146, 979127, 42}, // orphan wiring
+    {979172, 979127, 42}, // orphan wiring
+    {978445, 979127, 42}, // orphan wiring
+    {980208, 979127, 42}, // orphan wiring
+    {980264, 979128, 28}, // orphan wiring
+    {979088, 979128, 28}, // orphan wiring
+    {978377, 979129, 28}, // orphan wiring
+    {977273, 979129, 28}, // orphan wiring
+    {979010, 979129, 28}, // orphan wiring
+    {979129, 979078, 42}, // orphan wiring
+    {979129, 977291, 42}, // orphan wiring
+    {979129, 977287, 42}, // orphan wiring
+    {979129, 978451, 42}, // orphan wiring
+    {977266, 979130, 42}, // orphan wiring
+    {979144, 979130, 42}, // orphan wiring
+    {979130, 980063, 16}, // orphan wiring
+    {979130, 979115, 55}, // orphan wiring
+    {978447, 979131, 55}, // orphan wiring
+    {979063, 979131, 55}, // orphan wiring
+    {979131, 980316, 16}, // orphan wiring
+    {979132, 979150, 3}, // orphan wiring
+    {977289, 979133, 28}, // orphan wiring
+    {979006, 979133, 28}, // orphan wiring
+    {978361, 979133, 28}, // orphan wiring
+    {978381, 979133, 28}, // orphan wiring
+    {979072, 979133, 28}, // orphan wiring
+    {978377, 979133, 28}, // orphan wiring
+    {979133, 979186, 42}, // orphan wiring
+    {979133, 978423, 42}, // orphan wiring
+    {979133, 979063, 42}, // orphan wiring
+    {979133, 980013, 42}, // orphan wiring
+    {979013, 979134, 28}, // orphan wiring
+    {979025, 979134, 28}, // orphan wiring
+    {979082, 979134, 28}, // orphan wiring
+    {979134, 979179, 42}, // orphan wiring
+    {979134, 978395, 42}, // orphan wiring
+    {978357, 979135, 28}, // orphan wiring
+    {978397, 979135, 28}, // orphan wiring
+    {979040, 979135, 28}, // orphan wiring
+    {979077, 979135, 28}, // orphan wiring
+    {979135, 979186, 42}, // orphan wiring
+    {979135, 978335, 42}, // orphan wiring
+    {977260, 979136, 16}, // orphan wiring
+    {977216, 979136, 16}, // orphan wiring
+    {980294, 979136, 16}, // orphan wiring
+    {979136, 980117, 16}, // orphan wiring
+    {979136, 977234, 28}, // orphan wiring
+    {979136, 978430, 28}, // orphan wiring
+    {979136, 978322, 28}, // orphan wiring
+    {978433, 979137, 28}, // orphan wiring
+    {978429, 979137, 28}, // orphan wiring
+    {978397, 979137, 28}, // orphan wiring
+    {978333, 979137, 28}, // orphan wiring
+    {979137, 979174, 42}, // orphan wiring
+    {979137, 979023, 42}, // orphan wiring
+    {979138, 979139, 3}, // orphan wiring
+    {979138, 979190, 3}, // orphan wiring
+    {979139, 978336, 8}, // orphan wiring
+    {979139, 977284, 8}, // orphan wiring
+    {979139, 978412, 8}, // orphan wiring
+    {979139, 978348, 8}, // orphan wiring
+    {979094, 979140, 55}, // orphan wiring
+    {979126, 979140, 55}, // orphan wiring
+    {979034, 979141, 28}, // orphan wiring
+    {979062, 979141, 28}, // orphan wiring
+    {979080, 979141, 28}, // orphan wiring
+    {979141, 979181, 42}, // orphan wiring
+    {979141, 978415, 42}, // orphan wiring
+    {979141, 979081, 42}, // orphan wiring
+    {977252, 979142, 16}, // orphan wiring
+    {978353, 979143, 28}, // orphan wiring
+    {979017, 979143, 28}, // orphan wiring
+    {979059, 979143, 28}, // orphan wiring
+    {979143, 979073, 42}, // orphan wiring
+    {979143, 978435, 42}, // orphan wiring
+    {978345, 979144, 28}, // orphan wiring
+    {978369, 979144, 28}, // orphan wiring
+    {978317, 979144, 28}, // orphan wiring
+    {979144, 978319, 42}, // orphan wiring
+    {979144, 979157, 42}, // orphan wiring
+    {978443, 979145, 55}, // orphan wiring
+    {977299, 979145, 55}, // orphan wiring
+    {978445, 979146, 28}, // orphan wiring
+    {979146, 979086, 42}, // orphan wiring
+    {979154, 979147, 42}, // orphan wiring
+    {979164, 979147, 42}, // orphan wiring
+    {979144, 979147, 42}, // orphan wiring
+    {979005, 979148, 28}, // orphan wiring
+    {979034, 979148, 28}, // orphan wiring
+    {977265, 979148, 28}, // orphan wiring
+    {979148, 979036, 42}, // orphan wiring
+    {977256, 979149, 16}, // orphan wiring
+    {979150, 978376, 8}, // orphan wiring
+    {979150, 978316, 8}, // orphan wiring
+    {979150, 978388, 8}, // orphan wiring
+    {979089, 979151, 28}, // orphan wiring
+    {979151, 979158, 42}, // orphan wiring
+    {979152, 979188, 3}, // orphan wiring
+    {979111, 979153, 42}, // orphan wiring
+    {978398, 979153, 42}, // orphan wiring
+    {979000, 979153, 42}, // orphan wiring
+    {979061, 979154, 28}, // orphan wiring
+    {978314, 979155, 42}, // orphan wiring
+    {977247, 979156, 8}, // orphan wiring
+    {977248, 979156, 8}, // orphan wiring
+    {979156, 980186, 16}, // orphan wiring
+    {979168, 979157, 42}, // orphan wiring
+    {979098, 979157, 42}, // orphan wiring
+    {979089, 979158, 42}, // orphan wiring
+    {979001, 979159, 42}, // orphan wiring
+    {979167, 979159, 42}, // orphan wiring
+    {979084, 979159, 42}, // orphan wiring
+    {977252, 979160, 25}, // orphan wiring
+    {977289, 979161, 28}, // orphan wiring
+    {979034, 979161, 28}, // orphan wiring
+    {979041, 979161, 28}, // orphan wiring
+    {979161, 977291, 42}, // orphan wiring
+    {979161, 978451, 42}, // orphan wiring
+    {979016, 979162, 28}, // orphan wiring
+    {979021, 979162, 28}, // orphan wiring
+    {979049, 979162, 28}, // orphan wiring
+    {979162, 980290, 16}, // orphan wiring
+    {979162, 977223, 42}, // orphan wiring
+    {979105, 979163, 42}, // orphan wiring
+    {979107, 979163, 42}, // orphan wiring
+    {977222, 979163, 42}, // orphan wiring
+    {979061, 979164, 28}, // orphan wiring
+    {979048, 979164, 28}, // orphan wiring
+    {979164, 978319, 42}, // orphan wiring
+    {977210, 979165, 42}, // orphan wiring
+    {979177, 979165, 42}, // orphan wiring
+    {977204, 979166, 42}, // orphan wiring
+    {979166, 980151, 16}, // orphan wiring
+    {979061, 979167, 28}, // orphan wiring
+    {979018, 979167, 28}, // orphan wiring
+    {979167, 977291, 42}, // orphan wiring
+    {979034, 979168, 28}, // orphan wiring
+    {980078, 979168, 28}, // orphan wiring
+    {979168, 979181, 42}, // orphan wiring
+    {979099, 979169, 42}, // orphan wiring
+    {979175, 979170, 42}, // orphan wiring
+    {977258, 979170, 42}, // orphan wiring
+    {978314, 979170, 42}, // orphan wiring
+    {979172, 979170, 42}, // orphan wiring
+    {979013, 979171, 28}, // orphan wiring
+    {978441, 979171, 28}, // orphan wiring
+    {979016, 979171, 28}, // orphan wiring
+    {979171, 978403, 42}, // orphan wiring
+    {979171, 979037, 42}, // orphan wiring
+    {979171, 979056, 42}, // orphan wiring
+    {979171, 980198, 16}, // orphan wiring
+    {979006, 979172, 28}, // orphan wiring
+    {978353, 979172, 28}, // orphan wiring
+    {979010, 979172, 28}, // orphan wiring
+    {977277, 979173, 28}, // orphan wiring
+    {979173, 979179, 42}, // orphan wiring
+    {979173, 978359, 42}, // orphan wiring
+    {979173, 979045, 42}, // orphan wiring
+    {977222, 979174, 42}, // orphan wiring
+    {979105, 979174, 42}, // orphan wiring
+    {979110, 979174, 42}, // orphan wiring
+    {978398, 979174, 42}, // orphan wiring
+    {979046, 979175, 28}, // orphan wiring
+    {979067, 979175, 28}, // orphan wiring
+    {978393, 979175, 28}, // orphan wiring
+    {979175, 978335, 42}, // orphan wiring
+    {979175, 978319, 42}, // orphan wiring
+    {979176, 978380, 8}, // orphan wiring
+    {979176, 978372, 8}, // orphan wiring
+    {979176, 977280, 8}, // orphan wiring
+    {979176, 978332, 8}, // orphan wiring
+    {979072, 979177, 28}, // orphan wiring
+    {979067, 979177, 28}, // orphan wiring
+    {979055, 979177, 28}, // orphan wiring
+    {979177, 978363, 42}, // orphan wiring
+    {979177, 977287, 42}, // orphan wiring
+    {978398, 979178, 42}, // orphan wiring
+    {978394, 979178, 42}, // orphan wiring
+    {979042, 979179, 42}, // orphan wiring
+    {979179, 980019, 16}, // orphan wiring
+    {979051, 979180, 28}, // orphan wiring
+    {978421, 979180, 28}, // orphan wiring
+    {978405, 979180, 28}, // orphan wiring
+    {979012, 979180, 28}, // orphan wiring
+    {979180, 977231, 42}, // orphan wiring
+    {979180, 978427, 42}, // orphan wiring
+    {979180, 977279, 42}, // orphan wiring
+    {980197, 979181, 42}, // orphan wiring
+    {977256, 979182, 16}, // orphan wiring
+    {979046, 979183, 28}, // orphan wiring
+    {979072, 979183, 28}, // orphan wiring
+    {979062, 979183, 28}, // orphan wiring
+    {979035, 979183, 28}, // orphan wiring
+    {979183, 980290, 16}, // orphan wiring
+    {977260, 979184, 16}, // orphan wiring
+    {980013, 979185, 55}, // orphan wiring
+    {980012, 979185, 55}, // orphan wiring
+    {979000, 979186, 42}, // orphan wiring
+    {977286, 979186, 42}, // orphan wiring
+    {977278, 979186, 42}, // orphan wiring
+    {979009, 979187, 28}, // orphan wiring
+    {979049, 979187, 28}, // orphan wiring
+    {979040, 979187, 28}, // orphan wiring
+    {979065, 979187, 28}, // orphan wiring
+    {979034, 979187, 28}, // orphan wiring
+    {979187, 980315, 16}, // orphan wiring
+    {979188, 978392, 8}, // orphan wiring
+    {979188, 978300, 8}, // orphan wiring
+    {979188, 977280, 8}, // orphan wiring
+    {979017, 979189, 28}, // orphan wiring
+    {979047, 979189, 28}, // orphan wiring
+    {979018, 979189, 28}, // orphan wiring
+    {979189, 979075, 42}, // orphan wiring
+    {977242, 979190, 3}, // orphan wiring
+    {979190, 978360, 8}, // orphan wiring
+    {979190, 978444, 8}, // orphan wiring
+    {979190, 977268, 8}, // orphan wiring
+    {979190, 977276, 8}, // orphan wiring
+    {979190, 978336, 8}, // orphan wiring
+    {979013, 979191, 28}, // orphan wiring
+    {979051, 979191, 28}, // orphan wiring
+    {979055, 979191, 28}, // orphan wiring
+    {979191, 979037, 42}, // orphan wiring
+    {979191, 979044, 42}, // orphan wiring
+    {977252, 980262, 16}, // orphan wiring
+    {979152, 979176, 3}, // orphan wiring
 }};
+// Armor gates: target entry -> required Digi-Egg item (level req on edge too)
+struct ArmorGate { uint32 To; uint32 Item; char const* Egg; };
+inline constexpr ArmorGate ArmorGates[] = {
+    {979142, 900430, "Courage"}, // Flamedramon
+    {980262, 900431, "Friendship"}, // Raidramon
+    {979149, 900432, "Love"}, // Halsemon
+    {979136, 900433, "Knowledge"}, // Digmon
+    {979182, 900434, "Sincerity"}, // Shurimon
+    {979184, 900435, "Reliability"}, // Submarimon
+    {979160, 900438, "Miracles"}, // Magnamon
+    {979024, 900436, "Hope"}, // Pegasusmon
+    {979109, 900437, "Light"}, // Nefertimon
+};
 } // namespace Digivice

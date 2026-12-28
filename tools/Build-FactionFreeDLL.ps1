@@ -110,7 +110,18 @@ try {
     $mutex = [Threading.Mutex]::new($false,'Local\WorldOfDigimonFactionFreeBuild')
     try { $owned = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $owned = $true }
     if (!$owned) { throw 'Another Faction Free DLL build is open.' }
-    $sources = @('mod_digivice.cpp','mod_digivice_loader.cpp','digivice_species.h')
+    # Manager compiles its cached source copy. Include the repo's generated
+    # headers in both the staging loop and the pre-install hash checks.
+    $sources = @('mod_digivice.cpp','mod_digivice_loader.cpp')
+    $headers = @(Get-ChildItem -LiteralPath "$repo\src" -File |
+        Where-Object { $_.Extension -in '.h','.hpp','.hxx','.inl' } |
+        Select-Object -ExpandProperty Name)
+    foreach ($required in @('digivice_species.h','digivice_attacks.h')) {
+        if ($headers -notcontains $required) {
+            throw "Missing generated header in repo: $repo\src\$required. Restore it before building."
+        }
+    }
+    $sources += $headers
     foreach ($path in @("$project\compile.cmd","$project\CMakeLists.txt","$project\src\adapter.cpp",
                        "$sdk\sdk.json","$plugins\sdk-source.json",$target,$lockPath)) {
         if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Required file missing or drive unavailable: $path" }

@@ -30,6 +30,7 @@
 // this file is uncompiled. Codex: check each one against the fork headers
 // (SDK build) before trusting it. See PHASE1_PLUGIN_SQL.md for the list.
 
+#include "CharmInfo.h"
 #include "Chat.h"
 #include "ConfigValueCache.h"
 #include "DatabaseEnv.h"
@@ -47,12 +48,14 @@
 #include "Spell.h"
 #include "SpellDefines.h"
 #include "SpellInfo.h"
+#include "SpellMgr.h"
 #include "SpellScript.h"
 
 #include <array>
 #include <charconv>
 #include "WorldPacket.h"
 #include <cmath>
+#include <cstring>
 #include <string>
 #include <unordered_map>
 #include "digivice_species.h"
@@ -169,11 +172,23 @@ struct State
     uint8 Stage = 0;          // species stage code, see digivice_species.h
     uint8 Level = 1;          // Digimon's OWN level (not owner's)
     uint32 Exp = 0;           // progress toward next Digimon level
+    // Equipped loadout, addon order = pet bar slots 3-6. 0 = empty.
+    // All-zero = never set: NormalizeLoadout fills {basic, Growl, 0, 0}.
+    // Persisted in mod_digivice_state.loadout1..4 (migration SQL file
+    // mod_digivice_loadout.sql; code tolerates columns not existing yet).
+    std::array<uint32, 4> Loadout = {0, 0, 0, 0};
+    // USB equipment item entries, slots 1-2. 0 = empty. Item is
+    // consumed from bags on equip, returned on unequip/swap.
+    // Persisted equip1/equip2, migration-tolerant like loadout.
+    std::array<uint32, 2> Equip = {0, 0};
     bool Loaded = false;
     uint32 FollowTimer = 0;
     float Rage = 0.0f;              // 0-100, session only
     uint32 SignatureCooldown = 0;    // ms remaining
     uint32 RageTimer = 0;
+    uint32 AttackBarTimer = 0;
+    uint32 SignatureTimer = 0;   // autocast attempt throttle
+    bool PetWasLoading = false;  // async pet restore in progress
 };
 
 // Keyed by character GUID counter. Loaded on login, written through on change.
@@ -198,8 +213,22 @@ State* LoadState(Player* player)
         return &it->second;
 
     State state;
+    // Loadout columns arrive via mod_digivice_loadout.sql (not yet run
+    // everywhere): if that SELECT fails, fall back to the pre-loadout
+    // columns so login never breaks waiting on the migration.
     QueryResult result = CharacterDatabase.Query(
-        "SELECT color, partner_entry, stage, current_entry, digimon_level, digimon_exp FROM mod_digivice_state WHERE guid = {}", guid);
+        "SELECT color, partner_entry, stage, current_entry, digimon_level, digimon_exp, loadout1, loadout2, loadout3, loadout4, equip1, equip2 FROM mod_digivice_state WHERE guid = {}", guid);
+    bool const hasEquipCols = result != nullptr;
+    bool hasLoadoutCols = hasEquipCols;
+    if (!result)
+    {
+        result = CharacterDatabase.Query(
+            "SELECT color, partner_entry, stage, current_entry, digimon_level, digimon_exp, loadout1, loadout2, loadout3, loadout4 FROM mod_digivice_state WHERE guid = {}", guid);
+        hasLoadoutCols = result != nullptr;
+    }
+    if (!result)
+        result = CharacterDatabase.Query(
+            "SELECT color, partner_entry, stage, current_entry, digimon_level, digimon_exp FROM mod_digivice_state WHERE guid = {}", guid);
     if (result)
     {
         Field* fields = result->Fetch();
@@ -209,6 +238,12 @@ State* LoadState(Player* player)
         state.CurrentEntry = fields[3].Get<uint32>();
         state.Level = fields[4].Get<uint8>();
         state.Exp = fields[5].Get<uint32>();
+        if (hasLoadoutCols)
+            for (uint8 i = 0; i < 4; ++i)
+                state.Loadout[i] = fields[6 + i].Get<uint32>();
+        if (hasEquipCols)
+            for (uint8 i = 0; i < 2; ++i)
+                state.Equip[i] = fields[10 + i].Get<uint32>();
         if (!state.CurrentEntry) state.CurrentEntry = state.PartnerEntry;
         if (!state.Level) state.Level = 1;
         state.Loaded = true;
@@ -224,6 +259,15 @@ void SaveState(Player* player, State const& state)
         uint32(state.Color), state.PartnerEntry, uint32(state.Stage),
         state.CurrentEntry, uint32(state.Level), state.Exp,
         player->GetGUID().GetCounter());
+    // Separate statement: pre-migration this fails harmlessly instead of
+    // taking the core state save down with it.
+    CharacterDatabase.Execute(
+        "UPDATE mod_digivice_state SET loadout1 = {}, loadout2 = {}, loadout3 = {}, loadout4 = {} WHERE guid = {}",
+        state.Loadout[0], state.Loadout[1], state.Loadout[2], state.Loadout[3],
+        player->GetGUID().GetCounter());
+    CharacterDatabase.Execute(
+        "UPDATE mod_digivice_state SET equip1 = {}, equip2 = {} WHERE guid = {}",
+        state.Equip[0], state.Equip[1], player->GetGUID().GetCounter());
 }
 
 bool CanUse(Player* player)
@@ -324,6 +368,299 @@ void LearnPartnerSpells(Player* player)
     }
 }
 
+
+
+// HasPetUI / Pet tab: core IsPermanentPetFor only marks hunter pets,
+// warlock demons and DK undead permanent; a SUMMON_PET Digimon on any
+// other class gets pet-number flag false -> HasPetUI nil, Pet tab grey,
+// even though family/feeding resolve (Trey 2026-12-28: family=Digimon,
+// feeding works, HasPetUI nil nil). Set the flag directly; keep
+// SUMMON_PET type so hunter stable/happiness mechanics do not engage.
+// Reapply on update tick: AddToWorld may reset it after summon.
+void MarkPartnerPermanent(Pet* pet)
+{
+    if (CharmInfo* charm = pet->GetCharmInfo())
+        charm->SetPetNumber(charm->GetPetNumber(), true);
+}
+
+// Stock family skill-line spells core teaches Digimon partners; IDs from
+// actual client DBC (Codex 2026-12-28). 61684/61685 are Dash/Charge, NOT
+// Savage Rend -- do not strip utility.
+constexpr uint32 StockPetSpells[] = {
+    977306, 977307, 977308, 977309,       // legacy partner attacks
+    3009, 3010, 16827, 16828, 16829, 16830, 16831, 16832,
+    27049, 52471, 52472,                  // Claw (Pet)
+    1992110, 1992111, 1992112, 1992113,   // Claw (Pet) CoA ranks
+    50498, 50871, 53578, 53579, 53580, 53581, 53582, // Savage Rend
+    17253, 17255, 17256, 17257, 17258, 17259, 17260, 17261,
+    27050, 52473, 52474,                  // Bite / Vicious Rend
+    2649, 14916, 14917, 14918, 14919, 14920, 14921,
+    27047, 61676,                         // Growl
+};
+bool IsStockPetSpell(uint32 spell)
+{
+    for (uint32 s : StockPetSpells) if (s == spell) return true;
+    return false;
+}
+
+// ---------------------------------------------------------------------
+// Loadout (Trey 2026-12-28): 4 equipped skills, addon order = pet bar
+// slots 3-6. Slot unlocks by Digimon level {1, 1, 15, 30} (addon
+// SLOT_UNLOCK). Finisher (signature) is NOT equippable and NOT on the
+// bar: passive, auto-cast by the rage logic at 100% in OnPlayerUpdate.
+// Intimidating Growl 981800 is a normal equipped skill (threat utility,
+// off rage). Equippable today = current form's basic (any grade of its
+// family) + Growl; per-species learnsets slot into IsEquippableSpell
+// when they get real spell IDs (addon Elemental Attack II/III are
+// placeholders with no IDs yet).
+// ---------------------------------------------------------------------
+constexpr uint32 SpellIntimidatingGrowl = 981800;
+constexpr std::array<uint8, 4> LoadoutSlotUnlockLevel = {1, 1, 15, 30};
+
+// Grade families among basics (same name+element, spell-manifest.txt
+// 2026-12-28): {lower grade spell, next grade spell, next grade}.
+// Only families with 2+ grades exist in the 981600 block today.
+struct GradeStep { uint32 From; uint32 To; uint8 ToGrade; };
+constexpr GradeStep GradeSteps[] = {
+    {981638, 981641, 3}, // Crush Blade Fire -> grade 3
+    {981637, 981639, 2}, // Crush Blade Steel -> grade 2
+    {981650, 981652, 3}, // Gale Storm Fire -> grade 3
+    {981672, 981678, 3}, // Heavy Strike Dark -> grade 3
+    {981674, 981680, 3}, // Heavy Strike Fire -> grade 3
+    {981676, 981682, 3}, // Heavy Strike Steel -> grade 3
+    {981677, 981683, 3}, // Heavy Strike Wind -> grade 3
+    {981708, 981709, 2}, // Nanomachine Break Electricity -> grade 2
+    {981711, 981712, 3}, // Nightmare Dark -> grade 3
+    {981737, 981742, 3}, // Shine Burst Fire -> grade 3
+    {981759, 981761, 3}, // Thunder Fall Null -> grade 3
+    {981764, 981766, 2}, // Wind Claw Wind -> grade 2
+    {981768, 981770, 3}, // Wolkenapalm Dark -> grade 3
+    {981767, 981769, 2}, // Wolkenapalm Fire -> grade 2
+};
+// Learn level per grade: II = 10 (addon LoadoutFor), III = 30 assumed
+// (slot-4 unlock; no learnset data yet -- confirm with Trey).
+uint8 GradeLearnLevel(uint8 grade) { return grade >= 3 ? 30 : grade == 2 ? 10 : 1; }
+GradeStep const* NextGradeStep(uint32 spell)
+{
+    for (auto const& s : GradeSteps) if (s.From == spell) return &s;
+    return nullptr;
+}
+GradeStep const* PrevGradeStep(uint32 spell)
+{
+    for (auto const& s : GradeSteps) if (s.To == spell) return &s;
+    return nullptr;
+}
+// Grade of a basic spell: 0 = ungraded/unknown, else 1..3. A spell that
+// is only a From with ToGrade 2 is grade 1; only a To is its ToGrade.
+uint8 SpellGrade(uint32 spell)
+{
+    if (GradeStep const* prev = PrevGradeStep(spell)) return prev->ToGrade;
+    if (GradeStep const* next = NextGradeStep(spell))
+        return next->ToGrade > 1 ? next->ToGrade - 1 : 1;
+    return 0;
+}
+// Same grade family (either direction, transitive over the chain).
+bool SameGradeFamily(uint32 a, uint32 b)
+{
+    if (a == b) return true;
+    for (uint32 s = a; GradeStep const* step = NextGradeStep(s); s = step->To)
+        if (step->To == b) return true;
+    for (uint32 s = a; GradeStep const* step = PrevGradeStep(s); s = step->From)
+        if (step->From == b) return true;
+    return false;
+}
+
+// Learnable attacks 982000-982134 (learnable_spells.py). Per-species
+// learn level enforced addon-side + slot unlocks; server accepts the
+// block (SELECT-verify 982000 free before SQL, see learnables SQL).
+bool IsLearnableSpell(uint32 spell) { return spell >= 982000 && spell <= 982134; }
+
+bool IsEquippableSpell(State const& state, uint32 spell)
+{
+    if (spell == SpellIntimidatingGrowl) return true;
+    if (IsLearnableSpell(spell)) return true;
+    if (!IsBasicSpell(spell)) return false; // signatures/stock/other: no
+    SpeciesAttack const* atk = FindSpeciesAttack(StageEntry(state));
+    return atk && atk->basic && SameGradeFamily(spell, atk->basic);
+}
+
+// Bring a stored loadout in line with the current form + level:
+// defaults when unset, previous form's basic swaps to the new form's
+// basic on evolution, locked slots clear, duplicates clear, and graded
+// basics auto-upgrade in place once their learn level is reached
+// (lower grade gone, matching addon NormalizeLoadout). Returns changed.
+bool NormalizeLoadout(State& state)
+{
+    if (!state.PartnerEntry) return false;
+    SpeciesAttack const* atk = FindSpeciesAttack(StageEntry(state));
+    uint32 const basic = atk ? atk->basic : 0;
+    std::array<uint32, 4> before = state.Loadout;
+    if (state.Loadout == std::array<uint32, 4>{0, 0, 0, 0})
+        state.Loadout = {basic, SpellIntimidatingGrowl, 0, 0};
+    for (uint8 i = 0; i < 4; ++i)
+    {
+        uint32& spell = state.Loadout[i];
+        if (!spell) continue;
+        if (state.Level < LoadoutSlotUnlockLevel[i]) { spell = 0; continue; }
+        if (!IsEquippableSpell(state, spell))
+            // Stale basic from a previous form: swap to this form's
+            // basic (first such slot wins via dedupe below); anything
+            // else unequippable clears.
+            spell = IsBasicSpell(spell) ? basic : 0;
+        // Grade auto-upgrade, chained (I -> II -> III as levels allow).
+        while (spell)
+        {
+            GradeStep const* step = NextGradeStep(spell);
+            if (!step || state.Level < GradeLearnLevel(step->ToGrade)) break;
+            spell = step->To;
+        }
+    }
+    for (uint8 i = 0; i < 4; ++i)
+        for (uint8 j = i + 1; j < 4; ++j)
+            if (state.Loadout[j] && state.Loadout[j] == state.Loadout[i])
+                state.Loadout[j] = 0;
+    return state.Loadout != before;
+}
+
+// Validate an addon LOADOUT request against partner, level, and slots.
+// All-or-nothing: any bad slot rejects the whole message.
+bool ValidateLoadout(Player* player, State const& state,
+    std::array<uint32, 4> const& loadout)
+{
+    if (!state.PartnerEntry)
+    {
+        SendMessage(player, "You have no partner Digimon yet.");
+        return false;
+    }
+    for (uint8 i = 0; i < 4; ++i)
+    {
+        uint32 const spell = loadout[i];
+        if (!spell) continue;
+        if (state.Level < LoadoutSlotUnlockLevel[i])
+        {
+            SendMessage(player, "That skill slot is not unlocked yet.");
+            return false;
+        }
+        if (IsSignatureSpell(spell))
+        {
+            SendMessage(player, "The Finisher cannot be equipped; it auto-casts at 100%.");
+            return false;
+        }
+        if (!IsEquippableSpell(state, spell))
+        {
+            SendMessage(player, "Your partner cannot equip that skill.");
+            return false;
+        }
+        if (state.Level < GradeLearnLevel(SpellGrade(spell)))
+        {
+            SendMessage(player, "Your partner's level is too low for that skill grade.");
+            return false;
+        }
+        for (uint8 j = i + 1; j < 4; ++j)
+            if (loadout[j] == spell ||
+                (loadout[j] && SameGradeFamily(loadout[j], spell)))
+            {
+                SendMessage(player, "That skill is already equipped.");
+                return false;
+            }
+    }
+    return true;
+}
+
+// Partner-only attack-bar reconcile: fresh summon + throttled repair.
+// Preserves command/reaction slots (0-2, 7-9); bar slots 3-6 mirror
+// the equipped loadout in order (autocast on, Growl included as a
+// normal equipped skill); clears stale stock/obsolete/misplaced slots
+// even when removeSpell returns false. Finisher (signature) is taught
+// but kept OFF the bar, autocast off: passive, cast only by the rage
+// logic at 100%. PetSpellInitialize once only when something changed,
+// so no per-tick packets. Packet shield below is unchanged: it still
+// blocks dirty stock-spell packets during summon/async restore.
+bool ReconcilePartnerAttackBar(Player* player, Pet* pet, bool forceSend = false)
+{
+    if (!player || !pet || !IsPartnerEntry(pet->GetEntry()))
+        return false;
+    State* state = LoadState(player);
+    if (!state || !state->PartnerEntry)
+        return false;
+    // Defaults / evolution basic swap / grade auto-upgrade land here so
+    // summon, evolution resummon, level-up repair, and LOADOUT all agree.
+    if (NormalizeLoadout(*state))
+        SaveState(player, *state);
+    SpeciesAttack const* atk = FindSpeciesAttack(pet->GetEntry());
+    uint32 const signature = atk ? atk->signature : 0;
+    bool changed = false;
+
+    for (uint32 spell : StockPetSpells)
+        if (pet->HasSpell(spell))
+        {
+            pet->removeSpell(spell, false, true);
+            changed = true;
+        }
+    // Obsolete attack spells from a previous species/stage/loadout are
+    // handled by the slot sweep below (no spell-list API to sweep
+    // HasSpell with); CleanupActionBar drops unlearned leftovers.
+
+    CharmInfo* charm = pet->GetCharmInfo();
+    if (charm)
+    {
+        for (uint8 slot = 3; slot <= 6; ++slot)
+        {
+            UnitActionBarEntry const* entry = charm->GetActionBarEntry(slot);
+            if (!entry || !entry->IsActionBarForSpell())
+                continue;
+            uint32 const action = entry->GetAction();
+            // Anything that is not exactly this slot's equipped skill
+            // goes: stock, legacy, signature (off-bar now), previous
+            // form/loadout spells, right spell in the wrong slot.
+            if (action && action != state->Loadout[slot - 3] &&
+                (IsStockPetSpell(action) ||
+                 (action >= 981000 && action <= 982134) ||
+                 (action >= 977306 && action <= 977309)))
+            {
+                charm->SetActionBar(slot, 0, ACT_PASSIVE);
+                changed = true;
+            }
+        }
+    }
+    if (changed)
+        pet->CleanupActionBar();
+
+    for (uint32 spell : state->Loadout)
+        if (spell && !pet->HasSpell(spell)) { pet->learnSpell(spell); changed = true; }
+    if (signature && !pet->HasSpell(signature)) { pet->learnSpell(signature); changed = true; }
+
+    if (charm)
+        for (uint8 i = 0; i < 4; ++i)
+        {
+            uint8 const slot = 3 + i;
+            uint32 const spell = state->Loadout[i];
+            UnitActionBarEntry const* entry = charm->GetActionBarEntry(slot);
+            if (!spell)
+            {
+                if (entry && entry->GetAction() != 0 &&
+                    entry->IsActionBarForSpell() &&
+                    (IsStockPetSpell(entry->GetAction()) ||
+                     (entry->GetAction() >= 981000 && entry->GetAction() <= 982134)))
+                { charm->SetActionBar(slot, 0, ACT_PASSIVE); changed = true; }
+                continue;
+            }
+            if (!entry || entry->GetAction() != spell || entry->GetType() != ACT_ENABLED)
+            { charm->SetActionBar(slot, spell, ACT_ENABLED); changed = true; }
+        }
+    for (uint32 spell : state->Loadout)
+        if (spell)
+            if (SpellInfo const* info = sSpellMgr->GetSpellInfo(spell))
+            { pet->ToggleAutocast(info, true); if (charm) charm->SetSpellAutocast(info, true); }
+    if (signature)
+        if (SpellInfo const* info = sSpellMgr->GetSpellInfo(signature))
+        { pet->ToggleAutocast(info, false); if (charm) charm->SetSpellAutocast(info, false); }
+
+    if (changed || forceSend)
+        player->PetSpellInitialize();
+    return changed;
+}
+
 bool SummonPartner(Player* player, State& state); // fwd: evolution resummon
 
 
@@ -346,12 +683,36 @@ void ApplyFollowPosition(Player* player, Pet* pet, State const& state)
 struct BaseStats { uint32 MaxHealth; uint32 Armor; float AttackPowerFactor; };
 std::unordered_map<uint32, BaseStats> gBaseStats;
 
+// USB equipment (Trey 2026-12-28): items 900412-900429, ATK red /
+// DEF yellow / HP green, ranks I..V,MAX gates 1/15/30/45/60/70,
+// +5/10/15/20/25/30%. Two slots, stacking allowed (same stat twice
+// adds). DEF maps to armor, ATK to attack-power pct, HP to max HP.
+struct UsbInfo { uint8 Stat; uint8 Pct; uint8 Gate; }; // 0 ATK 1 DEF 2 HP
+bool GetUsbInfo(uint32 item, UsbInfo& out)
+{
+    if (item < 900412 || item > 900429) return false;
+    uint32 const idx = item - 900412;
+    static constexpr uint8 pct[6] = {5, 10, 15, 20, 25, 30};
+    static constexpr uint8 gate[6] = {1, 15, 30, 45, 60, 70};
+    out = {uint8(idx / 6), pct[idx % 6], gate[idx % 6]};
+    return true;
+}
+float EquipPct(State const& state, uint8 stat)
+{
+    float total = 0.0f;
+    for (uint32 item : state.Equip)
+    {
+        UsbInfo info;
+        if (GetUsbInfo(item, info) && info.Stat == stat)
+            total += info.Pct / 100.0f;
+    }
+    return total;
+}
+
 void ApplyStageStats(Player* player, Pet* pet, State const& state)
 {
     (void)player;
     float const mult = StageMultiplier(state.Stage);
-    if (mult == 1.0f)
-        return;
     uint32 const guid = pet->GetGUID().GetCounter();
     auto it = gBaseStats.find(guid);
     if (it == gBaseStats.end())
@@ -359,10 +720,11 @@ void ApplyStageStats(Player* player, Pet* pet, State const& state)
             pet->GetArmor(), pet->GetPctModifierValue(UNIT_MOD_ATTACK_POWER, TOTAL_PCT) }).first;
     BaseStats const& base = it->second;
     float const healthPct = pet->GetHealthPct();
-    pet->SetMaxHealth(uint32(base.MaxHealth * mult));
+    pet->SetMaxHealth(uint32(base.MaxHealth * mult * (1.0f + EquipPct(state, 2))));
     pet->SetHealth(uint32(pet->GetMaxHealth() * healthPct / 100.0f));
-    pet->SetArmor(uint32(base.Armor * mult));
-    pet->SetStatPctModifier(UNIT_MOD_ATTACK_POWER, TOTAL_PCT, base.AttackPowerFactor * mult);
+    pet->SetArmor(uint32(base.Armor * mult * (1.0f + EquipPct(state, 1))));
+    pet->SetStatPctModifier(UNIT_MOD_ATTACK_POWER, TOTAL_PCT,
+        base.AttackPowerFactor * mult * (1.0f + EquipPct(state, 0)));
 }
 
 // Manual digivolve/de-digivolve via DigiviceUI addon messages.
@@ -385,6 +747,13 @@ bool EvolveTo(Player* player, State& state, uint32 target, bool deDigivolve)
         SendMessage(player, "Your partner's level is too low for that evolution.");
         return false;
     }
+    if (!deDigivolve)
+        for (auto const& g : ArmorGates)
+            if (g.To == target && player->GetItemCount(g.Item) == 0)
+            {
+                SendMessage(player, (std::string("Armor digivolution requires the Digi-Egg of ") + g.Egg + ".").c_str());
+                return false;
+            }
     if (deDigivolve && state.Level < 5)
     {
         SendMessage(player, "Your partner must be level 5 or higher to de-digivolve.");
@@ -463,6 +832,8 @@ bool SummonPartner(Player* player, State& state)
             if (existing->GetEntry() == entry && existing->IsAlive())
             {
                 SyncPartnerLevel(player);
+                MarkPartnerPermanent(existing);
+                ReconcilePartnerAttackBar(player, existing);
                 return true;
             }
             if (!existing->IsAlive())
@@ -511,18 +882,16 @@ bool SummonPartner(Player* player, State& state)
     // DisplayScale locks + pet level scaling. Shrink pop is cosmetic
     // and preferable to wrong final size until root-caused properly.
     pet->SetStandState(UNIT_STAND_STATE_STAND);
-    // Signature moves on the pet bar (petcreateinfo_spells does not exist
-    // in this fork, so teach the pet directly on summon).
-    // Table-driven attacks (981000 block): basic autocast, signature
-    // manual rage-gated. Remove legacy/stock attacks from the bar.
-    for (uint32 legacy : {977306u, 977307u, 977308u, 977309u, 17253u /*Vicious Rend*/})
-        pet->removeSpell(legacy, false, false);
-    if (SpeciesAttack const* atk = FindSpeciesAttack(entry))
-    {
-        if (atk->basic) pet->learnSpell(atk->basic);
-        if (atk->signature) pet->learnSpell(atk->signature);
-        // TODO(verify-in-fork): pet autocast API; basic on, signature off.
-    }
+    // Teach the pet directly on summon (petcreateinfo_spells does not
+    // exist in this fork). Loadout skills go on bar slots 3-6 in addon
+    // order, autocast on; Finisher is taught but off-bar, passive,
+    // auto-cast at 100% rage. Remove legacy/stock attacks from the bar.
+    // Stock family spells (Claw/Savage Rend/Growl/Bite ranks) are taught
+    // by core from the family skill line, not legacy IDs: strip them too.
+    // Re-run periodically in OnPlayerUpdate: core may teach after summon
+    // and pet spells persist across dismiss/resummon.
+    MarkPartnerPermanent(pet);
+    ReconcilePartnerAttackBar(player, pet, true);
     // Fresh-summon initialization, identical for manual call and
     // post-evolution resummon (the revive/resummon path that produced
     // correct animations in testing): clear motion, set follow spot,
@@ -548,6 +917,8 @@ bool GrantPartner(Player* player, State& state, uint32 entry)
         player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT); // replacing partner
     state.PartnerEntry = entry; state.CurrentEntry = entry;
     state.Stage = 2; state.Level = 1; state.Exp = 0;
+    state.Loadout = {0, 0, 0, 0}; // NormalizeLoadout fills defaults
+    NormalizeLoadout(state);
     SaveState(player, state);
     LearnPartnerSpells(player);
     std::string msg = std::string(SpeciesName(entry)) + " registered as your partner.";
@@ -573,7 +944,87 @@ void HandleAddonMessage(Player* player, std::string const& rawMsg)
         auto result = std::from_chars(msg.data() + pos + 1, end, entry);
         return result.ec == std::errc{} && result.ptr == end ? entry : 0;
     };
-    if (msg.rfind("PARTNER_SELECT:", 0) == 0) GrantPartner(player, *state, arg());
+    // LOADOUT:<id>,<id>,<id>,<id> -- 4 equipped spell IDs in bar order
+    // (slots 3-6), 0 = empty. Validated all-or-nothing; reply carries
+    // the authoritative loadout after grade auto-upgrade.
+    if (msg.rfind("LOADOUT:", 0) == 0)
+    {
+        std::array<uint32, 4> loadout = {0, 0, 0, 0};
+        bool parsed = true;
+        std::size_t pos = 8; // strlen("LOADOUT:")
+        for (uint8 i = 0; i < 4 && parsed; ++i)
+        {
+            std::size_t const comma = msg.find(',', pos);
+            std::string const token = msg.substr(pos,
+                (comma == std::string::npos ? msg.size() : comma) - pos);
+            auto result = std::from_chars(token.data(),
+                token.data() + token.size(), loadout[i]);
+            parsed = result.ec == std::errc{} &&
+                result.ptr == token.data() + token.size() &&
+                (i == 3 ? comma == std::string::npos
+                        : comma != std::string::npos);
+            pos = comma == std::string::npos ? msg.size() : comma + 1;
+        }
+        if (!parsed || !ValidateLoadout(player, *state, loadout))
+        {
+            if (!parsed)
+                SendMessage(player, "That loadout could not be read.");
+            SendAddon(player, "LOADOUT_REJECTED");
+        }
+        else
+        {
+            state->Loadout = loadout;
+            NormalizeLoadout(*state); // grade auto-upgrade in place
+            SaveState(player, *state);
+            if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
+                ReconcilePartnerAttackBar(player, pet, true);
+            SendAddon(player, "LOADOUT_OK:" +
+                std::to_string(state->Loadout[0]) + "," +
+                std::to_string(state->Loadout[1]) + "," +
+                std::to_string(state->Loadout[2]) + "," +
+                std::to_string(state->Loadout[3]));
+        }
+    }
+    else if (msg.rfind("EQUIP:", 0) == 0 || msg.rfind("UNEQUIP:", 0) == 0)
+    {
+        // EQUIP:<slot 1-2>:<item entry> / UNEQUIP:<slot 1-2>
+        bool const unequip = msg.rfind("UNEQUIP:", 0) == 0;
+        std::string const rest = msg.substr(unequip ? 8 : 6);
+        auto colon = rest.find(':');
+        uint32 slot = 0, item = 0;
+        auto parse = [](std::string const& t, uint32& v) {
+            auto r = std::from_chars(t.data(), t.data() + t.size(), v);
+            return r.ec == std::errc{} && r.ptr == t.data() + t.size();
+        };
+        bool ok = parse(rest.substr(0, colon), slot) && slot >= 1 && slot <= 2 &&
+            (unequip ? colon == std::string::npos
+                     : colon != std::string::npos && parse(rest.substr(colon + 1), item));
+        UsbInfo info;
+        if (ok && !unequip)
+            ok = GetUsbInfo(item, info) && state->Level >= info.Gate &&
+                player->GetItemCount(item) > 0;
+        if (!ok)
+        {
+            SendMessage(player, unequip ? "That equipment slot could not be cleared."
+                : "That USB cannot be equipped yet (level gate or item missing).");
+            SendAddon(player, "EQUIP_REJECTED");
+        }
+        else
+        {
+            uint32 const old = state->Equip[slot - 1];
+            if (!unequip)
+                player->DestroyItemCount(item, 1, true);
+            if (old)
+                player->AddItem(old, 1); // return swapped/unequipped USB
+            state->Equip[slot - 1] = unequip ? 0 : item;
+            SaveState(player, *state);
+            if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
+                ApplyStageStats(player, pet, *state);
+            SendAddon(player, "EQUIP_OK:" + std::to_string(state->Equip[0]) +
+                "," + std::to_string(state->Equip[1]));
+        }
+    }
+    else if (msg.rfind("PARTNER_SELECT:", 0) == 0) GrantPartner(player, *state, arg());
     else if (msg.rfind("DIGIVOLVE:", 0) == 0) EvolveTo(player, *state, arg(), false);
     else if (msg.rfind("DE_DIGIVOLVE:", 0) == 0) EvolveTo(player, *state, arg(), true);
     else if (msg == "OPEN_PARTNER") SendAddon(player, "OPEN_PARTNER");
@@ -629,7 +1080,7 @@ void SendState(Player* player, State const& state)
         hpMax = pet->GetMaxHealth();
         sp = pet->GetPower(pet->getPowerType());
         spMax = pet->GetMaxPower(pet->getPowerType());
-        atk = uint32(pet->GetStat(STAT_STRENGTH));
+        atk = uint32(pet->GetTotalAttackPowerValue(BASE_ATTACK)); // actual AP incl. stage/USB pct, not raw Strength
         def = pet->GetArmor();
         intel = uint32(pet->GetStat(STAT_INTELLECT));
         spi = uint32(pet->GetStat(STAT_SPIRIT));
@@ -646,7 +1097,14 @@ void SendState(Player* player, State const& state)
         std::to_string(spd) + "," +
         std::to_string(uint32(state.Rage)) + "," +
         std::to_string(state.Rage >= 100.0f && !state.SignatureCooldown ? 1 : 0) + "," +
-        std::to_string(state.SignatureCooldown / 1000));
+        std::to_string(state.SignatureCooldown / 1000) + "," +
+        // Appended loadout IDs (bar order); older addons ignore extras.
+        std::to_string(state.Loadout[0]) + "," +
+        std::to_string(state.Loadout[1]) + "," +
+        std::to_string(state.Loadout[2]) + "," +
+        std::to_string(state.Loadout[3]) + "," +
+        std::to_string(state.Equip[0]) + "," +
+        std::to_string(state.Equip[1]));
 }
 void OpenDigiviceWindow(Player* player, State const& state)
 {
@@ -654,6 +1112,94 @@ void OpenDigiviceWindow(Player* player, State const& state)
     SendState(player, state);
     SendAddon(player, state.PartnerEntry ? "OPEN_EVOLUTION" : "OPEN_PARTNER");
 }
+
+
+// Packet shield (Codex 2026-12-28): core teaches stock family spells
+// and sends the pet bar BEFORE SummonPet returns, and again during
+// async restore after reconcile -- client flashes Claw/Growl/Rend for
+// a second. Block only dirty partner packets; never mutate, never
+// reenter. Clean packets, the 8-byte clear packet, and nonpartners
+// pass untouched.
+class DigiviceServerScript : public ServerScript
+{
+public:
+    DigiviceServerScript() : ServerScript("DigiviceServerScript", {
+        SERVERHOOK_CAN_PACKET_SEND
+    }) { }
+
+    bool CanPacketSend(WorldSession* session, WorldPacket const& packet) override
+    {
+        uint16 const opcode = packet.GetOpcode();
+        if (opcode != 0x499 && opcode != 0x179) // SMSG_PET_LEARNED_SPELL / SMSG_PET_SPELLS
+            return true;
+        if (!session)
+            return true;
+        Player* player = session->GetPlayer();
+        if (!player)
+            return true;
+        Pet* pet = player->GetPet();
+        bool const partnerOut = pet && IsPartnerEntry(pet->GetEntry());
+        // During summon the pet may not be attached yet; a stored
+        // partner with no nonpartner pet out still shields. A real
+        // nonpartner pet out is never shielded.
+        if (pet && !partnerOut)
+            return true;
+        if (!partnerOut)
+        {
+            auto it = gStates.find(player->GetGUID().GetCounter());
+            if (it == gStates.end() || !it->second.PartnerEntry)
+                return true;
+        }
+        uint8 const* data = packet.contents();
+        std::size_t const size = packet.size();
+        auto read32 = [&](std::size_t off) -> uint32 {
+            uint32 v = 0;
+            std::memcpy(&v, data + off, 4);
+            return v;
+        };
+        if (opcode == 0x499)
+        {
+            if (size < 4)
+                return true;
+            return !IsStockPetSpell(read32(0));
+        }
+        // SMSG_PET_SPELLS: 8-byte clear packet passes.
+        if (size <= 8)
+            return true;
+        if (size < 59)
+            return true; // malformed/short: do not guess
+        // Family 860 at offset 8 (uint16) identifies Digimon even
+        // before the pet attaches; GUID match when pet is known.
+        uint16 family = 0;
+        std::memcpy(&family, data + 8, 2);
+        if (family != 860 && !partnerOut)
+            return true;
+        if (partnerOut)
+        {
+            uint64 guid = 0;
+            std::memcpy(&guid, data, 8);
+            if (guid != pet->GetGUID().GetRawValue())
+                return true;
+            if (family != 860)
+                return true;
+        }
+        // Bar: offset 18, ten uint32 packed low-24 spell IDs.
+        for (std::size_t i = 0; i < 10; ++i)
+            if (IsStockPetSpell(read32(18 + i * 4) & 0x00FFFFFF))
+                return false;
+        // Spell list: count byte at 58, packed uint32 entries after.
+        uint32 const count = data[58];
+        for (uint32 i = 0; i < count; ++i)
+        {
+            std::size_t const off = 59 + std::size_t(i) * 4;
+            if (off + 4 > size)
+                break;
+            if (IsStockPetSpell(read32(off) & 0x00FFFFFF))
+                return false;
+        }
+        return true;
+    }
+};
 
 class DigiviceWorldScript : public WorldScript
 {
@@ -756,14 +1302,50 @@ public:
         else state.SignatureCooldown = 0;
         if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()) && pet->IsAlive())
         {
+            MarkPartnerPermanent(pet);
+            // Async restore (relog): core relearns stock spells and sends
+            // the bar after plugin reconcile; shield below blocks dirty
+            // packets, and first update after loading finishes forces
+            // one clean send even if nothing changed.
+            if (pet->isBeingLoaded())
+                state.PetWasLoading = true;
+            else if (state.PetWasLoading)
+            {
+                state.PetWasLoading = false;
+                ReconcilePartnerAttackBar(player, pet, true);
+            }
+            // Throttled repair: core family spells may land after summon;
+            // reconcile at most every 2s, packets only when changed.
+            state.AttackBarTimer += diff;
+            if (state.AttackBarTimer >= 2000)
+            {
+                state.AttackBarTimer = 0;
+                ReconcilePartnerAttackBar(player, pet);
+            }
             float const before = state.Rage;
             if (pet->IsInCombat() || player->IsInCombat())
                 state.Rage = std::min(100.0f, state.Rage + diff * 0.0059f);
             else
                 state.Rage = std::max(0.0f, state.Rage - diff * 0.005f);
+            // Snap near-full to exactly 100: float accumulation plus
+            // integer-truncated display left the bar stuck at 99%.
+            if (state.Rage >= 99.5f) state.Rage = 100.0f;
             state.RageTimer += diff;
-            if (state.RageTimer >= 1000 && uint32(before) != uint32(state.Rage))
+            if ((state.RageTimer >= 1000 && uint32(before) != uint32(state.Rage)) ||
+                (before < 100.0f && state.Rage >= 100.0f))
             { state.RageTimer = 0; SendState(player, state); }
+            // Signature autocasts at full rage on the pet's victim.
+            // Manual cast still allowed; HandleCast drains + cooldown.
+            state.SignatureTimer += diff;
+            if (state.Rage >= 100.0f && !state.SignatureCooldown &&
+                state.SignatureTimer >= 1000 && !pet->IsNonMeleeSpellCast(false))
+            {
+                state.SignatureTimer = 0;
+                if (Unit* victim = pet->GetVictim(); victim && victim->IsAlive())
+                    if (SpeciesAttack const* atk = FindSpeciesAttack(pet->GetEntry());
+                        atk && atk->signature)
+                        pet->CastSpell(victim, atk->signature, false);
+            }
         }
         state.FollowTimer += diff;
         if (state.FollowTimer < 500) return; // tighter follow, less lagging behind
@@ -1082,7 +1664,7 @@ private:
             state->SignatureCooldown = 20000;
             SendState(player, *state);
         }
-        else if (IsBasicSpell(spellId))
+        else if (IsBasicSpell(spellId) || IsLearnableSpell(spellId))
         {
             // Energy cost charged to pet Focus/energy pool.
             if (SpeciesAttack const* atk = FindSpeciesAttack(StageEntry(*state)))
@@ -1134,6 +1716,7 @@ class spell_digivice_main_pet_block : public SpellScript
 
 void AddSC_mod_digivice()
 {
+    new Digivice::DigiviceServerScript();
     new Digivice::DigiviceWorldScript();
     new Digivice::DigivicePlayerScript();
     new Digivice::item_digivice();
