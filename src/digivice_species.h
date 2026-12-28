@@ -565,7 +565,7 @@ inline constexpr std::array<uint32, 98> PartnerRookies = {{
     980235, // PawnChessmonBlack
     980236, // PawnChessmonWhite
 }};
-inline constexpr std::array<EvolutionEdge, 689> EvolutionEdges = {{
+inline constexpr std::array<EvolutionEdge, 687> EvolutionEdges = {{
     {977200, 977201, 21},
     {977200, 979003, 21},
     {977200, 979004, 21},
@@ -867,7 +867,6 @@ inline constexpr std::array<EvolutionEdge, 689> EvolutionEdges = {{
     {978314, 978451, 61},
     {978314, 979060, 61},
     {978316, 977201, 21},
-    {978316, 977272, 1},
     {978316, 978317, 21},
     {978316, 979055, 21},
     {978316, 979061, 21},
@@ -1010,7 +1009,6 @@ inline constexpr std::array<EvolutionEdge, 689> EvolutionEdges = {{
     {978381, 978382, 41},
     {978382, 978351, 61},
     {978382, 978383, 61},
-    {978384, 977272, 1},
     {978384, 978385, 21},
     {978384, 979048, 21},
     {978384, 979084, 21},

@@ -1,0 +1,128 @@
+--- a/client/build_patch.py
++++ b/client/build_patch.py
+@@ -45,4 +45,26 @@
+ 
+ 
++# Faction Free's current CreatureFamily.dbc ends at 859. Keep the
++# original Raptor row unchanged for ordinary pets.
++DIGIMON_FAMILY = 860
++
++
++def digimon_family(raw):
++    magic, count, fields, stride, size = struct.unpack_from('<4s4I', raw)
++    if (magic, fields, stride, len(raw)) != (b'WDBC', 28, 112, 20+count*112+size):
++        raise ValueError('Unsupported CreatureFamily.dbc layout')
++    rows = {r[0]: r for r in struct.iter_unpack('<28I', raw[20:20+count*stride])}
++    if DIGIMON_FAMILY in rows:
++        raise ValueError('CreatureFamily ID 860 is occupied. Review the updated base client.')
++    if 11 not in rows:
++        raise ValueError('Missing Raptor family template')
++    row = list(rows[11])
++    row[0] = DIGIMON_FAMILY
++    row[10:26] = [size] * 16
++    row[27] = size + len(b'Digimon\0')
++    strings = b'Digimon\0Interface\\Icons\\INV_Digivice_Original\0'
++    return add_rows(raw, fields, [row], strings)
++
++
+ def client_tables(mpq, data, partners):
+     # CoA opens sorted Data patches with increasing priority. Use the highest
+@@ -50,5 +72,6 @@
+     item = r'DBFilesClient\Item.dbc'
+     display = r'DBFilesClient\ItemDisplayInfo.dbc'
+-    needed = {item, display} | {f'DBFilesClient\\{t}.dbc' for t in
++    family = r'DBFilesClient\CreatureFamily.dbc'
++    needed = {item, display, family} | {f'DBFilesClient\\{t}.dbc' for t in
+                                 ('SpellCastTimes', 'Spell', 'SpellIcon', 'CreatureModelData', 'CreatureDisplayInfo')}
+     base = {}
+@@ -73,5 +96,7 @@
+         displays.append([977100+i, 0, 0, 0, 0, offset+len(strings)] + [0]*19)
+         strings.extend(f'INV_Digivice_{suffix}'.encode('ascii') + b'\0')
+-    return {**partner_tables(base, add_rows, partners), item: add_rows(base[item], 8, items),
++    print(f'CreatureFamily.dbc: Digimon {DIGIMON_FAMILY}')
++    return {family: digimon_family(base[family]), **partner_tables(base, add_rows, partners),
++            item: add_rows(base[item], 8, items),
+             display: add_rows(base[display], 25, displays, strings)}
+ 
+@@ -249,4 +274,8 @@
+                 raise ValueError(f'Incorrect portrait size: {path}')
+         members[fr'Interface\Icons\{portrait}'] = icon
++        # The roster and the two models use different spellings.
++        alias = {'PawnChessmonB':'PawnChessmonBlack', 'PawnChessmonW':'PawnChessmonWhite'}.get(canonical)
++        if alias:
++            members[fr'Interface\Icons\INV_Digimon_{alias}.blp'] = icon
+     print(f'Portraits: {len(seen) - len(missing)} included, {len(missing)} missing')
+     if missing:
+@@ -300,6 +329,6 @@
+     if not out.exists():
+         return
+-    folder = out.parent.parent / 'mpq-backups'
+-    folder.mkdir(exist_ok=True)
++    folder = Path(r'C:\[World of Digimon]\CoA-Fresh-Backups\mpq-backups')
++    folder.mkdir(parents=True, exist_ok=True)
+     stamp = datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+     copy = folder / f'{PATCH}.{stamp}.bak'
+--- a/Interface/AddOns/DigimonPortrait/DigimonPortrait.lua
++++ b/Interface/AddOns/DigimonPortrait/DigimonPortrait.lua
+@@ -46,4 +46,10 @@
+ register(977238, "JewelBeemon")
+ register(977239, "BanchoStingmon")
++register(980235, "PawnChessmonB")
++register(980236, "PawnChessmonW")
++byName["pawnchessmonblack"] = "PawnChessmonB"
++byName["pawnchessmonwhite"] = "PawnChessmonW"
++byName["pawnchessmon (black)"] = "PawnChessmonB"
++byName["pawnchessmon (white)"] = "PawnChessmonW"
+ 
+ local function species(unit)
+@@ -67,4 +73,16 @@
+ end
+ 
++
++-- CreatureFamily 860 is available to newer server builds. Older builds
++-- report Raptor (11) for the Ferocity mechanics. Scope the label to a
++-- recognized partner and leave all other pet UI and family data intact.
++if PetPaperDollFrame_Update then
++    hooksecurefunc("PetPaperDollFrame_Update", function()
++        if PetLevelText and HasPetUI() and species("pet") then
++            PetLevelText:SetFormattedText(UNIT_TYPE_LEVEL_TEMPLATE, UnitLevel("pet"), "Digimon")
++        end
++    end)
++end
++
+ local pet = { unit = "pet", hidden = {} }
+ local target = { unit = "target", hidden = {} }
+--- a/Interface/AddOns/DigiviceUI/Data.lua
++++ b/Interface/AddOns/DigiviceUI/Data.lua
+@@ -7,7 +7,8 @@
+ 
+ local function mon(entry, name, stage, attribute, typ)
++  local asset = (entry == 980235 and "PawnChessmonB") or (entry == 980236 and "PawnChessmonW") or name
+   return { entry = entry, name = name, stage = stage, attribute = attribute, type = typ,
+-           icon = "Interface\\Icons\\INV_Digimon_" .. name,
+-           model = "Creature\\Digimon\\" .. name .. "\\" .. name .. ".m2" }
++           icon = "Interface\\Icons\\INV_Digimon_" .. asset,
++           model = "Creature\\Digimon\\" .. asset .. "\\" .. asset .. ".m2" }
+ end
+ 
+@@ -441,5 +442,5 @@
+   [977264] = { prev = { { entry = 977244, met = true } }, next = { { entry = 977253, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977265, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979003, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979034, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979035, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Guilmon
+   [977268] = { prev = {  }, next = { { entry = 977269, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977297, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978313, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978405, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Renamon
+-  [977272] = { prev = { { entry = 977247, met = true }, { entry = 978316, met = true }, { entry = 978384, met = true } }, next = { { entry = 977273, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977297, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978433, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979016, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Terriermon
++  [977272] = { prev = { { entry = 977247, met = true } }, next = { { entry = 977273, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977297, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978433, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979016, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Terriermon
+   [977276] = { prev = {  }, next = { { entry = 977209, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977269, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977277, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979012, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979041, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Tapirmon
+   [977280] = { prev = {  }, next = { { entry = 977277, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977281, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978357, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979022, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979035, reqLevel = 21, reqText = "Level 21", met = false } } }, -- DemiDevimon
+@@ -452,5 +453,5 @@
+   [978308] = { prev = { { entry = 977245, met = true } }, next = { { entry = 977217, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977237, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978309, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979032, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979047, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979058, reqLevel = 21, reqText = "Level 21", met = false } } }, -- FunBeemon
+   [978312] = { prev = { { entry = 977245, met = true } }, next = { { entry = 977203, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978313, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978413, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979055, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979059, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Lalamon
+-  [978316] = { prev = {  }, next = { { entry = 977272, reqLevel = 1, reqText = "Level 1", met = false }, { entry = 977201, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978317, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979055, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979061, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979062, reqLevel = 21, reqText = "Level 21", met = false } } }, -- ToyAgumon
++  [978316] = { prev = {  }, next = { { entry = 977201, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978317, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979055, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979061, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979062, reqLevel = 21, reqText = "Level 21", met = false } } }, -- ToyAgumon
+   [978320] = { prev = {  }, next = { { entry = 978321, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979054, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979064, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979065, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Shamamon
+   [978324] = { prev = { { entry = 977248, met = true } }, next = { { entry = 977201, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977229, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 977265, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978325, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979003, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Huckmon
+@@ -468,5 +469,5 @@
+   [978376] = { prev = {  }, next = { { entry = 978317, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978377, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979061, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979080, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979082, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Hagurumon
+   [978380] = { prev = {  }, next = { { entry = 978301, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978325, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978337, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978361, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978381, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979072, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Gazimon
+-  [978384] = { prev = { { entry = 977244, met = true } }, next = { { entry = 977272, reqLevel = 1, reqText = "Level 1", met = false }, { entry = 978385, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979048, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979084, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979085, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Shoutmon
++  [978384] = { prev = { { entry = 977244, met = true } }, next = { { entry = 978385, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979048, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979084, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979085, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Shoutmon
+   [978388] = { prev = {  }, next = { { entry = 978309, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978389, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979025, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979080, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979082, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Kokuwamon
+   [978392] = { prev = {  }, next = { { entry = 978393, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 978397, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979032, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979074, reqLevel = 21, reqText = "Level 21", met = false }, { entry = 979082, reqLevel = 21, reqText = "Level 21", met = false } } }, -- Keramon

@@ -1,335 +1,336 @@
-OK 980000 Abbadomon level=6 height=3.662 contact=foot bones=31 palette=29 sections=1 skin=OK
-OK 980001 AegiochusmonB level=5 height=3.122 contact=foot bones=88 palette=53 sections=3 skin=OK
-OK 980002 AegiochusmonD level=5 height=3.110 contact=foot bones=125 palette=53 sections=3 skin=OK
-OK 980003 AegiochusmonG level=5 height=3.120 contact=foot bones=105 palette=53 sections=3 skin=OK
-OK 980004 AegiochusmonW level=5 height=3.152 contact=foot bones=104 palette=53 sections=3 skin=OK
-OK 980005 Aegisdramon level=7 span-limited height=2.992 contact=foot bones=71 palette=53 sections=2 skin=OK
-OK 980006 AgumonX level=3 size=TS-Agumon height=1.604 contact=foot bones=40 palette=38 sections=1 skin=OK
-OK 980007 Akatorimon level=4 wings=bg01 height=2.449 contact=foot bones=55 palette=49 sections=1 skin=OK
-OK 980008 Allomon level=8 idle=trimmed size=TS-Armor height=2.160 contact=foot bones=57 palette=49 sections=1 skin=OK
-OK 980009 Amaterasumon level=6 height=3.245 contact=foot bones=121 palette=53 sections=3 skin=OK
-OK 980010 Amphimon level=6 height=3.365 contact=foot bones=138 palette=53 sections=3 skin=OK
-OK 980011 AncientTroiamon level=6 height=3.622 contact=foot bones=51 palette=37 sections=1 skin=OK
-OK 980012 AncientGarurumon level=6 height=3.444 contact=foot bones=68 palette=53 sections=2 skin=OK
-OK 980013 AncientGreymon level=6 height=3.394 contact=foot bones=55 palette=53 sections=1 skin=OK
-OK 980014 AncientMermaimon level=6 height=3.386 contact=mesh bones=92 palette=53 sections=2 skin=OK
-OK 980015 AncientSphinxmon level=6 height=3.779 contact=foot bones=49 palette=43 sections=1 skin=OK
-OK 980016 AngemonPriest level=5 height=3.162 contact=foot bones=126 palette=53 sections=3 skin=OK
-OK 980017 Angoramon level=3 height=1.478 contact=foot bones=97 palette=53 sections=2 skin=OK
-OK 980018 Anomalocarimon level=5 span-limited height=2.336 contact=mesh bones=58 palette=53 sections=2 skin=OK
-OK 980019 Anubismon level=6 height=3.292 contact=foot bones=49 palette=47 sections=1 skin=OK
-OK 980020 Apemon level=4 height=2.595 contact=foot bones=76 palette=53 sections=2 skin=OK
-OK 980021 ApolloWhisper level=6 height=3.694 contact=foot bones=63 palette=53 sections=2 skin=OK
-OK 980022 Arbormon level=4 height=2.306 contact=foot bones=86 palette=53 sections=2 skin=OK
-OK 980023 Arcturusmon level=6 height=3.339 contact=foot bones=21 palette=19 sections=1 skin=OK
-OK 980024 ArgomonMega level=6 height=3.983 contact=mesh bones=76 palette=53 sections=2 skin=OK
-OK 980025 ArgomonUlt level=5 hidden-props height=3.099 contact=foot bones=88 palette=53 sections=2 skin=OK
-OK 980026 Arresterdra level=4 height=2.756 contact=foot bones=39 palette=34 sections=1 skin=OK
-OK 980027 Asuramon level=5 height=3.238 contact=foot bones=106 palette=53 sections=2 skin=OK
-OK 980028 Baalmon level=5 height=2.811 contact=foot bones=100 palette=53 sections=3 skin=OK
-OK 980029 Babamon level=6 height=2.890 contact=foot bones=95 palette=53 sections=2 skin=OK
-OK 980030 Bagramon level=6 height=3.426 contact=foot bones=160 palette=53 sections=4 skin=OK
-OK 980031 BagramonDM level=7 height=4.907 contact=foot bones=208 palette=53 sections=3 skin=OK
-OK 980032 BarbamonX level=6 size=TS-Barbamon height=3.889 contact=mesh bones=240 palette=53 sections=7 skin=OK
-OK 980033 Beastmon level=5 height=2.916 contact=foot bones=76 palette=53 sections=2 skin=OK
-OK 980034 Bebydomon level=1 height=0.637 contact=mesh bones=29 palette=27 sections=1 skin=OK
-OK 980035 BeelStarmonX level=6 size=TS-BeelStarmon height=1.897 contact=foot bones=152 palette=53 sections=4 skin=OK
-OK 980036 BeelzemonX level=6 size=TS-Beelzemon height=2.065 contact=foot bones=72 palette=53 sections=2 skin=OK
-OK 980037 BeelzemonXW level=6 height=3.454 contact=foot bones=92 palette=53 sections=2 skin=OK
-OK 980038 Beetlemon level=4 height=2.473 contact=foot bones=67 palette=53 sections=2 skin=OK
-OK 980039 BelleStarmon level=6 height=3.480 contact=foot bones=187 palette=53 sections=6 skin=OK
-OK 980040 BishopChessmon level=5 height=3.111 contact=foot bones=69 palette=53 sections=2 skin=OK
-OK 980041 BlackGrowlmon level=4 height=2.368 contact=foot bones=39 palette=36 sections=1 skin=OK
-OK 980042 BlackGuilmon level=3 height=1.378 contact=foot bones=35 palette=33 sections=1 skin=OK
-OK 980043 Bladekuwagamon level=4 height=1.931 contact=mesh bones=26 palette=24 sections=1 skin=OK
-OK 980044 Blastmon level=6 height=4.274 contact=foot bones=94 palette=53 sections=2 skin=OK
-OK 980045 BlackExVeemon level=4 height=2.493 contact=foot bones=54 palette=52 sections=1 skin=OK
-OK 980046 Bloomlordmon level=6 height=3.457 contact=foot bones=153 palette=53 sections=4 skin=OK
-OK 980047 Blossomon level=5 height=2.950 contact=foot bones=109 palette=53 sections=3 skin=OK
-OK 980048 Boarmon level=8 span-limited height=2.126 contact=foot bones=41 palette=36 sections=1 skin=OK
-OK 980049 Bokomon level=3 height=1.288 contact=foot bones=34 palette=30 sections=1 skin=OK
-OK 980050 Bullmon level=8 span-limited height=2.082 contact=foot bones=37 palette=32 sections=1 skin=OK
-OK 980051 Bulucomon level=3 height=1.352 contact=foot bones=49 palette=48 sections=1 skin=OK
-OK 980052 Calumon level=2 height=0.778 contact=foot bones=28 palette=17 sections=1 skin=OK
-OK 980053 Candlemon level=3 height=1.202 contact=mesh bones=35 palette=33 sections=1 skin=OK
-OK 980054 Cannondramon level=6 span-limited height=2.628 contact=foot bones=20 palette=18 sections=1 skin=OK
-OK 980055 Caturamon level=5 span-limited height=2.062 contact=foot bones=58 palette=53 sections=1 skin=OK
-OK 980056 Cerberumon level=5 height=2.820 contact=foot bones=43 palette=41 sections=1 skin=OK
-OK 980057 CerberusmonWM level=5 height=3.004 contact=foot bones=49 palette=46 sections=1 skin=OK
-OK 980058 CeresmonBird level=6 span-limited height=3.089 contact=mesh bones=47 palette=40 sections=2 skin=OK
-OK 980059 CeresmonMed level=6 height=3.534 contact=foot bones=153 palette=53 sections=5 skin=OK
-OK 980060 Cernumon level=6 height=3.567 contact=foot bones=157 palette=53 sections=4 skin=OK
-OK 980061 Chamblemon level=4 height=2.221 contact=foot bones=26 palette=23 sections=1 skin=OK
-OK 980062 Chamelemon level=8 span-limited height=0.662 contact=foot bones=57 palette=49 sections=1 skin=OK
-OK 980063 ChaosDramX level=7 height=4.452 contact=foot bones=66 palette=51 sections=1 skin=OK
-OK 980064 Chapmon level=2 height=0.769 contact=mesh bones=67 palette=36 sections=1 skin=OK
-OK 980065 Chibomon level=1 height=0.521 contact=mesh bones=11 palette=6 sections=1 skin=OK
-OK 980066 ChoHakkaimon level=5 height=3.041 contact=foot bones=70 palette=53 sections=2 skin=OK
-OK 980067 ClavisAngemon level=6 height=3.462 contact=foot bones=71 palette=53 sections=2 skin=OK
-OK 980068 Commandramon level=3 height=1.348 contact=foot bones=56 palette=48 sections=1 skin=OK
-OK 980069 CrossUpMerva level=6 height=3.599 contact=foot bones=143 palette=53 sections=3 skin=OK
-OK 980070 CrysPaledramon level=5 height=3.347 contact=foot bones=65 palette=53 sections=2 skin=OK
-OK 980071 Cutemon level=3 height=1.395 contact=foot bones=44 palette=40 sections=1 skin=OK
-OK 980072 DaemonRobe level=6 height=3.433 contact=foot bones=83 palette=53 sections=2 skin=OK
-OK 980073 Daipenmon level=6 span-limited height=2.760 contact=foot bones=26 palette=16 sections=1 skin=OK
-OK 980075 DarkKnightmonX level=6 height=4.141 contact=foot bones=88 palette=53 sections=3 skin=OK
-OK 980076 DarkLizardmon level=4 height=2.562 contact=foot bones=65 palette=52 sections=2 skin=OK
-OK 980077 DarkNightmon level=5 height=3.428 contact=foot bones=89 palette=53 sections=2 skin=OK
-OK 980078 DarkTyrannomon level=4 height=2.551 contact=foot bones=31 palette=28 sections=1 skin=OK
-OK 980079 DeadlyAxemon level=4 height=2.246 contact=foot bones=51 palette=37 sections=1 skin=OK
-OK 980080 Deathmon level=5 height=3.017 contact=foot bones=94 palette=52 sections=2 skin=OK
-OK 980081 DemiMeramon level=2 height=0.627 contact=mesh bones=16 palette=9 sections=1 skin=OK
-OK 980082 DemiVeemon level=2 height=0.686 contact=foot bones=28 palette=23 sections=1 skin=OK
-OK 980083 DemonX level=6 height=3.626 contact=foot bones=123 palette=53 sections=4 skin=OK
-OK 980084 Devidramon level=4 height=2.467 contact=mesh bones=31 palette=29 sections=1 skin=OK
-OK 980085 DiJiangmon level=6 span-limited height=2.519 contact=mesh bones=50 palette=47 sections=1 skin=OK interpolated invalid death rotation samples
-OK 980086 DiablomonX level=6 height=3.249 contact=foot bones=108 palette=53 sections=3 skin=OK
-OK 980087 Diarbbitmon level=6 height=3.482 contact=foot bones=85 palette=52 sections=2 skin=OK
-OK 980088 Dinorexmon level=6 height=3.129 contact=foot bones=53 palette=50 sections=1 skin=OK
-OK 980089 Dinotigermon level=6 height=3.046 contact=foot bones=34 palette=30 sections=1 skin=OK
-OK 980090 Doggymon level=4 height=2.098 contact=foot bones=100 palette=52 sections=1 skin=OK
-OK 980091 Dokugamon level=4 height=2.075 contact=foot bones=52 palette=47 sections=1 skin=OK
-OK 980092 Dokunemon level=3 height=1.234 contact=mesh bones=46 palette=44 sections=1 skin=OK
-OK 980093 Dolphmon level=4 height=2.076 contact=mesh bones=13 palette=10 sections=1 skin=OK
-OK 980094 DoneDevimon level=6 height=3.819 contact=foot bones=127 palette=53 sections=2 skin=OK
-OK 980095 Dorbickmon level=6 height=3.665 contact=foot bones=97 palette=53 sections=3 skin=OK
-OK 980096 Duskmon level=4 height=2.506 contact=foot bones=26 palette=23 sections=1 skin=OK
-OK 980097 Ebidramon level=4 span-limited height=1.863 contact=mesh bones=55 palette=52 sections=1 skin=OK
-OK 980098 Eldoradimon level=6 span-limited height=2.499 contact=foot bones=54 palette=49 sections=2 skin=OK
-OK 980099 ElecmonViolet level=3 height=1.265 contact=foot bones=20 palette=18 sections=1 skin=OK
-OK 980100 EosChampion level=4 wings=fe01 height=2.113 contact=foot bones=55 palette=52 sections=1 skin=OK
-OK 980101 Eosmon level=6 height=4.220 contact=foot bones=235 palette=53 sections=6 skin=OK
-OK 980102 EosmonUlt level=5 idle=trimmed height=3.445 contact=foot bones=132 palette=53 sections=3 skin=OK
-OK 980103 Erlangmon level=6 span-limited height=3.516 contact=foot bones=133 palette=53 sections=4 skin=OK
-OK 980104 ErlangmonBM level=6 height=3.465 contact=foot bones=146 palette=53 sections=5 skin=OK
-OK 980105 Flamemon level=3 height=1.478 contact=foot bones=73 palette=53 sections=2 skin=OK
-OK 980106 FlareLizamon level=4 height=2.501 contact=foot bones=65 palette=53 sections=2 skin=OK
-OK 980107 Flybeemon level=8 height=2.311 contact=foot bones=62 palette=45 sections=1 skin=OK
-OK 980108 Fujinmon level=6 height=3.394 contact=foot bones=27 palette=23 sections=1 skin=OK
-OK 980109 GabumonX level=3 size=TS-Gabumon height=1.106 contact=foot bones=67 palette=53 sections=2 skin=OK
-OK 980110 Galacticmon level=6 span-limited height=3.391 contact=mesh bones=103 palette=53 sections=3 skin=OK
-OK 980111 Gargoylemon level=8 span-limited height=2.366 contact=foot bones=70 palette=53 sections=2 skin=OK
-OK 980112 GarurumonX level=4 size=TS-Garurumon height=1.850 contact=foot bones=38 palette=36 sections=1 skin=OK
-OK 980113 Gesomon level=4 height=2.630 contact=mesh bones=98 palette=53 sections=2 skin=OK
-OK 980114 GigaSeadramon level=6 height=3.536 contact=mesh bones=20 palette=17 sections=1 skin=OK
-OK 980115 Gigasmon level=5 height=2.959 contact=foot bones=56 palette=53 sections=1 skin=OK
-OK 980116 Gigimon level=2 span-limited height=0.686 contact=mesh bones=17 palette=12 sections=1 skin=OK
-OK 980117 Giromon level=5 height=2.702 contact=mesh bones=28 palette=24 sections=1 skin=OK
-OK 980118 GizamonXT level=5 height=3.357 contact=foot bones=46 palette=44 sections=1 skin=OK
-OK 980119 GizumonAT level=4 height=2.455 contact=mesh bones=13 palette=9 sections=1 skin=OK
-OK 980120 Gladimon level=4 height=2.208 contact=foot bones=39 palette=34 sections=1 skin=OK
-OK 980121 Goatmon level=8 height=2.237 contact=foot bones=45 palette=37 sections=1 skin=OK
-OK 980122 Gogmamon level=5 height=3.319 contact=foot bones=69 palette=53 sections=2 skin=OK
-OK 980123 Gokuwmon level=5 height=2.877 contact=foot bones=131 palette=53 sections=4 skin=OK
-OK 980124 Gorillamon level=4 height=2.435 contact=foot bones=49 palette=46 sections=1 skin=OK
-OK 980125 GrandisKuwagamon level=6 height=3.866 contact=foot bones=82 palette=53 sections=2 skin=OK
-OK 980126 Gravimon level=5 height=3.163 contact=foot bones=240 palette=53 sections=4 skin=OK
-OK 980127 GreymonC level=4 height=2.457 contact=foot bones=41 palette=39 sections=1 skin=OK
-OK 980128 GreymonX level=4 size=TS-Greymon span-limited height=3.893 contact=foot bones=52 palette=50 sections=1 skin=OK
-OK 980129 Grottomon level=4 height=2.255 contact=foot bones=77 palette=53 sections=2 skin=OK
-OK 980130 GrowmonX level=4 height=2.542 contact=foot bones=49 palette=47 sections=1 skin=OK
-OK 980131 GuilmonX level=3 size=TS-Guilmon span-limited height=2.144 contact=foot bones=47 palette=45 sections=1 skin=OK
-OK 980132 Gulfmon level=6 height=3.854 contact=foot bones=71 palette=53 sections=2 skin=OK
-OK 980133 Gumdramon level=3 height=1.240 contact=foot bones=45 palette=39 sections=1 skin=OK
-OK 980134 Gummymon level=2 height=0.754 contact=mesh bones=13 palette=6 sections=1 skin=OK
-OK 980135 Gwappamon level=4 height=2.127 contact=foot bones=48 palette=45 sections=1 skin=OK
-OK 980136 Harpymon level=8 height=2.443 contact=foot bones=69 palette=52 sections=2 skin=OK
-OK 980137 HeavyLeomon level=6 height=3.757 contact=foot bones=66 palette=52 sections=2 skin=OK
-OK 980138 HerculesKabuterimonX level=6 size=TS-HerculesKabuterimon height=2.873 contact=foot bones=84 palette=53 sections=2 skin=OK
-OK 980139 Hexeblaumon level=6 height=3.572 contact=foot bones=34 palette=31 sections=1 skin=OK
-OK 980140 HououmonX level=6 height=3.653 contact=foot bones=224 palette=53 sections=7 skin=OK
-OK 980141 Housemon level=6 height=3.400 contact=foot bones=71 palette=53 sections=2 skin=OK
-OK 980142 Huankunmon level=5 height=2.748 contact=mesh bones=78 palette=53 sections=2 skin=OK
-OK 980143 ImperialdramonB level=6 height=3.560 contact=mesh bones=34 palette=31 sections=1 skin=OK
-OK 980144 Indramon level=5 height=3.279 contact=foot bones=58 palette=53 sections=1 skin=OK
-OK 980145 Jagamon level=5 height=2.312 contact=foot bones=45 palette=40 sections=1 skin=OK
-OK 980146 JagerLowee level=5 span-limited height=2.643 contact=foot bones=38 palette=34 sections=1 skin=OK
-OK 980147 Jazamon level=3 height=1.171 contact=foot bones=29 palette=24 sections=1 skin=OK
-OK 980148 Jazardmon level=4 idle=relaxed-arms height=2.103 contact=foot bones=29 palette=24 sections=1 skin=OK
-OK 980149 Jazarichmon level=5 wings=fold height=2.631 contact=foot bones=42 palette=37 sections=1 skin=OK
-OK 980150 Jellymon level=3 height=1.220 contact=foot bones=168 palette=53 sections=3 skin=OK
-OK 980151 JetMervamon level=6 idle=trimmed height=3.420 contact=foot bones=132 palette=53 sections=3 skin=OK
-OK 980152 JetSilphymon level=6 height=3.293 contact=foot bones=54 palette=52 sections=1 skin=OK
-OK 980153 Jijimon level=6 height=2.636 contact=foot bones=48 palette=44 sections=1 skin=OK
-OK 980154 Jokermon level=5 height=3.059 contact=foot bones=109 palette=53 sections=2 skin=OK
-OK 980155 Jougamon level=6 height=3.308 contact=foot bones=134 palette=53 sections=3 skin=OK
-OK 980156 JunoHysteric level=6 height=3.824 contact=mesh bones=166 palette=53 sections=4 skin=OK
-OK 980157 JupitermonWM level=7 height=3.967 contact=mesh bones=102 palette=53 sections=3 skin=OK
-OK 980158 JustimonX level=6 size=TS-Justimon height=1.976 contact=foot bones=88 palette=53 sections=3 skin=OK
-OK 980159 Jyarimon level=1 idle=trimmed height=0.554 contact=mesh bones=4 palette=1 sections=1 skin=OK
-OK 980160 Kaguyamon level=6 height=3.487 contact=mesh bones=122 palette=53 sections=3 skin=OK
-OK 980161 Karatenmon level=5 height=2.953 contact=foot bones=47 palette=34 sections=3 skin=OK
-OK 980162 Kausgammamon level=4 height=2.591 contact=foot bones=68 palette=53 sections=2 skin=OK
-OK 980163 Kazemon level=4 idle=trimmed height=2.296 contact=foot bones=142 palette=53 sections=4 skin=OK
-OK 980164 KingChessmon level=6 height=2.682 contact=foot bones=56 palette=52 sections=1 skin=OK
-OK 980165 KingWhamon level=6 height=3.633 contact=mesh bones=87 palette=39 sections=4 skin=OK reduced to skin vertex limit
-OK 980166 KnightChessmonB level=4 height=2.559 contact=foot bones=48 palette=42 sections=1 skin=OK
-OK 980167 KnightChessmonW level=4 height=2.456 contact=foot bones=48 palette=42 sections=1 skin=OK
-OK 980168 KoDokugumon level=3 span-limited height=1.058 contact=mesh bones=53 palette=50 sections=1 skin=OK
-OK 980169 Kokomon level=2 height=0.713 contact=mesh bones=13 palette=6 sections=1 skin=OK
-OK 980170 Kongoumon level=8 height=2.398 contact=foot bones=63 palette=43 sections=2 skin=OK
-OK 980171 Korikakumon level=5 height=2.946 contact=foot bones=79 palette=53 sections=2 skin=OK
-OK 980172 Kumamon level=4 height=2.106 contact=foot bones=36 palette=32 sections=1 skin=OK
-OK 980173 Kumbhiramon level=5 wings=fe01 height=3.150 contact=foot bones=54 palette=49 sections=1 skin=OK
-OK 980174 Kunemon level=3 height=1.234 contact=mesh bones=46 palette=44 sections=1 skin=OK
-OK 980175 Labramon level=3 height=1.086 contact=foot bones=33 palette=31 sections=1 skin=OK
-OK 980176 Lamortmon level=5 height=2.941 contact=foot bones=115 palette=53 sections=3 skin=OK
-OK 980177 Lampmon level=6 height=3.321 contact=mesh bones=75 palette=53 sections=2 skin=OK
-OK 980178 LeviamonX level=6 size=TS-Leviamon span-limited height=3.925 contact=foot bones=101 palette=53 sections=3 skin=OK
-OK 980179 Lianpumon level=4 height=1.851 contact=mesh bones=41 palette=38 sections=1 skin=OK
-OK 980180 LilimonX level=5 height=2.790 contact=mesh bones=34 palette=31 sections=1 skin=OK
-OK 980181 LilithmonX level=7 size=TS-Lilithmon height=3.514 contact=foot bones=171 palette=53 sections=5 skin=OK
-OK 980182 Liollmon level=3 span-limited height=1.135 contact=foot bones=26 palette=23 sections=1 skin=OK
-OK 980183 LoaderLiomon level=5 span-limited height=2.737 contact=foot bones=66 palette=53 sections=2 skin=OK
-OK 980184 LovelyAngemon level=6 height=3.263 contact=foot bones=92 palette=53 sections=3 skin=OK
-OK 980185 Loweemon level=4 height=2.413 contact=foot bones=59 palette=53 sections=2 skin=OK
-OK 980186 LucemonLarv level=6 idle=trimmed height=2.871 contact=mesh bones=51 palette=35 sections=1 skin=OK
-OK 980187 Lynxmon level=8 span-limited height=1.880 contact=foot bones=47 palette=42 sections=1 skin=OK
-OK 980188 Madleomon level=4 height=2.704 contact=foot bones=85 palette=53 sections=3 skin=OK
-OK 980189 MadleomonArm level=6 span-limited height=3.281 contact=foot bones=53 palette=45 sections=1 skin=OK
-OK 980190 MadleomonFin level=5 height=3.279 contact=foot bones=68 palette=52 sections=2 skin=OK
-OK 980191 MagnadramonX level=6 size=TS-Magnadramon height=3.003 contact=foot bones=126 palette=53 sections=4 skin=OK
-OK 980192 MailBirdramon level=4 height=2.140 contact=foot bones=35 palette=33 sections=1 skin=OK
-OK 980193 Maildramon level=5 height=3.213 contact=foot bones=33 palette=30 sections=1 skin=OK
-OK 980194 Majiramon level=5 height=3.368 contact=foot bones=83 palette=53 sections=2 skin=OK
-OK 980195 Makuramon level=5 height=2.677 contact=foot bones=58 palette=52 sections=1 skin=OK
-OK 980196 MarinDevimon level=5 height=3.173 contact=foot bones=239 palette=53 sections=6 skin=OK
-OK 980197 MasterTyranno level=5 height=3.106 contact=foot bones=74 palette=53 sections=2 skin=OK
-OK 980198 MedievalGallantmon level=6 idle=trimmed height=3.388 contact=foot bones=106 palette=53 sections=3 skin=OK
-OK 980199 MegidramonX level=7 size=TS-Megidramon height=5.581 contact=mesh bones=58 palette=53 sections=2 skin=OK
-OK 980200 Mephistomon level=5 height=3.301 contact=foot bones=68 palette=53 sections=2 skin=OK
-OK 980201 Mercuremon level=4 height=2.592 contact=foot bones=39 palette=36 sections=1 skin=OK
-OK 980202 MetalGreymonX level=5 size=TS-MetalGreymon height=3.839 contact=foot bones=70 palette=53 sections=2 skin=OK
-OK 980203 MetalGreymonC level=5 height=3.186 contact=foot bones=48 palette=46 sections=1 skin=OK
-OK 980204 MetalKabuteri level=5 height=3.303 contact=foot bones=51 palette=42 sections=1 skin=OK
-OK 980205 Metallicdramon level=6 wings=fold height=4.039 contact=foot bones=45 palette=39 sections=1 skin=OK
-OK 980206 Mihiramon level=5 hidden-props wings=bg01 span-limited height=2.681 contact=foot bones=66 palette=53 sections=2 skin=OK
-OK 980207 Mikemon level=4 height=1.972 contact=foot bones=32 palette=29 sections=1 skin=OK
-OK 980208 Minotaurmon level=4 height=2.492 contact=foot bones=114 palette=53 sections=3 skin=OK
-OK 980209 Mitamamon level=6 height=3.239 contact=foot bones=82 palette=53 sections=2 skin=OK
-OK 980210 Monitamon level=3 height=1.204 contact=foot bones=59 palette=53 sections=2 skin=OK
-OK 980211 Monmon level=3 height=1.363 contact=foot bones=48 palette=45 sections=1 skin=OK
-OK 980212 Murmukusmon level=6 height=3.340 contact=foot bones=83 palette=53 sections=3 skin=OK
-OK 980213 Neemon level=3 height=1.250 contact=foot bones=49 palette=47 sections=1 skin=OK
-OK 980214 Negamon level=2 height=0.803 contact=mesh bones=52 palette=46 sections=1 skin=OK
-OK 980215 NeoDevimon level=5 height=3.071 contact=mesh bones=23 palette=21 sections=1 skin=OK
-OK 980216 NeoMyotismon level=6 height=3.272 contact=foot bones=99 palette=52 sections=2 skin=OK
-OK 980217 Nezhamon level=6 height=3.093 contact=foot bones=104 palette=53 sections=3 skin=OK
-OK 980218 NezhamonCM level=6 height=4.283 contact=foot bones=226 palette=53 sections=5 skin=OK
-OK 980219 Ninjamon level=4 height=1.988 contact=foot bones=82 palette=53 sections=3 skin=OK
-OK 980220 NoblePumpkinmon level=6 height=3.208 contact=foot bones=76 palette=53 sections=2 skin=OK
-OK 980221 Ogudomon level=7 height=3.826 contact=mesh bones=76 palette=53 sections=2 skin=OK
-OK 980222 OgudomonX level=7 height=4.447 contact=mesh bones=82 palette=53 sections=3 skin=OK
-OK 980223 Olegmon level=6 height=3.419 contact=foot bones=84 palette=53 sections=2 skin=OK
-OK 980224 Omekamon level=3 height=1.441 contact=mesh bones=23 palette=17 sections=1 skin=OK
-OK 980225 OphanimonFM level=7 height=3.826 contact=foot bones=89 palette=53 sections=2 skin=OK
-OK 980226 OphanimonFMX level=7 height=4.107 contact=foot bones=129 palette=53 sections=4 skin=OK
-OK 980227 OphanimonX level=6 size=TS-Ophanimon height=2.378 contact=foot bones=141 palette=53 sections=3 skin=OK
-OK 980228 Opossummon level=3 hidden-props height=1.478 contact=foot bones=58 palette=53 sections=1 skin=OK
-OK 980229 Ordinemon level=7 span-limited height=4.078 contact=mesh bones=150 palette=53 sections=4 skin=OK
-OK 980230 Ornismon level=6 span-limited height=3.282 contact=foot bones=45 palette=41 sections=1 skin=OK
-OK 980231 Pajiramon level=5 height=3.018 contact=foot bones=58 palette=53 sections=1 skin=OK
-OK 980232 Paledramon level=4 height=2.607 contact=foot bones=43 palette=42 sections=1 skin=OK
-OK 980233 PalmonX level=3 size=TS-Palmon height=1.020 contact=foot bones=102 palette=53 sections=3 skin=OK
-OK 980234 Parasimon level=6 span-limited height=1.733 contact=mesh bones=56 palette=52 sections=1 skin=OK
-OK 980235 PawnChessmonB level=3 idle=trimmed height=1.424 contact=foot bones=34 palette=28 sections=1 skin=OK
-OK 980236 PawnChessmonW level=3 idle=trimmed height=1.423 contact=foot bones=34 palette=28 sections=1 skin=OK
-OK 980238 Petaldramon level=5 span-limited height=1.618 contact=foot bones=53 palette=51 sections=1 skin=OK
-OK 980239 Petitmon level=1 span-limited height=0.456 contact=foot bones=32 palette=21 sections=1 skin=OK
-OK 980240 Phascomon level=3 wings=fold height=1.039 contact=foot bones=33 palette=25 sections=1 skin=OK
-OK 980241 Piddomon level=4 height=2.504 contact=foot bones=38 palette=36 sections=1 skin=OK
-OK 980242 Pipismon level=8 span-limited height=1.851 contact=foot bones=62 palette=52 sections=2 skin=OK
-OK 980243 PlesiomonX level=6 size=TS-Plesiomon height=1.948 contact=mesh bones=83 palette=53 sections=2 skin=OK
-OK 980244 Pomumon level=3 height=1.256 contact=foot bones=44 palette=41 sections=1 skin=OK
-OK 980245 Ponchomon level=8 idle=trimmed height=2.278 contact=mesh bones=43 palette=39 sections=1 skin=OK
-OK 980246 Porcupamon level=4 height=2.089 contact=foot bones=22 palette=19 sections=1 skin=OK
-OK 980247 Prairiemon level=8 height=2.171 contact=foot bones=47 palette=42 sections=1 skin=OK
-OK 980248 PrinceMameX level=6 height=3.201 contact=foot bones=123 palette=53 sections=3 skin=OK
-OK 980249 Proximamon level=6 height=3.374 contact=foot bones=120 palette=53 sections=3 skin=OK
-OK 980250 Psychemon level=3 height=1.183 contact=foot bones=29 palette=26 sections=1 skin=OK
-OK 980251 Pteromon level=3 height=1.273 contact=foot bones=25 palette=22 sections=1 skin=OK
-OK 980252 Pusumon level=1 height=0.584 contact=mesh bones=14 palette=8 sections=1 skin=OK
-OK 980253 Pusurimon level=2 idle=trimmed height=0.692 contact=mesh bones=18 palette=13 sections=1 skin=OK
-OK 980254 Quantumon level=6 height=3.354 contact=foot bones=128 palette=53 sections=3 skin=OK
-OK 980255 Quartzmon level=6 height=3.816 contact=mesh bones=129 palette=53 sections=4 skin=OK
-OK 980256 QueenChessmon level=6 height=3.307 contact=foot bones=123 palette=53 sections=4 skin=OK
-OK 980257 Queenbeemon level=6 height=3.204 contact=foot bones=158 palette=53 sections=3 skin=OK
-OK 980258 Quetzalmon level=8 height=2.490 contact=mesh bones=46 palette=41 sections=1 skin=OK
-OK 980259 Rabbitmon level=8 span-limited height=1.907 contact=foot bones=56 palette=51 sections=1 skin=OK
-OK 980260 Rafflesimon level=7 height=3.603 contact=foot bones=98 palette=53 sections=3 skin=OK
-OK 980261 RagnaLoardmon level=6 height=3.354 contact=foot bones=32 palette=22 sections=4 skin=OK reduced to skin vertex limit
-OK 980262 Raidramon level=8 span-limited height=2.024 contact=foot bones=33 palette=31 sections=1 skin=OK
-OK 980263 Raihimon level=6 height=3.607 contact=foot bones=96 palette=53 sections=3 skin=OK
-OK 980264 Ranamon level=4 height=2.385 contact=foot bones=86 palette=53 sections=3 skin=OK
-OK 980265 RapidmonX level=6 size=TS-Rapidmon height=3.005 contact=foot bones=144 palette=53 sections=3 skin=OK
-OK 980266 Reapermon level=6 height=3.423 contact=foot bones=51 palette=47 sections=1 skin=OK
-OK 980267 Rebellimon level=5 height=3.083 contact=mesh bones=31 palette=29 sections=1 skin=OK
-OK 980268 RedVegiemon level=4 height=1.974 contact=mesh bones=19 palette=16 sections=1 skin=OK
-OK 980269 RhinoKabuteri level=5 span-limited height=2.423 contact=mesh bones=49 palette=43 sections=1 skin=OK
-OK 980270 Roachmon level=4 height=2.338 contact=foot bones=133 palette=53 sections=3 skin=OK
-OK 980271 RookChessmon level=5 height=3.005 contact=foot bones=24 palette=21 sections=1 skin=OK
-OK 980272 RosemonX level=6 size=TS-Rosemon height=2.082 contact=mesh bones=36 palette=33 sections=1 skin=OK
-OK 980273 Ryugumon level=6 span-limited height=2.882 contact=mesh bones=77 palette=53 sections=2 skin=OK
-OK 980274 Sagittarimon level=8 height=2.500 contact=mesh bones=64 palette=53 sections=2 skin=OK
-OK 980275 Sakkakumon level=5 idle=trimmed height=3.074 contact=mesh bones=48 palette=45 sections=1 skin=OK
-OK 980276 SakuyamonX level=6 size=TS-Sakuyamon height=1.904 contact=foot bones=122 palette=53 sections=3 skin=OK
-OK 980277 Sandiramon level=5 height=2.961 contact=mesh bones=54 palette=47 sections=1 skin=OK
-OK 980278 Sanzomon level=5 height=3.045 contact=foot bones=154 palette=53 sections=4 skin=OK
-OK 980279 SealsDramon level=4 height=2.469 contact=foot bones=58 palette=53 sections=2 skin=OK
-OK 980280 ShadowSeraphimon level=6 height=3.251 contact=foot bones=39 palette=34 sections=1 skin=OK
-OK 980281 Shagaramon level=6 height=3.374 contact=mesh bones=192 palette=53 sections=5 skin=OK
-OK 980282 Shakamon level=6 height=3.570 contact=mesh bones=81 palette=51 sections=2 skin=OK
-OK 980283 Shawujinmon level=5 height=3.142 contact=foot bones=78 palette=53 sections=2 skin=OK
-OK 980284 Sheepmon level=8 height=2.002 contact=mesh bones=26 palette=21 sections=1 skin=OK
-OK 980285 ShoutmonX4 level=5 height=3.051 contact=mesh bones=30 palette=27 sections=1 skin=OK
-OK 980286 Sinduramon level=5 height=3.069 contact=foot bones=58 palette=53 sections=1 skin=OK
-OK 980287 SistermonNoir level=3 size=Noir-4x height=2.269 contact=foot bones=85 palette=53 sections=3 skin=OK
-OK 980288 SistermonNoirAwakened level=6 height=2.496 contact=foot bones=78 palette=53 sections=2 skin=OK
-OK 980289 SkullKnight level=4 height=2.335 contact=foot bones=54 palette=50 sections=1 skin=OK
-OK 980290 SkullMammothmon level=6 height=3.393 contact=foot bones=32 palette=27 sections=2 skin=OK
-OK 980291 SkullMammothX level=6 height=3.485 contact=foot bones=60 palette=53 sections=2 skin=OK
-OK 980292 Soulmon level=4 height=2.282 contact=mesh bones=12 palette=9 sections=1 skin=OK
-OK 980293 Soundbirdmon level=3 height=1.466 contact=mesh bones=41 palette=40 sections=1 skin=OK
-OK 980294 Sunarizamon level=3 span-limited height=0.861 contact=foot bones=76 palette=53 sections=2 skin=OK
-OK 980295 Swanmon level=8 wings=bg01 height=2.500 contact=foot bones=34 palette=29 sections=1 skin=OK
-OK 980296 Swimmon level=3 height=1.209 contact=mesh bones=28 palette=20 sections=1 skin=OK
-OK 980297 SymbareAngoramon level=4 height=2.465 contact=foot bones=116 palette=53 sections=3 skin=OK
-OK 980298 Tactimon level=6 height=3.439 contact=foot bones=125 palette=53 sections=3 skin=OK
-OK 980299 TakutoumomWM level=6 height=4.283 contact=foot bones=27 palette=16 sections=2 skin=OK
-OK 980300 Takutoumon level=6 height=3.257 contact=foot bones=121 palette=53 sections=3 skin=OK
-OK 980301 Taotiemon level=6 height=3.084 contact=foot bones=71 palette=52 sections=2 skin=OK
-OK 980302 Taowushoumon level=6 span-limited height=2.367 contact=foot bones=69 palette=53 sections=2 skin=OK
-OK 980303 Targetmon level=4 height=2.213 contact=foot bones=30 palette=27 sections=1 skin=OK
-OK 980304 TeslaJellymon level=4 height=2.222 contact=foot bones=238 palette=53 sections=5 skin=OK
-OK 980305 Thetismon level=5 height=2.904 contact=foot bones=127 palette=53 sections=3 skin=OK
-OK 980306 Thundermon level=4 height=1.975 contact=foot bones=43 palette=39 sections=1 skin=OK
-OK 980307 Tinkermon level=3 height=1.478 contact=foot bones=69 palette=53 sections=2 skin=OK
-OK 980308 TogemonX level=4 size=TS-Togemon height=2.035 contact=foot bones=62 palette=53 sections=2 skin=OK
-OK 980309 Tortamon level=4 height=2.301 contact=foot bones=112 palette=53 sections=2 skin=OK
-OK 980310 Toucanmon level=8 height=2.269 contact=foot bones=28 palette=22 sections=1 skin=OK
-OK 980311 Troopmon level=4 height=2.243 contact=foot bones=64 palette=53 sections=2 skin=OK
-OK 980312 Tylomon level=8 span-limited height=0.887 contact=mesh bones=27 palette=21 sections=1 skin=OK
-OK 980313 Ukkomon level=3 height=1.384 contact=mesh bones=61 palette=43 sections=1 skin=OK
-OK 980314 UlforceFuture level=6 height=4.091 contact=foot bones=99 palette=53 sections=3 skin=OK
-OK 980315 UltimateBrachiomon level=6 height=3.640 contact=foot bones=58 palette=53 sections=2 skin=OK
-OK 980316 UltimateChaos level=7 span-limited height=3.380 contact=mesh bones=129 palette=53 sections=3 skin=OK
-OK 980317 Vajramon level=5 height=3.118 contact=foot bones=75 palette=53 sections=2 skin=OK
-OK 980318 Vikaralamon level=5 height=3.358 contact=mesh bones=50 palette=44 sections=1 skin=OK
-OK 980319 Vilemon level=4 height=2.134 contact=foot bones=77 palette=53 sections=2 skin=OK
-OK 980320 Viximon level=2 height=0.802 contact=mesh bones=19 palette=13 sections=1 skin=OK
+OK 978452 Tsukaimon level=3 source-joints=22 height=1.175 contact=foot bones=23 palette=23 sections=1 skin=OK
+OK 980000 Abbadomon level=6 source-joints=29 height=3.561 contact=foot bones=30 palette=30 sections=1 skin=OK
+OK 980001 AegiochusmonB level=5 travel-limit=ready travel-limit=cast cluster-rms=0.088% source-joints=85 height=3.125 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980002 AegiochusmonD level=5 travel-limit=ready cluster-rms=0.308% source-joints=123 height=3.146 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980003 AegiochusmonG level=5 cluster-rms=0.039% source-joints=103 height=3.120 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980004 AegiochusmonW level=5 travel-limit=cast cluster-rms=0.161% source-joints=102 height=3.154 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980005 Aegisdramon level=7 cluster-rms=0.050% source-joints=69 span-limited height=2.992 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980006 AgumonX level=3 source-joints=38 size=TS-Agumon height=1.604 contact=foot bones=39 palette=39 sections=1 skin=OK
+OK 980007 Akatorimon level=4 wings=fold source-joints=49 height=2.449 contact=foot bones=50 palette=50 sections=1 skin=OK
+OK 980008 Allomon level=8 idle=trimmed source-joints=49 size=TS-Armor height=2.160 contact=foot bones=50 palette=50 sections=1 skin=OK
+OK 980009 Amaterasumon level=6 travel-limit=bv01 cluster-rms=0.140% source-joints=118 height=3.243 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980010 Amphimon level=6 cluster-rms=0.448% source-joints=99 height=3.358 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980011 AncientTroiamon level=6 source-joints=37 height=3.622 contact=foot bones=38 palette=38 sections=1 skin=OK
+OK 980012 AncientGarurumon level=6 cluster-rms=0.035% source-joints=64 height=3.444 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980013 AncientGreymon level=6 cluster-rms=0.000% source-joints=53 height=3.394 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980014 AncientMermaimon level=6 cluster-rms=0.250% source-joints=91 height=3.386 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980015 AncientSphinxmon level=6 source-joints=43 height=3.781 contact=foot bones=44 palette=44 sections=1 skin=OK
+OK 980016 AngemonPriest level=5 cluster-rms=0.513% source-joints=121 height=3.163 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980017 Angoramon level=3 cluster-rms=0.178% source-joints=77 height=1.478 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980018 Anomalocarimon level=5 cluster-rms=0.088% source-joints=55 span-limited height=2.336 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980019 Anubismon level=6 source-joints=47 height=3.292 contact=foot bones=48 palette=48 sections=1 skin=OK
+OK 980020 Apemon level=4 cluster-rms=0.125% source-joints=68 height=2.596 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980021 ApolloWhisper level=6 cluster-rms=0.008% source-joints=56 height=3.693 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980022 Arbormon level=4 cluster-rms=0.040% detached=ready source-joints=69 height=2.306 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980023 Arcturusmon level=6 source-joints=19 height=3.339 contact=foot bones=20 palette=20 sections=1 skin=OK
+OK 980024 ArgomonMega level=6 cluster-rms=0.066% source-joints=71 height=3.983 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980025 ArgomonUlt level=5 hidden-props cluster-rms=0.200% source-joints=78 height=3.099 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980026 Arresterdra level=4 travel-limit=cast source-joints=34 height=2.756 contact=foot bones=35 palette=35 sections=1 skin=OK
+OK 980027 Asuramon level=5 cluster-rms=0.339% source-joints=98 height=3.238 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980028 Baalmon level=5 cluster-rms=0.220% source-joints=96 height=2.811 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980029 Babamon level=6 cluster-rms=0.233% source-joints=91 height=2.889 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980030 Bagramon level=6 travel-limit=bv01 cluster-rms=0.505% source-joints=136 height=3.425 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980031 BagramonDM level=7 cluster-rms=0.514% source-joints=131 height=4.907 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980032 BarbamonX level=6 cluster-rms=0.368% source-joints=235 size=TS-Barbamon height=3.889 contact=mesh bones=53 palette=53 sections=7 skin=OK
+OK 980033 Beastmon level=5 cluster-rms=0.014% source-joints=57 height=2.916 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980034 Bebydomon level=1 source-joints=27 height=0.637 contact=mesh bones=28 palette=28 sections=1 skin=OK
+OK 980035 BeelStarmonX level=6 travel-limit=ready cluster-rms=0.302% source-joints=126 size=TS-BeelStarmon height=1.897 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980036 BeelzemonX level=6 travel-limit=ready cluster-rms=0.088% source-joints=67 size=TS-Beelzemon height=2.065 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980037 BeelzemonXW level=6 cluster-rms=0.098% source-joints=90 height=3.454 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980038 Beetlemon level=4 cluster-rms=0.066% source-joints=66 height=2.473 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980039 BelleStarmon level=6 travel-limit=ready travel-limit=cast cluster-rms=0.447% detached=ready detached=cast source-joints=185 height=3.480 contact=foot bones=53 palette=53 sections=6 skin=OK
+OK 980040 BishopChessmon level=5 cluster-rms=0.203% source-joints=68 height=3.111 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980041 BlackGrowlmon level=4 source-joints=36 height=2.368 contact=foot bones=37 palette=37 sections=1 skin=OK
+OK 980042 BlackGuilmon level=3 source-joints=33 height=1.378 contact=foot bones=34 palette=34 sections=1 skin=OK
+OK 980043 Bladekuwagamon level=4 source-joints=24 height=1.931 contact=mesh bones=25 palette=25 sections=1 skin=OK
+OK 980044 Blastmon level=6 cluster-rms=0.002% source-joints=79 height=4.280 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980045 BlackExVeemon level=4 source-joints=52 height=2.493 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980046 Bloomlordmon level=6 cluster-rms=0.410% source-joints=137 height=3.493 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980047 Blossomon level=5 cluster-rms=0.511% source-joints=107 height=2.920 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980048 Boarmon level=8 source-joints=36 span-limited height=2.126 contact=foot bones=37 palette=37 sections=1 skin=OK
+OK 980049 Bokomon level=3 source-joints=30 height=1.288 contact=foot bones=31 palette=31 sections=1 skin=OK
+OK 980050 Bullmon level=8 travel-limit=ready source-joints=32 span-limited height=2.082 contact=foot bones=33 palette=33 sections=1 skin=OK
+OK 980051 Bulucomon level=3 source-joints=48 height=1.352 contact=foot bones=49 palette=49 sections=1 skin=OK
+OK 980052 Calumon level=2 source-joints=17 height=0.778 contact=foot bones=18 palette=18 sections=1 skin=OK
+OK 980053 Candlemon level=3 source-joints=33 height=1.270 contact=mesh bones=34 palette=34 sections=1 skin=OK
+OK 980054 Cannondramon level=6 source-joints=18 span-limited height=2.628 contact=foot bones=19 palette=19 sections=1 skin=OK
+OK 980055 Caturamon level=5 travel-limit=ready cluster-rms=0.001% detached=cast source-joints=53 span-limited height=2.062 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980056 Cerberumon level=5 travel-limit=cast source-joints=41 height=2.820 contact=foot bones=42 palette=42 sections=1 skin=OK
+OK 980057 CerberusmonWM level=5 travel-limit=ready source-joints=46 height=3.004 contact=foot bones=47 palette=47 sections=1 skin=OK
+OK 980058 CeresmonBird level=6 travel-limit=ready travel-limit=cast source-joints=45 span-limited height=3.089 contact=mesh bones=46 palette=46 sections=2 skin=OK
+OK 980059 CeresmonMed level=6 travel-limit=ready travel-limit=cast cluster-rms=0.333% source-joints=151 height=3.534 contact=foot bones=53 palette=53 sections=5 skin=OK
+OK 980060 Cernumon level=6 cluster-rms=0.391% source-joints=146 height=3.568 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980061 Chamblemon level=4 travel-limit=bd02 travel-limit=ready travel-limit=cast detached=bd02 detached=br01 detached=bd01 detached=ba01 detached=ready detached=cast detached=bv01 source-joints=23 height=2.221 contact=foot bones=24 palette=24 sections=1 skin=OK
+OK 980062 Chamelemon level=8 source-joints=49 span-limited height=0.662 contact=foot bones=50 palette=50 sections=1 skin=OK
+OK 980063 ChaosDramX level=7 source-joints=51 height=4.452 contact=foot bones=52 palette=52 sections=1 skin=OK
+OK 980064 Chapmon level=2 source-joints=36 height=0.769 contact=mesh bones=37 palette=37 sections=1 skin=OK
+OK 980065 Chibomon level=1 source-joints=6 height=0.521 contact=mesh bones=7 palette=7 sections=1 skin=OK
+OK 980066 ChoHakkaimon level=5 cluster-rms=0.000% source-joints=60 height=3.040 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980067 ClavisAngemon level=6 cluster-rms=0.143% source-joints=70 height=3.461 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980068 Commandramon level=3 source-joints=48 height=1.348 contact=foot bones=49 palette=49 sections=1 skin=OK
+OK 980069 CrossUpMerva level=6 cluster-rms=0.173% source-joints=122 height=3.609 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980070 CrysPaledramon level=5 cluster-rms=0.026% source-joints=64 height=3.347 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980071 Cutemon level=3 source-joints=40 height=1.395 contact=foot bones=41 palette=41 sections=1 skin=OK
+OK 980072 DaemonRobe level=6 cluster-rms=0.092% source-joints=74 height=3.433 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980073 Daipenmon level=6 source-joints=16 span-limited height=2.760 contact=foot bones=17 palette=17 sections=1 skin=OK
+OK 980075 DarkKnightmonX level=6 cluster-rms=0.050% source-joints=85 height=4.141 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980076 DarkLizardmon level=4 cluster-rms=0.083% source-joints=62 height=2.562 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980077 DarkNightmon level=5 cluster-rms=0.118% source-joints=84 height=3.428 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980078 DarkTyrannomon level=4 source-joints=28 height=2.551 contact=foot bones=29 palette=29 sections=1 skin=OK
+OK 980079 DeadlyAxemon level=4 source-joints=37 height=2.246 contact=foot bones=38 palette=38 sections=1 skin=OK
+OK 980080 Deathmon level=5 cluster-rms=0.301% source-joints=86 height=3.017 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980081 DemiMeramon level=2 source-joints=9 height=0.627 contact=mesh bones=10 palette=10 sections=1 skin=OK
+OK 980082 DemiVeemon level=2 travel-limit=ready travel-limit=cast source-joints=23 height=0.686 contact=foot bones=24 palette=24 sections=1 skin=OK
+OK 980083 DemonX level=6 cluster-rms=0.395% source-joints=121 height=3.626 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980084 Devidramon level=4 source-joints=29 height=2.467 contact=mesh bones=30 palette=30 sections=1 skin=OK
+OK 980085 DiJiangmon level=6 source-joints=47 span-limited height=2.519 contact=mesh bones=48 palette=48 sections=1 skin=OK interpolated invalid death rotation samples
+OK 980086 DiablomonX level=6 travel-limit=ready travel-limit=cast cluster-rms=0.246% source-joints=100 height=3.244 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980087 Diarbbitmon level=6 cluster-rms=0.199% source-joints=81 height=3.482 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980088 Dinorexmon level=6 travel-limit=ready travel-limit=bv01 source-joints=50 height=3.129 contact=foot bones=51 palette=51 sections=1 skin=OK
+OK 980089 Dinotigermon level=6 travel-limit=bd02 travel-limit=ready travel-limit=cast detached=bn01 detached=bd02 detached=walk detached=br01 detached=bd01 detached=ba01 detached=ready detached=cast detached=bv01 source-joints=30 height=3.046 contact=foot bones=31 palette=31 sections=1 skin=OK
+OK 980090 Doggymon level=4 source-joints=52 height=2.098 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980091 Dokugamon level=4 source-joints=47 height=2.075 contact=foot bones=48 palette=48 sections=1 skin=OK
+OK 980092 Dokunemon level=3 source-joints=44 height=1.234 contact=mesh bones=45 palette=45 sections=1 skin=OK
+OK 980093 Dolphmon level=4 travel-limit=ready travel-limit=cast source-joints=10 height=2.076 contact=mesh bones=11 palette=11 sections=1 skin=OK
+OK 980094 DoneDevimon level=6 cluster-rms=0.241% source-joints=89 height=3.819 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980095 Dorbickmon level=6 travel-limit=bv01 cluster-rms=0.230% source-joints=93 height=3.665 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980096 Duskmon level=4 source-joints=23 height=2.506 contact=foot bones=24 palette=24 sections=1 skin=OK
+OK 980097 Ebidramon level=4 source-joints=52 span-limited height=1.863 contact=mesh bones=53 palette=53 sections=1 skin=OK
+OK 980098 Eldoradimon level=6 source-joints=49 span-limited height=2.499 contact=foot bones=50 palette=50 sections=2 skin=OK
+OK 980099 ElecmonViolet level=3 travel-limit=bd02 travel-limit=walk travel-limit=br01 travel-limit=ba01 travel-limit=ready travel-limit=cast travel-limit=bv01 detached=bn01 detached=bd02 detached=walk detached=br01 detached=bd01 detached=ba01 detached=ready detached=cast detached=bv01 source-joints=18 height=0.950 contact=foot bones=19 palette=19 sections=1 skin=OK
+OK 980100 EosChampion level=4 wings=fold source-joints=52 height=2.309 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980101 Eosmon level=6 cluster-rms=0.191% source-joints=232 height=4.227 contact=foot bones=53 palette=53 sections=6 skin=OK
+OK 980102 EosmonUlt level=5 idle=trimmed cluster-rms=0.162% source-joints=111 height=3.445 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980103 Erlangmon level=6 travel-limit=bv01 cluster-rms=0.298% detached=bv01 source-joints=128 span-limited height=3.515 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980104 ErlangmonBM level=6 travel-limit=bv01 cluster-rms=0.439% source-joints=140 height=3.465 contact=foot bones=53 palette=53 sections=5 skin=OK
+OK 980105 Flamemon level=3 cluster-rms=0.149% source-joints=72 height=1.478 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980106 FlareLizamon level=4 cluster-rms=0.082% source-joints=62 height=2.501 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980107 Flybeemon level=8 source-joints=45 height=2.311 contact=foot bones=46 palette=46 sections=1 skin=OK
+OK 980108 Fujinmon level=6 source-joints=23 height=3.394 contact=foot bones=24 palette=24 sections=1 skin=OK
+OK 980109 GabumonX level=3 cluster-rms=0.117% source-joints=64 size=TS-Gabumon height=1.106 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980110 Galacticmon level=6 cluster-rms=0.179% source-joints=101 span-limited height=3.391 contact=mesh bones=53 palette=53 sections=3 skin=OK
+OK 980111 Gargoylemon level=8 cluster-rms=0.033% source-joints=59 span-limited height=2.363 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980112 GarurumonX level=4 source-joints=36 size=TS-Garurumon height=1.850 contact=foot bones=37 palette=37 sections=1 skin=OK
+OK 980113 Gesomon level=4 cluster-rms=0.477% source-joints=96 height=2.636 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980114 GigaSeadramon level=6 source-joints=17 height=3.536 contact=mesh bones=18 palette=18 sections=1 skin=OK
+OK 980115 Gigasmon level=5 cluster-rms=0.000% source-joints=53 height=2.959 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980116 Gigimon level=2 source-joints=12 span-limited height=0.686 contact=mesh bones=13 palette=13 sections=1 skin=OK
+OK 980117 Giromon level=5 source-joints=24 height=2.702 contact=mesh bones=25 palette=25 sections=1 skin=OK
+OK 980118 GizamonXT level=5 source-joints=44 height=3.357 contact=foot bones=45 palette=45 sections=1 skin=OK
+OK 980119 GizumonAT level=4 source-joints=9 height=2.455 contact=mesh bones=10 palette=10 sections=1 skin=OK
+OK 980120 Gladimon level=4 source-joints=34 height=2.208 contact=foot bones=35 palette=35 sections=1 skin=OK
+OK 980121 Goatmon level=8 source-joints=37 height=2.237 contact=foot bones=38 palette=38 sections=1 skin=OK
+OK 980122 Gogmamon level=5 cluster-rms=0.152% source-joints=67 height=3.319 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980123 Gokuwmon level=5 travel-limit=ready travel-limit=cast travel-limit=bv01 cluster-rms=0.426% source-joints=128 height=2.877 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980124 Gorillamon level=4 source-joints=46 height=2.435 contact=foot bones=47 palette=47 sections=1 skin=OK
+OK 980125 GrandisKuwagamon level=6 travel-limit=bv01 cluster-rms=0.103% source-joints=77 height=3.858 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980126 Gravimon level=5 cluster-rms=0.617% source-joints=173 height=3.159 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980127 GreymonC level=4 source-joints=39 height=2.458 contact=foot bones=40 palette=40 sections=1 skin=OK
+OK 980128 GreymonX level=4 source-joints=50 size=TS-Greymon span-limited height=3.894 contact=foot bones=51 palette=51 sections=1 skin=OK
+OK 980129 Grottomon level=4 travel-limit=ready cluster-rms=0.136% source-joints=74 height=2.255 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980130 GrowmonX level=4 source-joints=47 height=2.542 contact=foot bones=48 palette=48 sections=1 skin=OK
+OK 980131 GuilmonX level=3 source-joints=45 size=TS-Guilmon span-limited height=2.149 contact=foot bones=46 palette=46 sections=1 skin=OK
+OK 980132 Gulfmon level=6 cluster-rms=0.053% source-joints=66 height=3.854 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980133 Gumdramon level=3 travel-limit=cast source-joints=39 height=1.240 contact=foot bones=40 palette=40 sections=1 skin=OK
+OK 980134 Gummymon level=2 source-joints=6 height=0.754 contact=mesh bones=7 palette=7 sections=1 skin=OK
+OK 980135 Gwappamon level=4 source-joints=45 height=2.127 contact=foot bones=46 palette=46 sections=1 skin=OK
+OK 980136 Harpymon level=8 cluster-rms=0.166% source-joints=68 height=2.443 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980137 HeavyLeomon level=6 cluster-rms=0.035% source-joints=61 height=3.757 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980138 HerculesKabuterimonX level=6 travel-limit=ready travel-limit=bv01 cluster-rms=0.128% source-joints=77 size=TS-HerculesKabuterimon height=2.873 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980139 Hexeblaumon level=6 travel-limit=bv01 source-joints=31 height=3.572 contact=foot bones=32 palette=32 sections=1 skin=OK
+OK 980140 HououmonX level=6 cluster-rms=0.877% source-joints=221 height=3.621 contact=foot bones=53 palette=53 sections=7 skin=OK
+OK 980141 Housemon level=6 cluster-rms=0.071% source-joints=58 height=3.400 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980142 Huankunmon level=5 cluster-rms=0.257% source-joints=76 height=2.748 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980143 ImperialdramonB level=6 source-joints=31 height=3.560 contact=mesh bones=32 palette=32 sections=1 skin=OK
+OK 980144 Indramon level=5 cluster-rms=0.012% source-joints=53 height=3.279 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980145 Jagamon level=5 source-joints=40 height=2.312 contact=foot bones=41 palette=41 sections=1 skin=OK
+OK 980146 JagerLowee level=5 source-joints=34 span-limited height=2.643 contact=foot bones=35 palette=35 sections=1 skin=OK
+OK 980147 Jazamon level=3 source-joints=24 height=1.171 contact=foot bones=25 palette=25 sections=1 skin=OK
+OK 980148 Jazardmon level=4 idle=relaxed-arms travel-limit=ready travel-limit=cast source-joints=24 height=2.103 contact=foot bones=25 palette=25 sections=1 skin=OK
+OK 980149 Jazarichmon level=5 wings=fold travel-limit=cast source-joints=37 height=2.631 contact=foot bones=38 palette=38 sections=1 skin=OK
+OK 980150 Jellymon level=3 cluster-rms=0.401% source-joints=108 height=1.220 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980151 JetMervamon level=6 idle=trimmed cluster-rms=0.261% source-joints=119 height=3.420 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980152 JetSilphymon level=6 source-joints=52 height=3.293 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980153 Jijimon level=6 source-joints=44 height=2.636 contact=foot bones=45 palette=45 sections=1 skin=OK
+OK 980154 Jokermon level=5 cluster-rms=0.160% source-joints=87 height=3.059 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980155 Jougamon level=6 travel-limit=bv01 cluster-rms=0.338% detached=bv01 source-joints=123 height=3.308 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980156 JunoHysteric level=6 cluster-rms=0.228% source-joints=164 height=3.816 contact=mesh bones=53 palette=53 sections=4 skin=OK
+OK 980157 JupitermonWM level=7 cluster-rms=0.108% source-joints=100 height=3.967 contact=mesh bones=53 palette=53 sections=3 skin=OK
+OK 980158 JustimonX level=6 cluster-rms=0.055% source-joints=83 size=TS-Justimon height=1.976 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980159 Jyarimon level=1 idle=trimmed source-joints=1 height=0.554 contact=mesh bones=2 palette=2 sections=1 skin=OK
+OK 980160 Kaguyamon level=6 travel-limit=ba01 cluster-rms=0.295% source-joints=120 height=3.487 contact=mesh bones=53 palette=53 sections=3 skin=OK
+OK 980161 Karatenmon level=5 source-joints=44 height=2.953 contact=foot bones=45 palette=45 sections=3 skin=OK
+OK 980162 Kausgammamon level=4 cluster-rms=0.086% source-joints=65 height=2.591 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980163 Kazemon level=4 idle=trimmed cluster-rms=0.003% source-joints=117 height=2.296 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980164 KingChessmon level=6 source-joints=52 height=2.682 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980165 KingWhamon level=6 source-joints=39 height=3.633 contact=mesh bones=40 palette=40 sections=4 skin=OK reduced to skin vertex limit
+OK 980166 KnightChessmonB level=4 detached=cast source-joints=42 height=2.559 contact=foot bones=43 palette=43 sections=1 skin=OK
+OK 980167 KnightChessmonW level=4 detached=cast source-joints=42 height=2.456 contact=foot bones=43 palette=43 sections=1 skin=OK
+OK 980168 KoDokugumon level=3 source-joints=50 span-limited height=1.058 contact=mesh bones=51 palette=51 sections=1 skin=OK
+OK 980169 Kokomon level=2 source-joints=6 height=0.713 contact=mesh bones=7 palette=7 sections=1 skin=OK
+OK 980170 Kongoumon level=8 cluster-rms=0.001% source-joints=56 height=2.398 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980171 Korikakumon level=5 cluster-rms=0.000% source-joints=71 height=2.945 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980172 Kumamon level=4 source-joints=32 height=2.106 contact=foot bones=33 palette=33 sections=1 skin=OK
+OK 980173 Kumbhiramon level=5 wings=fold travel-limit=ready travel-limit=cast detached=ready detached=cast source-joints=49 height=2.526 contact=foot bones=50 palette=50 sections=1 skin=OK
+OK 980174 Kunemon level=3 source-joints=44 height=1.234 contact=mesh bones=45 palette=45 sections=1 skin=OK
+OK 980175 Labramon level=3 source-joints=31 height=1.086 contact=foot bones=32 palette=32 sections=1 skin=OK
+OK 980176 Lamortmon level=5 cluster-rms=0.616% source-joints=104 height=2.944 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980177 Lampmon level=6 travel-limit=ready cluster-rms=0.055% source-joints=71 height=3.322 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980178 LeviamonX level=6 cluster-rms=0.354% source-joints=100 size=TS-Leviamon span-limited height=3.944 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980179 Lianpumon level=4 source-joints=38 height=1.851 contact=mesh bones=39 palette=39 sections=1 skin=OK
+OK 980180 LilimonX level=5 travel-limit=bd02 travel-limit=br01 travel-limit=bd01 travel-limit=ba01 travel-limit=ready travel-limit=cast travel-limit=bv01 detached=bn01 detached=bd02 detached=walk detached=br01 detached=bd01 detached=ba01 detached=ready detached=cast detached=bv01 source-joints=31 height=2.408 contact=mesh bones=32 palette=32 sections=1 skin=OK
+OK 980181 LilithmonX level=7 cluster-rms=0.580% source-joints=164 size=TS-Lilithmon height=3.514 contact=foot bones=53 palette=53 sections=5 skin=OK
+OK 980182 Liollmon level=3 source-joints=23 span-limited height=1.135 contact=foot bones=24 palette=24 sections=1 skin=OK
+OK 980183 LoaderLiomon level=5 cluster-rms=0.039% source-joints=64 span-limited height=2.737 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980184 LovelyAngemon level=6 cluster-rms=0.149% source-joints=87 height=3.262 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980185 Loweemon level=4 cluster-rms=0.009% source-joints=56 height=2.413 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980186 LucemonLarv level=6 idle=trimmed travel-limit=bd02 source-joints=35 height=2.872 contact=mesh bones=36 palette=36 sections=1 skin=OK
+OK 980187 Lynxmon level=8 source-joints=42 span-limited height=1.879 contact=foot bones=43 palette=43 sections=1 skin=OK
+OK 980188 Madleomon level=4 cluster-rms=0.105% source-joints=77 height=2.704 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980189 MadleomonArm level=6 source-joints=45 span-limited height=3.281 contact=foot bones=46 palette=46 sections=1 skin=OK
+OK 980190 MadleomonFin level=5 cluster-rms=0.147% source-joints=61 height=3.279 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980191 MagnadramonX level=6 travel-limit=ready cluster-rms=0.521% source-joints=123 size=TS-Magnadramon height=3.003 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980192 MailBirdramon level=4 source-joints=33 height=2.140 contact=foot bones=34 palette=34 sections=1 skin=OK
+OK 980193 Maildramon level=5 source-joints=30 height=3.213 contact=foot bones=31 palette=31 sections=1 skin=OK
+OK 980194 Majiramon level=5 travel-limit=ready travel-limit=cast cluster-rms=0.173% source-joints=77 height=3.368 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980195 Makuramon level=5 source-joints=52 height=2.677 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980196 MarinDevimon level=5 cluster-rms=0.501% source-joints=202 height=3.168 contact=foot bones=53 palette=53 sections=6 skin=OK
+OK 980197 MasterTyranno level=5 cluster-rms=0.168% source-joints=64 height=3.106 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980198 MedievalGallantmon level=6 idle=trimmed cluster-rms=0.001% source-joints=99 height=3.388 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980199 MegidramonX level=7 cluster-rms=0.002% source-joints=54 size=TS-Megidramon height=5.581 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980200 Mephistomon level=5 cluster-rms=0.036% source-joints=61 height=3.301 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980201 Mercuremon level=4 source-joints=36 height=2.592 contact=foot bones=37 palette=37 sections=1 skin=OK
+OK 980202 MetalGreymonX level=5 cluster-rms=0.007% source-joints=67 size=TS-MetalGreymon height=3.838 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980203 MetalGreymonC level=5 source-joints=46 height=3.189 contact=foot bones=47 palette=47 sections=1 skin=OK
+OK 980204 MetalKabuteri level=5 source-joints=42 height=3.303 contact=foot bones=43 palette=43 sections=1 skin=OK
+OK 980205 Metallicdramon level=6 wings=fold source-joints=39 height=4.182 contact=foot bones=40 palette=40 sections=1 skin=OK
+OK 980206 Mihiramon level=5 hidden-props wings=fold travel-limit=ready travel-limit=cast cluster-rms=0.044% source-joints=60 height=2.770 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980207 Mikemon level=4 source-joints=29 height=1.972 contact=foot bones=30 palette=30 sections=1 skin=OK
+OK 980208 Minotaurmon level=4 cluster-rms=0.333% source-joints=103 height=2.494 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980209 Mitamamon level=6 cluster-rms=0.165% source-joints=76 height=3.239 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980210 Monitamon level=3 cluster-rms=0.002% source-joints=56 height=1.204 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980211 Monmon level=3 source-joints=45 height=1.363 contact=foot bones=46 palette=46 sections=1 skin=OK
+OK 980212 Murmukusmon level=6 cluster-rms=0.114% source-joints=80 height=3.340 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980213 Neemon level=3 source-joints=47 height=1.250 contact=foot bones=48 palette=48 sections=1 skin=OK
+OK 980214 Negamon level=2 source-joints=46 height=0.803 contact=mesh bones=47 palette=47 sections=1 skin=OK
+OK 980215 NeoDevimon level=5 source-joints=21 height=3.071 contact=mesh bones=22 palette=22 sections=1 skin=OK
+OK 980216 NeoMyotismon level=6 cluster-rms=0.108% detached=ba01 source-joints=76 height=3.272 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980217 Nezhamon level=6 travel-limit=ready travel-limit=cast travel-limit=bv01 cluster-rms=0.157% source-joints=99 height=3.093 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980218 NezhamonCM level=6 travel-limit=bv01 cluster-rms=0.470% detached=bn01 detached=bd02 detached=walk detached=bd01 detached=ba01 detached=ready detached=cast source-joints=204 height=4.283 contact=foot bones=53 palette=53 sections=5 skin=OK
+OK 980219 Ninjamon level=4 cluster-rms=0.001% source-joints=65 height=1.988 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980220 NoblePumpkinmon level=6 cluster-rms=0.074% source-joints=70 height=3.208 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980221 Ogudomon level=7 cluster-rms=0.097% source-joints=73 height=3.826 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980222 OgudomonX level=7 cluster-rms=0.116% source-joints=81 height=4.447 contact=mesh bones=53 palette=53 sections=3 skin=OK
+OK 980223 Olegmon level=6 cluster-rms=0.069% source-joints=83 height=3.419 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980224 Omekamon level=3 source-joints=17 height=1.441 contact=mesh bones=18 palette=18 sections=1 skin=OK
+OK 980225 OphanimonFM level=7 travel-limit=ready travel-limit=cast cluster-rms=0.131% detached=ready source-joints=84 height=3.826 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980226 OphanimonFMX level=7 cluster-rms=0.234% source-joints=123 height=4.112 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980227 OphanimonX level=6 travel-limit=ready travel-limit=cast cluster-rms=0.350% source-joints=129 size=TS-Ophanimon height=2.378 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980228 Opossummon level=3 hidden-props cluster-rms=0.000% source-joints=53 height=1.478 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980229 Ordinemon level=7 cluster-rms=0.082% source-joints=147 span-limited height=4.080 contact=mesh bones=53 palette=53 sections=4 skin=OK
+OK 980230 Ornismon level=6 source-joints=41 span-limited height=3.282 contact=foot bones=42 palette=42 sections=1 skin=OK
+OK 980231 Pajiramon level=5 cluster-rms=0.000% detached=cast source-joints=53 height=3.018 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980232 Paledramon level=4 source-joints=42 height=2.606 contact=foot bones=43 palette=43 sections=1 skin=OK
+OK 980233 PalmonX level=3 cluster-rms=0.308% source-joints=100 size=TS-Palmon height=1.021 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980234 Parasimon level=6 source-joints=52 span-limited height=1.733 contact=mesh bones=53 palette=53 sections=1 skin=OK
+OK 980235 PawnChessmonB level=3 idle=trimmed source-joints=28 height=1.424 contact=foot bones=29 palette=29 sections=1 skin=OK
+OK 980236 PawnChessmonW level=3 idle=trimmed source-joints=28 height=1.423 contact=foot bones=29 palette=29 sections=1 skin=OK
+OK 980238 Petaldramon level=5 source-joints=51 span-limited height=1.620 contact=foot bones=52 palette=52 sections=1 skin=OK
+OK 980239 Petitmon level=1 source-joints=21 span-limited height=0.456 contact=foot bones=22 palette=22 sections=1 skin=OK
+OK 980240 Phascomon level=3 wings=fold travel-limit=bd02 detached=bn01 detached=bd02 detached=walk detached=br01 detached=bd01 detached=ba01 detached=ready detached=cast detached=bv01 source-joints=25 height=0.982 contact=foot bones=26 palette=26 sections=1 skin=OK
+OK 980241 Piddomon level=4 source-joints=36 height=2.504 contact=foot bones=37 palette=37 sections=1 skin=OK
+OK 980242 Pipismon level=8 cluster-rms=0.061% source-joints=58 span-limited height=1.851 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980243 PlesiomonX level=6 travel-limit=ready cluster-rms=0.363% source-joints=81 size=TS-Plesiomon height=1.949 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980244 Pomumon level=3 travel-limit=ready travel-limit=cast source-joints=41 height=1.256 contact=foot bones=42 palette=42 sections=1 skin=OK
+OK 980245 Ponchomon level=8 idle=trimmed source-joints=39 height=2.278 contact=mesh bones=40 palette=40 sections=1 skin=OK
+OK 980246 Porcupamon level=4 travel-limit=cast source-joints=19 height=2.089 contact=foot bones=20 palette=20 sections=1 skin=OK
+OK 980247 Prairiemon level=8 travel-limit=cast source-joints=42 height=2.171 contact=foot bones=43 palette=43 sections=1 skin=OK
+OK 980248 PrinceMameX level=6 cluster-rms=0.169% source-joints=99 height=3.205 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980249 Proximamon level=6 cluster-rms=0.205% source-joints=114 height=3.374 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980250 Psychemon level=3 source-joints=26 height=1.183 contact=foot bones=27 palette=27 sections=1 skin=OK
+OK 980251 Pteromon level=3 source-joints=22 height=1.273 contact=foot bones=23 palette=23 sections=1 skin=OK
+OK 980252 Pusumon level=1 travel-limit=ready travel-limit=cast travel-limit=bv01 detached=cast source-joints=8 height=0.584 contact=mesh bones=9 palette=9 sections=1 skin=OK
+OK 980253 Pusurimon level=2 idle=trimmed travel-limit=ready travel-limit=cast travel-limit=bv01 source-joints=13 height=0.692 contact=mesh bones=14 palette=14 sections=1 skin=OK
+OK 980254 Quantumon level=6 cluster-rms=0.308% source-joints=127 height=3.353 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980255 Quartzmon level=6 cluster-rms=0.029% source-joints=124 height=3.815 contact=mesh bones=53 palette=53 sections=4 skin=OK
+OK 980256 QueenChessmon level=6 cluster-rms=0.508% source-joints=122 height=3.307 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980257 Queenbeemon level=6 cluster-rms=0.216% source-joints=128 height=3.204 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980258 Quetzalmon level=8 source-joints=41 height=2.490 contact=mesh bones=42 palette=42 sections=1 skin=OK
+OK 980259 Rabbitmon level=8 travel-limit=ready travel-limit=cast source-joints=51 span-limited height=1.907 contact=foot bones=52 palette=52 sections=1 skin=OK
+OK 980260 Rafflesimon level=7 cluster-rms=0.438% source-joints=96 height=3.603 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980261 RagnaLoardmon level=6 source-joints=29 height=3.354 contact=foot bones=30 palette=30 sections=4 skin=OK reduced to skin vertex limit
+OK 980262 Raidramon level=8 source-joints=31 span-limited height=2.024 contact=foot bones=32 palette=32 sections=1 skin=OK
+OK 980263 Raihimon level=6 cluster-rms=0.093% source-joints=93 height=3.607 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980264 Ranamon level=4 cluster-rms=0.093% source-joints=84 height=2.384 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980265 RapidmonX level=6 travel-limit=ready travel-limit=cast travel-limit=bv01 cluster-rms=0.025% source-joints=69 size=TS-Rapidmon height=3.005 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980266 Reapermon level=6 source-joints=47 height=3.423 contact=foot bones=48 palette=48 sections=1 skin=OK
+OK 980267 Rebellimon level=5 source-joints=29 height=3.083 contact=mesh bones=30 palette=30 sections=1 skin=OK
+OK 980268 RedVegiemon level=4 travel-limit=ready source-joints=16 height=1.944 contact=mesh bones=17 palette=17 sections=1 skin=OK
+OK 980269 RhinoKabuteri level=5 source-joints=43 span-limited height=2.423 contact=mesh bones=44 palette=44 sections=1 skin=OK
+OK 980270 Roachmon level=4 cluster-rms=0.500% source-joints=123 height=2.338 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980271 RookChessmon level=5 source-joints=21 height=3.005 contact=foot bones=22 palette=22 sections=1 skin=OK
+OK 980272 RosemonX level=6 source-joints=33 size=TS-Rosemon height=2.082 contact=mesh bones=34 palette=34 sections=1 skin=OK
+OK 980273 Ryugumon level=6 cluster-rms=0.245% source-joints=76 span-limited height=2.876 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980274 Sagittarimon level=8 cluster-rms=0.019% source-joints=59 height=2.500 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980275 Sakkakumon level=5 idle=trimmed source-joints=45 height=3.074 contact=mesh bones=46 palette=46 sections=1 skin=OK
+OK 980276 SakuyamonX level=6 cluster-rms=0.096% source-joints=120 size=TS-Sakuyamon height=1.904 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980277 Sandiramon level=5 source-joints=47 height=2.961 contact=mesh bones=48 palette=48 sections=1 skin=OK
+OK 980278 Sanzomon level=5 cluster-rms=0.395% source-joints=150 height=3.051 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980279 SealsDramon level=4 cluster-rms=0.021% source-joints=56 height=2.469 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980280 ShadowSeraphimon level=6 source-joints=34 height=3.251 contact=foot bones=35 palette=35 sections=1 skin=OK
+OK 980281 Shagaramon level=6 cluster-rms=0.781% source-joints=190 height=3.347 contact=mesh bones=53 palette=53 sections=5 skin=OK
+OK 980282 Shakamon level=6 cluster-rms=0.046% source-joints=78 height=3.570 contact=mesh bones=53 palette=53 sections=2 skin=OK
+OK 980283 Shawujinmon level=5 cluster-rms=0.171% source-joints=71 height=3.142 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980284 Sheepmon level=8 travel-limit=ready travel-limit=cast source-joints=21 height=2.002 contact=mesh bones=22 palette=22 sections=1 skin=OK
+OK 980285 ShoutmonX4 level=5 travel-limit=ready source-joints=27 height=3.051 contact=mesh bones=28 palette=28 sections=1 skin=OK
+OK 980286 Sinduramon level=5 cluster-rms=0.000% source-joints=53 height=3.069 contact=foot bones=53 palette=53 sections=1 skin=OK
+OK 980287 SistermonNoir level=3 travel-limit=ready travel-limit=cast travel-limit=bv01 cluster-rms=0.057% source-joints=83 size=Noir-4x height=2.269 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980288 SistermonNoirAwakened level=6 cluster-rms=0.050% source-joints=76 height=2.496 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980289 SkullKnight level=4 source-joints=50 height=2.335 contact=foot bones=51 palette=51 sections=1 skin=OK
+OK 980290 SkullMammothmon level=6 source-joints=30 height=3.393 contact=foot bones=31 palette=31 sections=2 skin=OK
+OK 980291 SkullMammothX level=6 cluster-rms=0.002% source-joints=56 height=3.485 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980292 Soulmon level=4 source-joints=9 height=2.282 contact=mesh bones=10 palette=10 sections=1 skin=OK
+OK 980293 Soundbirdmon level=3 source-joints=40 height=1.466 contact=mesh bones=41 palette=41 sections=1 skin=OK
+OK 980294 Sunarizamon level=3 cluster-rms=0.086% source-joints=72 span-limited height=0.861 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980295 Swanmon level=8 wings=fold source-joints=29 height=2.404 contact=foot bones=30 palette=30 sections=1 skin=OK
+OK 980296 Swimmon level=3 source-joints=20 height=1.209 contact=mesh bones=21 palette=21 sections=1 skin=OK
+OK 980297 SymbareAngoramon level=4 cluster-rms=0.190% source-joints=104 height=2.465 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980298 Tactimon level=6 travel-limit=cast cluster-rms=0.252% source-joints=114 height=3.439 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980299 TakutoumomWM level=6 source-joints=24 height=4.283 contact=foot bones=25 palette=25 sections=2 skin=OK
+OK 980300 Takutoumon level=6 cluster-rms=0.338% source-joints=113 height=3.257 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980301 Taotiemon level=6 cluster-rms=0.020% source-joints=70 height=3.084 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980302 Taowushoumon level=6 cluster-rms=0.046% source-joints=62 span-limited height=2.367 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980303 Targetmon level=4 source-joints=27 height=2.213 contact=foot bones=28 palette=28 sections=1 skin=OK
+OK 980304 TeslaJellymon level=4 cluster-rms=0.478% source-joints=175 height=2.222 contact=foot bones=53 palette=53 sections=5 skin=OK
+OK 980305 Thetismon level=5 cluster-rms=0.418% source-joints=108 height=2.901 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980306 Thundermon level=4 source-joints=39 height=1.975 contact=foot bones=40 palette=40 sections=1 skin=OK
+OK 980307 Tinkermon level=3 cluster-rms=0.068% source-joints=68 height=1.478 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980308 TogemonX level=4 cluster-rms=0.026% source-joints=59 size=TS-Togemon height=2.034 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980309 Tortamon level=4 cluster-rms=0.189% source-joints=81 height=2.306 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980310 Toucanmon level=8 source-joints=22 height=2.266 contact=foot bones=23 palette=23 sections=1 skin=OK
+OK 980311 Troopmon level=4 cluster-rms=0.001% source-joints=55 height=2.243 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980312 Tylomon level=8 source-joints=21 span-limited height=0.887 contact=mesh bones=22 palette=22 sections=1 skin=OK
+OK 980313 Ukkomon level=3 source-joints=43 height=1.384 contact=mesh bones=44 palette=44 sections=1 skin=OK
+OK 980314 UlforceFuture level=6 travel-limit=ready travel-limit=cast cluster-rms=0.141% source-joints=89 height=4.091 contact=foot bones=53 palette=53 sections=3 skin=OK
+OK 980315 UltimateBrachiomon level=6 cluster-rms=0.000% source-joints=56 height=3.640 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980316 UltimateChaos level=7 cluster-rms=0.648% source-joints=123 span-limited height=3.375 contact=mesh bones=53 palette=53 sections=3 skin=OK
+OK 980317 Vajramon level=5 cluster-rms=0.164% source-joints=70 height=3.118 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980318 Vikaralamon level=5 source-joints=44 height=3.358 contact=mesh bones=45 palette=45 sections=1 skin=OK
+OK 980319 Vilemon level=4 cluster-rms=0.143% source-joints=76 height=2.134 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980320 Viximon level=2 travel-limit=ready travel-limit=cast source-joints=13 height=0.802 contact=mesh bones=14 palette=14 sections=1 skin=OK
 SKIP 980321 ViximonSmoke effect only, no model, no registration
-OK 980322 Volcdramon level=5 span-limited height=2.880 contact=foot bones=56 palette=49 sections=1 skin=OK
-OK 980323 Voltobautamon level=6 height=3.415 contact=foot bones=128 palette=53 sections=4 skin=OK
-OK 980324 WarGarurumonX level=5 height=3.016 contact=foot bones=62 palette=52 sections=2 skin=OK
-OK 980325 WarGrowlmonB level=5 height=3.221 contact=foot bones=28 palette=25 sections=1 skin=OK
-OK 980326 WarGrowlmonX level=5 size=TS-WarGrowlmon height=3.843 contact=foot bones=41 palette=39 sections=1 skin=OK
-OK 980327 WaruMonzaemon level=5 height=2.700 contact=mesh bones=20 palette=18 sections=1 skin=OK
-OK 980328 WaruSeadramon level=5 bs01=bs02 bv01=bg01 height=3.193 contact=mesh bones=25 palette=22 sections=1 skin=OK
-OK 980329 Wezengamamon level=4 height=2.415 contact=foot bones=62 palette=47 sections=1 skin=OK
-OK 980330 XiangPengmon level=6 span-limited height=2.688 contact=foot bones=134 palette=53 sections=4 skin=OK
-OK 980331 Xingtianmon level=5 height=3.304 contact=foot bones=29 palette=26 sections=2 skin=OK
-OK 980332 Xiquemon level=4 height=2.143 contact=foot bones=77 palette=51 sections=2 skin=OK
-OK 980333 Yaamon level=2 height=0.680 contact=mesh bones=10 palette=8 sections=1 skin=OK
-OK 980334 Yasyamon level=8 height=2.500 contact=foot bones=77 palette=53 sections=2 skin=OK
-OK 980335 Yihumon level=6 height=3.617 contact=foot bones=192 palette=53 sections=4 skin=OK
-OK 980336 Zephyrmon level=5 height=3.071 contact=foot bones=64 palette=52 sections=2 skin=OK
+OK 980322 Volcdramon level=5 source-joints=49 span-limited height=2.881 contact=foot bones=50 palette=50 sections=1 skin=OK
+OK 980323 Voltobautamon level=6 cluster-rms=0.338% source-joints=126 height=3.414 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980324 WarGarurumonX level=5 cluster-rms=0.000% source-joints=59 height=3.016 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980325 WarGrowlmonB level=5 source-joints=25 height=3.221 contact=foot bones=26 palette=26 sections=1 skin=OK
+OK 980326 WarGrowlmonX level=5 source-joints=39 size=TS-WarGrowlmon height=3.843 contact=foot bones=40 palette=40 sections=1 skin=OK
+OK 980327 WaruMonzaemon level=5 source-joints=18 height=2.700 contact=mesh bones=19 palette=19 sections=1 skin=OK
+OK 980328 WaruSeadramon level=5 bs01=bs02 bv01=bg01 source-joints=22 height=3.193 contact=mesh bones=23 palette=23 sections=1 skin=OK
+OK 980329 Wezengamamon level=4 source-joints=47 height=2.415 contact=foot bones=48 palette=48 sections=1 skin=OK
+OK 980330 XiangPengmon level=6 travel-limit=ready travel-limit=cast travel-limit=bv01 cluster-rms=0.696% source-joints=126 span-limited height=2.657 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980331 Xingtianmon level=5 source-joints=26 height=3.304 contact=foot bones=27 palette=27 sections=2 skin=OK
+OK 980332 Xiquemon level=4 cluster-rms=0.259% source-joints=76 height=2.143 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980333 Yaamon level=2 travel-limit=bn01 travel-limit=bd02 travel-limit=walk travel-limit=br01 travel-limit=bd01 travel-limit=ba01 travel-limit=ready travel-limit=cast travel-limit=bv01 detached=bn01 detached=bd02 detached=walk detached=br01 detached=bd01 detached=ba01 detached=ready detached=cast detached=bv01 source-joints=8 height=0.494 contact=mesh bones=9 palette=9 sections=1 skin=OK
+OK 980334 Yasyamon level=8 cluster-rms=0.017% source-joints=67 height=2.500 contact=foot bones=53 palette=53 sections=2 skin=OK
+OK 980335 Yihumon level=6 travel-limit=ready travel-limit=bv01 cluster-rms=0.678% source-joints=157 height=3.627 contact=foot bones=53 palette=53 sections=4 skin=OK
+OK 980336 Zephyrmon level=5 cluster-rms=0.157% source-joints=63 height=3.071 contact=foot bones=53 palette=53 sections=2 skin=OK

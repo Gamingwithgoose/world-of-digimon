@@ -3,6 +3,7 @@ Usage: python -B tools/convert_cs_pack.py REPO INDEX MODFILES PALMON_WORK [--ove
 Requires the local Blender-Tools-for-DSCS package, NumPy and Pillow.
 """
 import os
+from digimon_motion import cyclic_pose, flags
 os.environ['OPENBLAS_NUM_THREADS']='1'
 os.environ['OMP_NUM_THREADS']='1'
 from concurrent.futures import ProcessPoolExecutor,as_completed
@@ -14,6 +15,7 @@ from PIL import Image,ImageFilter
 repo,idx,src,pal=map(Path,sys.argv[1:5])
 overwrite='--overwrite' in sys.argv[5:]
 rows=[x for x in csv.reader((idx/'PACK_IDS.csv').open(encoding='utf-8-sig')) if x[0].isnumeric() and int(x[0]) not in (980074,980237)]
+rows.append(['978452','Tsukaimon','Tsukaimon','images/ui_chara_icon_tsu713.img'])
 build=(src.parent/'BUILD.json').read_text(encoding='utf-8-sig')
 mapping=dict(re.findall(r'"\[Digimon::(.*?)::filename\(\)\]\.geom"\s*:\s*"(.*?)\.geom"',build))
 
@@ -28,6 +30,7 @@ stages={r['id'][10:-1]:int(r['level']) for r in csv.DictReader((src/'data/digimo
 indexed={int(i):stage.strip() for i,stage in re.findall(r'^\|\s*(98\d{4})\s*\|[^|]+\|[^|]+\|([^|]+)\|',(idx/'PACK_INDEX.md').read_text(encoding='utf-8-sig'),re.M)}
 shared={row[0][10:-1]:row[1] for row in list(csv.reader((src/'data/same_animation_data.mbe/digimon.csv').open()))[1:] if row}
 def level(i,key):
+    if i==978452:return stages[key]
     return {'Fresh':1,'In-Training':2,'Rookie':3}.get(indexed[i],stages[key])
 def unit(a):
     return a/np.maximum(np.linalg.norm(a,axis=-1,keepdims=True),1e-14)
@@ -94,8 +97,9 @@ def atlas(charts):
     tiles={}
     for key in keys:
         f=next((p/'images'/(key+'.img') for p in (src,cs) if (p/'images'/(key+'.img')).exists()),None)
-        if not f: raise FileNotFoundError(key+'.img')
-        im=dds(f).convert('RGB')
+        if key=='wick-flame': im=flame_ramp()
+        elif f: im=dds(f).convert('RGB')
+        else: raise FileNotFoundError(key+'.img')
         group=[part for part in charts if part[0]==key]
         uv=np.concatenate([part[1] for part in group])
         lo=np.floor(uv.min(0)+.002).astype(int)
@@ -117,7 +121,7 @@ def atlas(charts):
         canvas.paste(Image.fromarray(pixels),tuple(origin))
         for name,uv in charts:
             if name==key: uv[:]=(origin+margin+(uv-lo)*size/span)/side
-    return body_blp(canvas)
+    return canvas
 
 
 def simplify(pos,nor,uv,j,w,tri,limit=65535):
@@ -185,7 +189,42 @@ def simplify(pos,nor,uv,j,w,tri,limit=65535):
         pos,nor,uv,j,w=(x[keep] for x in (pos,nor,uv,j,w))
     return pos,nor,uv,j,w,tri
 
-def mesh(g,names):
+def candle_flame(parts,charts,names,total):
+    # The source uses separate additive fire planes. A cutout-free opaque
+    # flame works with this client's single diffuse, opaque material.
+    head=next(i for i,n in enumerate(names.bone_names) if n.endswith('-Head'))
+    verts=np.concatenate([p[0][p[3][:,0]==head] for p in parts])
+    top=verts[verts[:,1]>verts[:,1].max()-.009].mean(0)
+    rings=[(-.022,.027,0.),(.035,.095,0.),(.104,.111,.005),(.173,.080,.016),
+           (.237,.050,.010),(.292,.022,-.012),(.352,.001,.018)]
+    N=16
+    pos=[];normal=[];uv=[];tri=[]
+    for i,(y,r,bend) in enumerate(rings):
+        for k in range(N):
+            a=2*np.pi*k/N
+            pos.append(top+[bend+r*np.cos(a),y,r*.87*np.sin(a)])
+            normal.append([np.cos(a),y*2-.25,np.sin(a)])
+            uv.append([.5,.03+.94*i/(len(rings)-1)])
+            if i:
+                l=(i-1)*N+k; h=(i-1)*N+(k+1)%N
+                tri.extend([(l,l+N,h),(h,l+N,h+N)])
+    j=np.zeros((len(pos),4),int);j[:,0]=head
+    w=np.zeros_like(j,float);w[:,0]=1.
+    tex=np.array(uv)
+    charts.append(('wick-flame',tex))
+    parts.append((np.array(pos),unit(np.array(normal)),tex,j,w,np.array(tri)+total))
+
+
+def flame_ramp():
+    fire=np.asarray(dds(src/'images/eff_fir_02.img').convert('RGB')).reshape(-1,3)
+    # Extract highlights from the actual effect, tint the rim red as in p2.
+    hot=fire[np.argsort(fire.astype(float).sum(1))[-200:]].mean(0)
+    colors=np.array([hot,[255,226,75],[255,154,22],[242,64,9],[255,129,24]])
+    ramp=np.stack([np.interp(np.linspace(0,4,128),np.arange(5),v) for v in colors.T],1)
+    return Image.fromarray(np.broadcast_to(ramp[:,None,:],(128,128,3)).astype('u1'))
+
+
+def mesh(g,names,add_flame=False):
     # Use the actual color sampler on each mesh. Keep separate charts across seams.
     parts=[]; charts=[]; total=0
     for m in g.meshes:
@@ -230,6 +269,7 @@ def mesh(g,names):
         parts.append((xyz,unit(normal),uv,j,w,tri+total))
         total+=len(vertices)
     if not parts: raise ValueError('No diffuse mesh')
+    if add_flame: candle_flame(parts,charts,names,total)
     pos,nor,uv,j,w,tri=map(np.concatenate,zip(*parts))
     # Merge only matching vertices, including original split normals and UV seams.
     if len(pos)>65535:
@@ -237,7 +277,7 @@ def mesh(g,names):
         _,retain,remap=np.unique(np.column_stack((tags,pos,nor,uv,j,w)),axis=0,return_index=True,return_inverse=True)
         tri=remap[tri]
     else: retain=slice(None)
-    blp=atlas(charts)
+    diffuse=atlas(charts)
     uv=np.concatenate([v for k,v in charts])
     pos,nor,uv,j,w=[x[retain] for x in (pos,nor,uv,j,w)]
     if len(pos)>65535: pos,nor,uv,j,w,tri=simplify(pos,nor,uv,j,w,tri)
@@ -249,7 +289,7 @@ def mesh(g,names):
         short=np.flatnonzero(w.sum(1)<255)
         w[short,order[short,t]]+=1
     j[w==0]=0
-    return pos,nor,uv,j,w.astype('u1'),tri,blp
+    return pos,nor,uv,j,w.astype('u1'),tri,diffuse
 
 def quatmat(q):
     a,b,c,d=np.moveaxis(unit(q),-1,0)
@@ -302,15 +342,7 @@ def interpolate(a,b,t):
     return result
 
 def loop(a):
-    a=a.copy()
-    if len(a)>2:
-        if not np.allclose(a[0],a[-1],atol=1e-5):
-            # Smooth the seam instead of inserting a bind frame between takes.
-            n=min(5,max(1,len(a)//8))
-            a[-n:]=interpolate(a[-n:],a[0],np.linspace(1/n,1,n)[:,None,None])
-        a[-1]=a[0]
-    a[:,:,3:7]=continuous(a[:,:,3:7])
-    return a
+    return cyclic_pose(a)
 
 
 def choose_wing_idle(clips,pa,piv,roles,notes):
@@ -354,9 +386,13 @@ def choose_wing_idle(clips,pa,piv,roles,notes):
         elif fraction.min()<.72:
             idle[:,mask]=interpolate(other[fraction.argmin(),mask],idle[:,mask],.12)
         else:continue
-        clips['bn01']=loop(idle),duration
-        notes.append('wings='+tag)
-        return
+        # A guard can still point both wing tips straight out. Use it
+        # only if the folded pose stays close to the torso on both sides.
+        if np.max(np.median(reach(idle),axis=0)/rest)<.40:
+            clips['bn01']=loop(idle),duration
+            notes.append('wings='+tag)
+            return
+        break
     # If every take is splayed, fold the wings down and back toward the flanks.
     idle=idle.copy()
     world=centers(idle)
@@ -364,7 +400,7 @@ def choose_wing_idle(clips,pa,piv,roles,notes):
     for b,side in zip(roots,sides):
         tip=max(side,key=lambda i:abs(piv[i,0]-piv[b,0]))
         aim=unit(world[:,tip]-world[:,b])
-        target=unit(np.column_stack((np.sign(aim[:,0])*.35,-.55*np.ones(len(idle)),-np.ones(len(idle)))))
+        target=unit(np.column_stack((np.sign(aim[:,0])*.14,-.72*np.ones(len(idle)),-np.ones(len(idle)))))
         axis=np.cross(aim,target)
         if pa[b]>=0:axis=(np.linalg.pinv(m[:,pa[b],:,:3])@axis[...,None])[...,0]
         q=unit(np.column_stack((unit(axis)*np.linalg.norm(np.cross(aim,target),axis=1)[:,None],1+(aim*target).sum(1))))
@@ -741,12 +777,110 @@ def measures(pos,j,w,x,pa,piv,feet):
         soles.append(sole)
     return np.asarray(lo),np.asarray(hi),np.array(soles)
 
-def convert(name,key,stage):
+def compact_motion(pos, joints, weights, pa, piv, clips, notes):
+    """Bake FK to a common mesh-space palette below 53 slots, including root.
+
+    The same slot must be safe for both the MD20 vertex and SKIN property.
+    When necessary, cluster similar animated transforms by displacement of
+    the actual weighted vertices. Do not truncate the skeleton by index.
+    """
+    used=np.unique(joints[weights>0])
+    tags=('bn01','bd02','walk','br01','bd01','ba01','ready','cast','bv01')
+    world={tag:fk(clips[tag][0],pa,piv)[:,used] for tag in tags}
+    size=max(1.e-8,np.ptp(pos,axis=0).max())
+    # A few cinematic attacks leave the battlefield. Keep the relative
+    # pose, subtracting only excessive common motion from the body.
+    ref=np.median(world['bn01'][0,:,:,3],axis=0)
+    for tag,m in world.items():
+        shift=np.median(m[:,:,:,3],axis=1)-ref
+        excess=np.maximum(0.,1.-2*size/np.maximum(1.e-9,np.linalg.norm(shift,axis=1)))
+        if excess.any():
+            m[:,:,:,3]-=(shift*excess[:,None])[:,None]
+            notes.append('travel-limit='+tag)
+    count=len(used)
+    slots=np.arange(count)
+    raw=np.searchsorted(used,joints)
+    if count>PALETTE-1:
+        # E[|| (M_i - M_j) p ||^2] for the points bound to i. Sum
+        # second moments once, then evaluate without a vertex-by-bone tensor.
+        samples=np.concatenate([m[np.linspace(0,len(m)-1,min(8,len(m))).astype(int)]
+                                for m in world.values()])
+        moment=np.zeros((count,4,4))
+        for col in range(4):
+            mask=weights[:,col]>0
+            p=np.column_stack((pos[mask],np.ones(mask.sum())))*weights[mask,col,None]/255.
+            np.add.at(moment,raw[mask,col],p[:,:,None]*p[:,None,:])
+        flat=samples.transpose(1,0,2,3).reshape(count,-1,4)
+        gram=flat.transpose(0,2,1)@flat
+        weighted=flat@moment
+        self_cost=(weighted*flat).sum((1,2))
+        cost=(self_cost[:,None]+moment.reshape(count,16)@gram.reshape(count,16).T
+              -2*weighted.reshape(count,-1)@flat.reshape(count,-1).T)
+        cost=np.maximum(0.,cost/len(samples))
+        np.fill_diagonal(cost,0)
+        # Agglomerate by least total additional deformation, accounting
+        # for every influence previously transferred to the donor.
+        pooled=cost.copy()
+        live=np.ones(count,bool)
+        for _ in range(count-(PALETTE-1)):
+            delta=pooled-np.diag(pooled)[:,None]
+            delta[~live]=np.inf
+            delta[:,~live]=np.inf
+            np.fill_diagonal(delta,np.inf)
+            a,b=np.unravel_index(delta.argmin(),delta.shape)
+            live[a]=False
+            pooled[b]+=pooled[a]
+        slots=np.flatnonzero(live)
+        assign=cost[:,slots].argmin(1)
+        assign[slots]=np.arange(len(slots))
+        rms=np.sqrt(cost[np.arange(count),slots[assign]].sum()/len(pos))/size
+        notes.append(f'cluster-rms={100*rms:.3f}%')
+        raw=assign[raw]
+    # Combine transferred contributions in byte space (exact weight sum).
+    j=raw+1
+    w=weights.astype(int)
+    for b in range(1,4):
+        for a in range(b):
+            dup=j[:,a]==j[:,b]
+            w[dup,a]+=w[dup,b]
+            w[dup,b]=0
+    order=np.argsort(-w,axis=1,kind='stable')
+    w=np.take_along_axis(w,order,axis=1)
+    j=np.take_along_axis(j,order,axis=1)
+    j[w==0]=0
+    pivots=np.vstack([np.zeros(3),piv[used[slots]]])
+    parents=np.zeros(len(pivots),int)
+    parents[0]=-1
+    result={}
+    for tag,m in world.items():
+        m=m[:,slots]
+        # Keep a neutral root outside all keyed motion. Child keys are
+        # absolute pivot centres, written as deltas by the MD20 writer.
+        x=np.zeros((len(m),len(pivots),10))
+        x[:,:,6:]=1
+        centers=(m[:,:,:,:3]@pivots[1:,:,None])[...,0]+m[:,:,:,3]
+        # Suppressed props often carry off-screen coordinates. Keep them
+        # collapsed at the character rather than interpolating from infinity.
+        body=np.median(centers,axis=1,keepdims=True)
+        far=np.linalg.norm(centers-body,axis=2)>2.5*size
+        if far.any():
+            centers=np.where(far[...,None],body,centers)
+            notes.append('detached='+tag)
+        x[:,1:,:3]=centers
+        q,sc=decompose(m[:,:,:,:3])
+        x[:,1:,3:7]=q
+        x[:,1:,7:]=np.where(far[...,None],.0001,np.clip(sc,.0001,8.))
+        result[tag]=x,clips[tag][1]
+    notes.append(f'source-joints={count}')
+    return j,w.astype('u1'),parents,pivots,result
+
+
+def convert(name,key,stage,intermediate_only=False):
     base=src/mapping[key]
     g=GeomInterface.from_file(str(base)+'.geom','PC')
     sk=SkelInterface.from_file(str(base)+'.skel')
     names=NameInterface.from_file(str(base)+'.name')
-    pos,nor,uv,j,w8,tri,blp=mesh(g,names)
+    pos,nor,uv,j,w8,tri,diffuse=mesh(g,names,key=="Candlemon")
     pa,piv,j,clips,notes,roles=motions(base,key,sk,g,j,names)
     j[w8==0]=0
     # The SKIN vertex lookup can duplicate seam vertices. Reserve index space
@@ -759,6 +893,8 @@ def convert(name,key,stage):
     else:raise ValueError('Insufficient SKIN seam space')
     w=w8.astype(float)/255
     feet=contacts(j,w,pa,roles)
+    j,w8,pa,piv,clips=compact_motion(pos,j,w8,pa,piv,clips,notes)
+    w=w8.astype(float)/255
     idle=clips['bn01'][0]
     samples=idle[np.linspace(0,len(idle)-1,min(11,len(idle))).astype(int)]
     lo,hi,sole=measures(pos,j,w,samples,pa,piv,feet)
@@ -794,10 +930,21 @@ def convert(name,key,stage):
         acts.append((sid,np.rint(np.linspace(0,duration,len(x))).astype(int),x,{4:2.5,5:7.}.get(sid,0.),low,high))
     ax=[2,0,1]
     dg=SimpleNamespace(pos=pos[:,ax],nor=nor[:,ax],uv=uv,joints=j.astype('u1'),weights=w8,idx=tri.ravel(),parents=pa,pivots=piv[:,ax])
+    # Some folders used to contain TS models. Do not leave a different
+    # species or rig in a previously generated editing intermediate.
+    intermediate={}
+    if intermediate_only or key=='Tsukaimon' or (client/name.lower()/(name+'.gltf')).is_file():
+        from convert_ts import gltf
+        rig=SimpleNamespace(n=name,par=pa,piv=piv,labels=[f'joint_{i}' for i in range(len(pa))],
+                            pos=pos,nor=nor,uv=uv,j=j,w=w8,idx=tri,tex=np.asarray(diffuse))
+        labels=['Stand','Death','Walk','Run','CombatWound','AttackUnarmed',
+                'ReadySpellDirected','SpellCastDirected','EmoteRoar']
+        gltf(rig,[(i,label,t,x,v) for label,(i,t,x,v,_,_) in zip(labels,acts)],intermediate)
+        if intermediate_only:return intermediate,notes
     m2,skin,peak=build(name,dg,acts,offset,ranges)
     check_export(m2,skin,dg)
     notes.extend([f'bones={len(pa)}',f'palette={peak}',f'sections={len(ranges)}','skin=OK'])
-    return {name+'.m2':m2,name+'00.skin':skin,name+'.blp':blp},notes
+    return {name+'.m2':m2,name+'00.skin':skin,name+'.blp':body_blp(diffuse),**intermediate},notes
 
 class Blob:
     def __init__(self, header_size):
@@ -853,7 +1000,7 @@ def skin_sections(dg,ranges):
         start=begin*3
         joints=dg.joints[verts]
         active=dg.weights[verts]>0
-        palette=np.unique(joints[active])
+        palette=np.arange(len(dg.parents))  # identical slots in MD20 and SKIN
         peak=max(peak,len(palette))
         if not 0<len(palette)<=PALETTE:raise ValueError('Invalid local palette size')
         inverse=np.zeros(len(dg.parents),dtype='u1')
@@ -867,9 +1014,9 @@ def skin_sections(dg,ranges):
         radius=np.linalg.norm(pts-midpoint,axis=1).max()
         influences=int(active.sum(1).max())
         sections.extend(struct.pack('<10H7f',0,start>>16,first,len(verts),
-                                    start&65535,faces.size,len(palette),len(combo),
+                                    start&65535,faces.size,len(palette),0,
                                     influences,0,*pts.mean(0),*midpoint,radius))
-        combo.extend(palette.tolist())
+        if not k: combo.extend(palette.tolist())
         # Visible base geoset, one two-sided opaque material, no color animation.
         batches.extend(struct.pack('<Bb11H',16,0,0,k,k,0xffff,0,0,1,0,0,0,0))
     skin=Blob(48)
@@ -902,6 +1049,8 @@ def check_export(m2,skin,dg):
     props=array(skin,20,'4u1')
     sections=array(skin,28,'V48')
     batches=array(skin,36,'V24')
+    require(nb<=PALETTE and np.array_equal(combos,np.arange(nb)) and
+            np.array_equal(props,j[lookup]),'Nonidentity SKIN shader slots')
     require(len(lookup)==len(props) and len(sections)==len(batches)>0,'Missing skin data')
     require(np.all(lookup<nv) and np.all(triangles<len(lookup)) and np.array_equal(lookup[triangles],dg.idx),'Triangle remap')
     require(tuple(array(m2,112,'2u2')[0])==(4,0),'Invisible material')
@@ -989,7 +1138,7 @@ def build(name,dg,actions,offset,ranges):
     seq_raw = b''
     for seq in SEQS:
         seq_raw += struct.pack('<HHIfIhHII', seq['id'], 0, seq['duration'],
-                               seq['movespeed'], 0x20 | 0x80, 32767, 0, 0, 0)
+                               seq['movespeed'], flags(seq['id']), 32767, 0, 0, 0)
         seq_raw += struct.pack('<I', 150)
         seq_raw += struct.pack('<ffffff', *seq['low'], *seq['high'])
         seq_raw += struct.pack('<f', radius)
@@ -997,13 +1146,13 @@ def build(name,dg,actions,offset,ranges):
     assert len(seq_raw) == 64 * NS
     seq_off = blob.alloc(seq_raw)
 
-    lookup = [-1] * 64
+    lookup = [-1] * 127
     for i, seq in enumerate(SEQS):
-        j = seq['id'] % 64; stride = 1
+        j = seq['id'] % len(lookup); stride = 1
         while lookup[j] != -1:
-            j = (j + stride * stride) % 64; stride += 1
+            j = (j + stride * stride) % len(lookup); stride += 1
         lookup[j] = i
-    seq_lookup_off = blob.alloc(struct.pack('<64h', *lookup))
+    seq_lookup_off = blob.alloc(struct.pack('<127h', *lookup))
     key_bone_off = blob.alloc(struct.pack('<27h', 0, *([-1] * 26)))
 
     vert_raw = bytearray()
@@ -1031,7 +1180,7 @@ def build(name,dg,actions,offset,ranges):
     struct.pack_into('<II', h, 0x08, len(name_bytes), name_off)
     struct.pack_into('<I', h, 0x10, 0)
     struct.pack_into('<II', h, 0x1C, NS, seq_off)
-    struct.pack_into('<II', h, 0x24, 64, seq_lookup_off)
+    struct.pack_into('<II', h, 0x24, len(lookup), seq_lookup_off)
     struct.pack_into('<II', h, 0x2C, NB, bones_off)
     struct.pack_into('<II', h, 0x34, 27, key_bone_off)
     struct.pack_into('<II', h, 0x3C, len(dg.pos), verts_off)
@@ -1061,7 +1210,11 @@ def process(row):
     existing=model.exists() and not overwrite and '--retry-failed' not in sys.argv[5:]
     files,notes=({},[]) if existing else convert(name,key,stage)
     portrait=folder/('INV_Digimon_'+name+'.blp')
-    if not portrait.is_file(): files[portrait.name]=encode(dds(src/icon).transpose(Image.Transpose.FLIP_TOP_BOTTOM))
+    if key in ('PawnChessmonB','PawnChessmonW','Tsukaimon') or not portrait.is_file():
+        files[portrait.name]=encode(dds(src/icon).transpose(Image.Transpose.FLIP_TOP_BOTTOM))
+    if key in ('PawnChessmonB','PawnChessmonW'):
+        alias={'PawnChessmonB':'PawnChessmonBlack','PawnChessmonW':'PawnChessmonWhite'}[key]
+        files['INV_Digimon_'+alias+'.blp']=files[portrait.name]
     folder.mkdir(exist_ok=True)
     for file in sorted(files,key=lambda f:f.endswith('.m2')):
         (folder/file).write_bytes(files[file])
@@ -1073,7 +1226,7 @@ def main():
     if output.exists() and not overwrite:
         completed={l.split()[1] for l in output.read_text().splitlines() if l.startswith(('OK ','REUSE '))}
     jobs=[row for row in requested if row[0] not in completed]
-    with output.open('w' if overwrite else 'a',encoding='utf-8',buffering=1) as log, ProcessPoolExecutor(max_workers=7) as pool:
+    with output.open('w' if overwrite else 'a',encoding='utf-8',buffering=1) as log, ProcessPoolExecutor(max_workers=int(os.environ.get('DIGIMON_WORKERS','5'))) as pool:
         tasks={pool.submit(process,row):row for row in jobs}
         for count,future in enumerate(as_completed(tasks),1):
             i,key,name,icon=tasks[future]

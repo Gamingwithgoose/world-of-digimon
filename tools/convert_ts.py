@@ -6,6 +6,7 @@ All intermediate data stays in memory. There is no MPQ or server step.
 """
 
 import argparse
+from digimon_motion import cyclic_pose, flags
 import base64
 import io
 import json
@@ -43,15 +44,22 @@ ALTERNATES = {
 
 def animation_map(doc, prefix, log):
     clips = {}
+    priority = {}
+    joints = {j for skin in doc["skins"] for j in skin["joints"]}
     for a in doc.get("animations", []):
         if not a.get("samplers") or not a.get("channels"):
             continue
         name = a.get("name", "").lower()
-        if name.startswith("chr") and not name.startswith(prefix):
+        # Shared animations can carry a different character number. The
+        # GLB channel targets, not the model's texture name, identify the rig.
+        suffix = re.search(r"([a-z]{2}\d{2})$", name)
+        targets = {ch["target"].get("node") for ch in a["channels"]} & joints
+        if not suffix or not targets:
             continue
-        suffix = re.search(r"([a-z]{2}\d{2})$", name.removeprefix(prefix))
-        if suffix:
-            clips[suffix[1]] = a
+        key = suffix[1]
+        score = (name.startswith(prefix), len(targets))
+        if key not in priority or score > priority[key]:
+            priority[key], clips[key] = score, a
     selected = {}
     for want, alternatives in ALTERNATES.items():
         candidates = [want, *alternatives]
@@ -66,6 +74,8 @@ def animation_map(doc, prefix, log):
         if pick != want:
             log(f"fallback {want} -> {pick or 'bind pose'}")
         selected[want] = clips.get(pick)
+        if pick and not clips[pick]["name"].lower().startswith(prefix):
+            log(f"shared rig {prefix}: {want} <- {clips[pick]['name']}")
     return selected
 
 
@@ -828,7 +838,7 @@ def moves(r):
         a[:, :, 7:] = np.maximum(0.0001, a[:, :, 7:])
         return a
 
-    stand = clip("bn01")
+    stand = cyclic_pose(clip("bn01"))
     idle = stand[0]
 
     def intro(a, n=5):
@@ -911,7 +921,8 @@ def moves(r):
         a = a.copy()
         length = dur or int(round((len(a) - 1) * 1000 / 30))
         if i in (0, 4, 5):
-            a[-1] = a[0]
+            if i != 0:
+                a = cyclic_pose(a)
         continuous(a[:, :, 3:7])
         v = r.skin(a)
         floor = v[:, :, 1].min(1)
@@ -1053,7 +1064,7 @@ def build(r, cs, files):
     seq_raw = b""
     for seq in SEQS:
         seq_raw += struct.pack(
-            "<HHIfIhHII", seq["id"], 0, seq["duration"], seq["movespeed"], 0x20 | 0x80, 32767, 0, 0, 0
+            "<HHIfIhHII", seq["id"], 0, seq["duration"], seq["movespeed"], flags(seq["id"]), 32767, 0, 0, 0
         )
         seq_raw += struct.pack("<I", 150)
         seq_raw += struct.pack("<ffffff", *seq["low"], *seq["high"])
@@ -1062,15 +1073,15 @@ def build(r, cs, files):
     assert len(seq_raw) == 64 * NS
     seq_off = blob.alloc(seq_raw)
 
-    lookup = [-1] * 64
+    lookup = [-1] * 127
     for i, seq in enumerate(SEQS):
-        j = seq["id"] % 64
+        j = seq["id"] % len(lookup)
         stride = 1
         while lookup[j] != -1:
-            j = (j + stride * stride) % 64
+            j = (j + stride * stride) % len(lookup)
             stride += 1
         lookup[j] = i
-    seq_lookup_off = blob.alloc(struct.pack("<64h", *lookup))
+    seq_lookup_off = blob.alloc(struct.pack("<127h", *lookup))
     key_bone_off = blob.alloc(struct.pack("<27h", 0, *([-1] * 26)))
 
     vert_raw = bytearray()
@@ -1099,7 +1110,7 @@ def build(r, cs, files):
     struct.pack_into("<II", h, 0x08, len(name_bytes), name_off)
     struct.pack_into("<I", h, 0x10, 0)
     struct.pack_into("<II", h, 0x1C, NS, seq_off)
-    struct.pack_into("<II", h, 0x24, 64, seq_lookup_off)
+    struct.pack_into("<II", h, 0x24, len(lookup), seq_lookup_off)
     struct.pack_into("<II", h, 0x2C, NB, bones_off)
     struct.pack_into("<II", h, 0x34, 27, key_bone_off)
     struct.pack_into("<II", h, 0x3C, len(dg.pos), verts_off)
@@ -1248,7 +1259,7 @@ def gltf(r, cs, files):
                 )
         anim.append(dict(name=n, samplers=sa, channels=ch, extras=dict(sequenceId=sid, moveSpeed=spd)))
     doc = dict(
-        asset=dict(version="2.0", generator="World of Digimon | Time Stranger model-space bake"),
+        asset=dict(version="2.0", generator="World of Digimon | model-space bake"),
         scene=0,
         scenes=[dict(nodes=roots + [B])],
         nodes=nodes,
