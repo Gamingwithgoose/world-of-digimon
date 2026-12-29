@@ -189,6 +189,11 @@ struct State
     uint32 AttackBarTimer = 0;
     uint32 SignatureTimer = 0;   // autocast attempt throttle
     bool PetWasLoading = false;  // async pet restore in progress
+    uint8 Inherited = 0;         // ABI-like permanent stat % from evolution cycles
+    uint32 PendingTarget = 0;    // evolution animation in progress
+    bool PendingDe = false;
+    uint32 PendingTimer = 0;     // ms until swap
+    float PendingHealthPct = 100.0f;
 };
 
 // Keyed by character GUID counter. Loaded on login, written through on change.
@@ -244,6 +249,9 @@ State* LoadState(Player* player)
         if (hasEquipCols)
             for (uint8 i = 0; i < 2; ++i)
                 state.Equip[i] = fields[10 + i].Get<uint32>();
+        if (QueryResult inh = CharacterDatabase.Query(
+                "SELECT inherited_pct FROM mod_digivice_state WHERE guid = {}", guid))
+            state.Inherited = inh->Fetch()[0].Get<uint8>();
         if (!state.CurrentEntry) state.CurrentEntry = state.PartnerEntry;
         if (!state.Level) state.Level = 1;
         state.Loaded = true;
@@ -265,6 +273,9 @@ void SaveState(Player* player, State const& state)
         "UPDATE mod_digivice_state SET loadout1 = {}, loadout2 = {}, loadout3 = {}, loadout4 = {} WHERE guid = {}",
         state.Loadout[0], state.Loadout[1], state.Loadout[2], state.Loadout[3],
         player->GetGUID().GetCounter());
+    CharacterDatabase.Execute(
+        "UPDATE mod_digivice_state SET inherited_pct = {} WHERE guid = {}",
+        uint32(state.Inherited), player->GetGUID().GetCounter());
     CharacterDatabase.Execute(
         "UPDATE mod_digivice_state SET equip1 = {}, equip2 = {} WHERE guid = {}",
         state.Equip[0], state.Equip[1], player->GetGUID().GetCounter());
@@ -542,10 +553,10 @@ bool ValidateLoadout(Player* player, State const& state,
             return false;
         }
         if (IsSignatureSpell(spell))
-        {
-            SendMessage(player, "The Finisher cannot be equipped; it auto-casts at 100%.");
-            return false;
-        }
+            // Finisher auto-casts at 100%, never equippable. Drop it
+            // silently: rejecting here chat-spammed on every swap/STATE
+            // resend when a saved loadout held it (Trey 2026-12-29).
+            continue;
         if (!IsEquippableSpell(state, spell))
         {
             SendMessage(player, "Your partner cannot equip that skill.");
@@ -712,7 +723,7 @@ float EquipPct(State const& state, uint8 stat)
 void ApplyStageStats(Player* player, Pet* pet, State const& state)
 {
     (void)player;
-    float const mult = StageMultiplier(state.Stage);
+    float const mult = StageMultiplier(state.Stage) * (1.0f + state.Inherited / 100.0f);
     uint32 const guid = pet->GetGUID().GetCounter();
     auto it = gBaseStats.find(guid);
     if (it == gBaseStats.end())
@@ -732,6 +743,7 @@ void ApplyStageStats(Player* player, Pet* pet, State const& state)
 // ReqLevel from actual CS/TS evolution data (per-evolution, e.g.
 // Agumon->Greymon 20, Agumon->SkullGreymon 34; NOT stage gates).
 // De-digivolve: reverse edge, locked until Digimon level 5+.
+void FinishEvolution(Player* player, State& state);
 bool EvolveTo(Player* player, State& state, uint32 target, bool deDigivolve)
 {
     if (!state.PartnerEntry || target == StageEntry(state)) return false;
@@ -768,26 +780,64 @@ bool EvolveTo(Player* player, State& state, uint32 target, bool deDigivolve)
         SendMessage(player, "That evolution is not available.");
         return false;
     }
+    if (state.PendingTarget) return false;
     float healthPct = 100.0f;
-    if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
+    Pet* pet = player->GetPet();
+    bool const wasOut = pet && IsPartnerEntry(pet->GetEntry());
+    if (wasOut)
     {
         if (!pet->IsAlive()) { SendMessage(player, "Your partner has fainted."); return false; }
         healthPct = pet->GetHealthPct();
+        // Evolution sequence, phase 1: old form flares up (level-up
+        // visual + roar, motion frozen) for ~1.2s before the swap in
+        // FinishEvolution, driven by OnPlayerUpdate. No more hotswap.
+        pet->GetMotionMaster()->Clear();
+        pet->CastSpell(pet, 47292, true); // Level Up visual
+        pet->HandleEmoteCommand(EMOTE_ONESHOT_ROAR);
+    }
+    state.PendingTarget = target;
+    state.PendingDe = deDigivolve;
+    state.PendingTimer = wasOut ? 1200 : 0;
+    state.PendingHealthPct = healthPct;
+    if (!wasOut)
+        FinishEvolution(player, state);
+    return true;
+}
+
+// Evolution sequence, phase 2: swap forms, reset to level 1 like
+// Cyber Sleuth/Time Stranger, bank an ABI-like inherited stat bonus
+// from the level reached (+level/4 %, cap +50%) so cycles make the
+// partner permanently stronger, then flare + roar in the new form.
+void FinishEvolution(Player* player, State& state)
+{
+    uint32 const target = state.PendingTarget;
+    bool const deDigivolve = state.PendingDe;
+    float const healthPct = state.PendingHealthPct;
+    state.PendingTarget = 0; state.PendingTimer = 0;
+    SpeciesInfo const* sp = FindSpecies(target);
+    if (!sp) return;
+    if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
+    {
         gBaseStats.erase(pet->GetGUID().GetCounter());
         pet->GetMotionMaster()->Clear();
         player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
     }
+    uint32 const gain = state.Level / 4;
+    state.Inherited = uint8(std::min(50u, uint32(state.Inherited) + gain));
     state.CurrentEntry = target; state.Stage = sp->Stage;
+    state.Level = 1; state.Exp = 0; state.Rage = 0;
     SaveState(player, state);
-    std::string msg = std::string(SpeciesName(target)) + (deDigivolve ? " de-digivolved!" : " digivolved!");
+    std::string msg = std::string(SpeciesName(target)) +
+        (deDigivolve ? " de-digivolved!" : " digivolved!") +
+        " Level reset to 1.";
     SendMessage(player, msg.c_str());
     if (SummonPartner(player, state))
         if (Pet* pet = player->GetPet())
         {
             pet->SetHealth(uint32(pet->GetMaxHealth() * healthPct / 100.0f));
+            pet->CastSpell(pet, 47292, true); // Level Up visual
             pet->HandleEmoteCommand(EMOTE_ONESHOT_ROAR);
         }
-    return true;
 }
 bool CheckEvolution(Player*, State&) { return false; } // manual now, no auto-evolve
 
@@ -1297,6 +1347,11 @@ public:
         auto it = gStates.find(player->GetGUID().GetCounter());
         if (it == gStates.end() || !it->second.PartnerEntry) return;
         State& state = it->second;
+        if (state.PendingTarget)
+        {
+            if (state.PendingTimer > diff) state.PendingTimer -= diff;
+            else FinishEvolution(player, state);
+        }
         // Rage: ~17s sustained combat to 100 (5.9/s), decay out of combat.
         if (state.SignatureCooldown > diff) state.SignatureCooldown -= diff;
         else state.SignatureCooldown = 0;
@@ -1338,13 +1393,25 @@ public:
             // Manual cast still allowed; HandleCast drains + cooldown.
             state.SignatureTimer += diff;
             if (state.Rage >= 100.0f && !state.SignatureCooldown &&
-                state.SignatureTimer >= 1000 && !pet->IsNonMeleeSpellCast(false))
+                state.SignatureTimer >= 1000)
             {
                 state.SignatureTimer = 0;
-                if (Unit* victim = pet->GetVictim(); victim && victim->IsAlive())
+                Unit* victim = pet->GetVictim();
+                if (!victim || !victim->IsAlive())
+                    victim = player->GetVictim();
+                if (victim && victim->IsAlive() && victim->IsInCombat())
                     if (SpeciesAttack const* atk = FindSpeciesAttack(pet->GetEntry());
                         atk && atk->signature)
-                        pet->CastSpell(victim, atk->signature, false);
+                    {
+                        // Signature is off-bar; bar cleanup can drop it
+                        // from the spellbook, and a non-triggered cast
+                        // silently fails on GCD/cooldown/cast-in-progress
+                        // while basics autocast. Re-teach + triggered cast
+                        // (CheckCast/HandleCast still gate + drain rage).
+                        if (!pet->HasSpell(atk->signature))
+                            pet->learnSpell(atk->signature);
+                        pet->CastSpell(victim, atk->signature, true);
+                    }
             }
         }
         state.FollowTimer += diff;

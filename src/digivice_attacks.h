@@ -706,6 +706,11 @@ inline constexpr SpeciesAttack SpeciesAttacks[] = {
 inline constexpr SpeciesAttack const* FindSpeciesAttack(uint32_t entry) {
   for (auto const& a : SpeciesAttacks) if (a.entry == entry) return &a;
   return nullptr; }
-inline constexpr bool IsSignatureSpell(uint32_t id) { return id >= 981000 && id < 981900; }
+// Signatures: 981000-981587 main + 981801 Darkness Wave + 981802-981882
+// orphans. Basics 981600-981774 and Growl 981800 are NOT signatures:
+// the old 981000-981899 range made ValidateLoadout reject every normal
+// loadout as "Finisher cannot be equipped" (chat spam, 2026-12-29).
+inline constexpr bool IsSignatureSpell(uint32_t id) {
+  return (id >= 981000 && id < 981600) || (id >= 981801 && id < 981900); }
 inline constexpr bool IsBasicSpell(uint32_t id) { return id >= 981600 && id < 981775; }
 } // namespace Digivice

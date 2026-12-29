@@ -18,14 +18,15 @@ SCHOOL = {'Fire':4,'Ice':16,'Water':16,'Electricity':8,'Plant':8,'Earth':8,
           'Wind':8,'Steel':1,'Null':1,'Light':2,'Dark':32,'Recovery':2}
 STATUS = {'none':0,'stun':1,'paralyze':1,'poison_dot':2,'daze':3}
 # Visuals verified by Codex in installed DBCs 2026-12-28: melee strike
-# visual 843 (AttackUnarmed cast kit, Bite hit kit, no missile);
+# visual 990843 = builder clone of 843 (AttackUnarmed cast kit with its
+# swoosh sound replaced by Demoralizing Roar's roar, Bite hit kit, no missile);
 # ranged element missile visuals, speed 35, range index 5 (40yd).
 ELEMENT_VISUAL = {'Fire':67,'Water':7875,'Ice':13,'Electricity':173,
  'Earth':459,'Plant':8236,'Wind':20506,'Light':7873,'Dark':64,
  'Steel':832748,'Null':1441,'Recovery':7873}
 MELEE = re.compile(r'\b(fang|fangs|claw|claws|bite|biting|crunch|slash|slasher|sword|blade|fist|punch|kick|tackle|headbutt|stomp|rip|ripper|tear|maul|pummel|uppercut|knuckle|paw|paws|nail|nails|cleave|smash|smasher|strike|lariat|backhand|slap|peck|chomp|gnaw|horn|tusk|scissor|scissors|whack|beat|hammer|axe|mace|club|stick|whip|tail)\b', re.I)
 def visual_for(name, element):
-    if MELEE.search(name): return (2, 0.0, 843)      # melee 5yd, instant, strike
+    if MELEE.search(name): return (2, 0.0, 990843)      # melee 5yd, instant, strike
     return (5, 35.0, ELEMENT_VISUAL.get(element, 1441))  # ranged missile
 def esc(s): return s.replace("'","''")
 rows=list(csv.DictReader(CSV.open()))
@@ -91,8 +92,16 @@ c.append(']')
 (ROOT/'client/attack_spells.py').write_text('\n'.join(c)+'\n')
 # manifest
 m=['# spell_id kind element icon name']
+# Signature icon = mugshot of the Digimon using it (MikScrollingBattleText
+# shows GetSpellTexture, so finisher hits identify the partner).
+# Shared signature spells use the first species; basics keep element icons.
+sig_species={}
+for r in sorted(rows,key=lambda x:int(x['entry'])):
+    sig_species.setdefault(sig_ids[(r['signature'],r['signature_element'])],r['species'])
 for s in spells:
-    m.append(f"{s['id']} {s['kind']} {s['element']} INV_Digimon_Element_{s['element']} {s['name']}")
+    icon=(f"INV_Digimon_{sig_species[s['id']]}" if s['kind']=='signature'
+          else f"INV_Digimon_Element_{s['element']}")
+    m.append(f"{s['id']} {s['kind']} {s['element']} {icon} {s['name']}")
 m.append('981800 utility Null INV_Digimon_Element_Null Intimidating Growl')
 (ROOT/'client/spell-manifest.txt').write_text('\n'.join(m)+'\n')
 # SQL
