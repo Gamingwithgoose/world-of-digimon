@@ -106,6 +106,10 @@ for s in spells:
           else f"INV_Digimon_Element_{s['element']}")
     m.append(f"{s['id']} {s['kind']} {s['element']} {icon} {s['name']}")
 m.append('981800 utility Null INV_Digimon_Element_Null Intimidating Growl')
+# Companion casts keep the stock Winter Reindeer spell icon (2264).
+with (ROOT/'client/companion-manifest.csv').open(encoding='utf-8-sig', newline='') as f:
+    for row in csv.DictReader(f):
+        m.append(f"{row['spell']} companion Null INV_Misc_Bell_01 Summon {row['species']}")
 (ROOT/'client/spell-manifest.txt').write_text('\n'.join(m)+'\n')
 # SQL
 cols="(`ID`, `DispelType`, `Attributes`, `AttributesEx`, `AttributesEx2`, `Targets`, `FacingCasterFlags`, `CastingTimeIndex`, `RecoveryTime`, `InterruptFlags`, `ProcChance`, `DurationIndex`, `RangeIndex`, `Speed`, `EquippedItemClass`, `Effect_1`, `Effect_2`, `EffectDieSides_1`, `EffectRealPointsPerLevel_1`, `EffectBasePoints_1`, `ImplicitTargetA_1`, `ImplicitTargetA_2`, `EffectAura_1`, `EffectAuraPeriod_1`, `EffectTriggerSpell_1`, `EffectTriggerSpell_2`, `SpellVisualID_1`, `SpellIconID`, `Name_Lang_enUS`, `Name_Lang_Mask`, `Description_Lang_enUS`, `Description_Lang_Mask`, `StartRecoveryCategory`, `StartRecoveryTime`, `DefenseType`, `PreventionType`, `SchoolMask`, `EffectBonusMultiplier_1`)"
