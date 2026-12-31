@@ -1,0 +1,89 @@
+=== PATCH 1: tools\Build-FactionFreeDLL.ps1 ===
+
+A) Replace:
+    $sources = @('mod_digivice.cpp','mod_digivice_loader.cpp')
+With:
+    $sources = @('mod_digivice.cpp','mod_digivice_loader.cpp','mod_account_friends.cpp')
+
+B) Add this function after Get-FactionFreeAbi function:
+
+function Ensure-AccountFriendsConfig {
+    $dir = "$realm\Core\configs\modules"
+    $conf = "$dir\mod_account_friends.conf"
+    [void][IO.Directory]::CreateDirectory($dir)
+    if (Test-Path -LiteralPath $conf -PathType Leaf) {
+        $text = [IO.File]::ReadAllText($conf)
+        if ($text -notmatch '(?m)^\s*AccountFriends\.RealmId\s*=\s*4\s*$') {
+            throw "Faction Free $conf exists but RealmId is not 4. Fix it manually. No install."
+        }
+        Write-Host "Account friends config verified RealmId 4: $conf"
+        return
+    }
+    $body = "[worldserver]`r`n`r`nAccountFriends.Enable = 1`r`nAccountFriends.RealmId = 4`r`nAccountFriends.RealmName = `"Faction Free - Digimon`"`r`n"
+    [IO.File]::WriteAllText($conf, $body, [Text.UTF8Encoding]::new($false))
+    Write-Host "Created account friends config RealmId 4: $conf"
+}
+
+C) In Install-FactionFreePlugin, after the backup verification
+   Write-Host "Previous DLL and lock saved together in $backup"
+   add:
+        Ensure-AccountFriendsConfig
+
+Note: no separate account-friends plugin folder or lock line on
+Faction Free. Code is inside world-of-digimon.dll; existing lock
+hash update already covers it. Do NOT add standalone DLL there.
+
+=== PATCH 2: account-friends\tools\account-friends\Build-AccountFriends.ps1 ===
+
+Replace final three Write-Host lines with:
+
+Write-Host "Built $outDll"
+Write-Host "SHA256 $hash"
+Write-Host 'Stop MAIN realm (Manager) before installing.'
+if ((Read-Host 'Type INSTALL only after main is stopped. Enter leaves DLL staged') -cne 'INSTALL') {
+    Write-Host "No installation requested. Staged DLL retained at $outDll"
+    return
+}
+$main = 'Z:\Games\CoA Server'
+$plugins = "$main\Core\plugins"
+$destDir = "$plugins\account-friends"
+$dest = "$destDir\account-friends.dll"
+$lockPath = "$plugins\plugins.lock"
+$confDir = "$main\Core\configs\modules"
+$conf = "$confDir\mod_account_friends.conf"
+foreach ($path in @($plugins, $lockPath)) {
+    if (!(Test-Path -LiteralPath $path)) { throw "Required path missing or Z: unavailable: $path" }
+}
+[void][IO.Directory]::CreateDirectory($destDir)
+[void][IO.Directory]::CreateDirectory($confDir)
+$backup = "$main\Backups\before-account-friends-$(Get-Date -Format yyyyMMdd-HHmmss-fff)"
+[void][IO.Directory]::CreateDirectory($backup)
+if (Test-Path -LiteralPath $dest) { Copy-Item -LiteralPath $dest -Destination "$backup\account-friends.dll" }
+Copy-Item -LiteralPath $lockPath -Destination "$backup\plugins.lock"
+if (Test-Path -LiteralPath $conf) { Copy-Item -LiteralPath $conf -Destination "$backup\mod_account_friends.conf" }
+Copy-Item -LiteralPath $outDll -Destination $dest -Force
+if ((Get-FileHash -LiteralPath $dest).Hash.ToLowerInvariant() -ne $hash) { throw "Installed DLL hash mismatch. Restore from $backup" }
+if (Test-Path -LiteralPath $conf -PathType Leaf) {
+    $ctext = [IO.File]::ReadAllText($conf)
+    if ($ctext -notmatch '(?m)^\s*AccountFriends\.RealmId\s*=\s*1\s*$') {
+        throw "Main $conf exists but RealmId is not 1. DLL copied, lock NOT updated. Fix config, restore from $backup if needed."
+    }
+    Write-Host "Account friends config verified RealmId 1: $conf"
+} else {
+    $body = "[worldserver]`r`n`r`nAccountFriends.Enable = 1`r`nAccountFriends.RealmId = 1`r`nAccountFriends.RealmName = `"Goose's Descension`"`r`n"
+    [IO.File]::WriteAllText($conf, $body, [Text.UTF8Encoding]::new($false))
+    Write-Host "Created account friends config RealmId 1: $conf"
+}
+$utf8 = [Text.UTF8Encoding]::new($false, $true)
+$lockText = $utf8.GetString([IO.File]::ReadAllBytes($lockPath)).TrimStart([char]0xFEFF)
+$line = "account-friends|account-friends/account-friends.dll|$hash|0|mod_account_friends.conf|"
+if ($lockText -match '(?m)^account-friends\|[^\r\n]*') {
+    $lockText = [regex]::Replace($lockText, '(?m)^account-friends\|[^\r\n]*', $line)
+} else {
+    if (!$lockText.EndsWith("`n")) { $lockText += "`r`n" }
+    $lockText += $line + "`r`n"
+}
+[IO.File]::WriteAllText($lockPath, $lockText, [Text.UTF8Encoding]::new($false))
+Write-Host "Installed $dest"
+Write-Host "plugins.lock updated UTF-8 no BOM. Backup: $backup"
+Write-Host 'Start main yourself when ready. Faction Free uses BuildDLLs.bat, never this DLL.'

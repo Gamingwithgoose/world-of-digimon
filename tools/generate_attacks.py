@@ -18,8 +18,9 @@ SCHOOL = {'Fire':4,'Ice':16,'Water':16,'Electricity':8,'Plant':8,'Earth':8,
           'Wind':8,'Steel':1,'Null':1,'Light':2,'Dark':32,'Recovery':2}
 STATUS = {'none':0,'stun':1,'paralyze':1,'poison_dot':2,'daze':3}
 # Visuals verified by Codex in installed DBCs 2026-12-28: melee strike
-# visual 990843 = builder clone of 843 (AttackUnarmed cast kit with its
-# swoosh sound replaced by Demoralizing Roar's roar, Bite hit kit, no missile);
+# visual 990843 = builder clone of 843 (AttackUnarmed strike animation,
+# precast/cast kit sounds removed -- silent, no swoosh/roar/growl --
+# Bite hit kit sound kept, no missile);
 # ranged element missile visuals, speed 35, range index 5 (40yd).
 ELEMENT_VISUAL = {'Fire':67,'Water':7875,'Ice':13,'Electricity':173,
  'Earth':459,'Plant':8236,'Wind':20506,'Light':7873,'Dark':64,
@@ -51,10 +52,12 @@ def spell_row(sid,name,element,kind,r):
     cd=20000 if kind=='signature' else 2000
     aoe = kind=='signature' and r['aoe']=='aoe'
     status=r['status'] if kind=='signature' else 'none'
-    desc=(f"Signature attack. Requires 100 rage. Deals $s1 {element} damage."
+    # Null is not a player-facing element name (shows as Neutral in UI).
+    elem = '' if element == 'Null' else element + ' '
+    desc=(f"Finisher. Deals $s1 {elem}damage."
           +(" Hits enemies within 5 yards of the target." if aoe else "")
           if kind=='signature' else
-          f"Spend {energy} partner energy to deal $s1 {element} damage.")
+          f"Deals $s1 {elem}damage.")
     rng,spd,vis=visual_for(name,element)
     return dict(id=sid,name=name,element=element,kind=kind,base=base,per=per,
                 energy=energy,cd=cd,aoe=aoe,status=status,school=SCHOOL.get(element,1),desc=desc,

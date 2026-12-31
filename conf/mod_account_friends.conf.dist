@@ -1,0 +1,14 @@
+#
+# Account Friends — account-level friends list (both Descension realms)
+#
+# Copy to Core\configs\modules\mod_account_friends.conf on EACH realm
+# and set RealmId/RealmName for that realm:
+#   Goose's Descension:    RealmId 1, RealmName "Goose's Descension"
+#   Faction Free - Digimon: RealmId 4, RealmName "Faction Free - Digimon"
+#
+
+[worldserver]
+
+AccountFriends.Enable = 1
+AccountFriends.RealmId = 0
+AccountFriends.RealmName = "Descension"

@@ -51,12 +51,15 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 
+#include <algorithm>
 #include <array>
 #include <charconv>
 #include "WorldPacket.h"
 #include <cmath>
+#include <cstddef>
 #include <cstring>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include "digivice_species.h"
 #include "digivice_attacks.h"
@@ -81,6 +84,14 @@ enum SpellId : uint32
     // Legacy 977306-977309 retired: attacks live in 981000 block
     // (digivice_attacks.h). Claw/Vicious Rend removed 2026-12-28.
 };
+
+// Stock 3.3.5a visual spells (not custom IDs; audit if CoA repurposed).
+// 47292 is the level-up aura Unit::SetLevel applies when showLevelChange
+// is true (the default) — the summon "swoosh". 64446 "Teleport Visual
+// Only" is the instant dummy flash stock AzerothCore scripts cast on
+// NPCs teleporting in/out (e.g. boss_svala SPELL_TELEPORT_VISUAL).
+constexpr uint32 SpellLevelUpVisual = 47292;
+constexpr uint32 SpellTeleportVisual = 64446;
 
 // Learned by the player on partner pick. Pepper Breath / Claw / Mega Flame
 // are also in petcreateinfo_spells so they appear on the partner's pet bar.
@@ -194,6 +205,12 @@ struct State
     bool PendingDe = false;
     uint32 PendingTimer = 0;     // ms until swap
     float PendingHealthPct = 100.0f;
+    // Session-only (Trey 2026-12-29): partner was out when core despawned
+    // it for mounting / taxi flight / vehicle, so call it back on
+    // dismount. Set whenever a living partner is observed out or called;
+    // cleared on manual dismiss, partner death, or another main pet.
+    bool PartnerWantedOut = false;
+    uint32 ResummonTimer = 0; // ms pet-absent + unmounted before resummon
 };
 
 // Keyed by character GUID counter. Loaded on login, written through on change.
@@ -788,11 +805,13 @@ bool EvolveTo(Player* player, State& state, uint32 target, bool deDigivolve)
     {
         if (!pet->IsAlive()) { SendMessage(player, "Your partner has fainted."); return false; }
         healthPct = pet->GetHealthPct();
-        // Evolution sequence, phase 1: old form flares up (level-up
-        // visual + roar, motion frozen) for ~1.2s before the swap in
-        // FinishEvolution, driven by OnPlayerUpdate. No more hotswap.
+        // Evolution sequence, phase 1: old form flares up (teleport
+        // rune-circle visual, motion frozen) for ~1.2s before the swap
+        // in FinishEvolution, driven by OnPlayerUpdate. No more hotswap.
+        // Visual kit 267 = Mage Teleport cast loop; distinct from the
+        // stock level-up swoosh (47292) and the summon flash (64446).
         pet->GetMotionMaster()->Clear();
-        pet->CastSpell(pet, 47292, true); // Level Up visual
+        pet->SendPlaySpellVisual(267); // evolution rune circle
         pet->HandleEmoteCommand(EMOTE_ONESHOT_ROAR);
     }
     state.PendingTarget = target;
@@ -835,21 +854,24 @@ void FinishEvolution(Player* player, State& state)
         if (Pet* pet = player->GetPet())
         {
             pet->SetHealth(uint32(pet->GetMaxHealth() * healthPct / 100.0f));
-            pet->CastSpell(pet, 47292, true); // Level Up visual
+            pet->SendPlaySpellVisual(267); // evolution rune circle
             pet->HandleEmoteCommand(EMOTE_ONESHOT_ROAR);
         }
 }
 bool CheckEvolution(Player*, State&) { return false; } // manual now, no auto-evolve
 
 // Digimon own level (not owner's): on summon and on owner level-up while out.
-void SyncPartnerLevel(Player* player)
+// showLevelChange only for a real partner level-up: SetLevel's default
+// plays the stock level-up swoosh, which made summoning and evolution
+// sound identical to leveling (Trey 2026-12-29).
+void SyncPartnerLevel(Player* player, bool showLevelChange = false)
 {
     if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
     {
         // TODO(verify-in-fork): SetLevel alone may not recompute stats in
         // this fork; check InitializeStatsForLevel / UpdateStats, and that
         // family (Ferocity) stat scaling follows the new level.
-        if (State* st = LoadState(player)) pet->SetLevel(st->Level);
+        if (State* st = LoadState(player)) pet->SetLevel(st->Level, showLevelChange);
         if (State* state = LoadState(player))
         {
             gBaseStats.erase(pet->GetGUID().GetCounter()); // level changed: recapture base
@@ -884,6 +906,8 @@ bool SummonPartner(Player* player, State& state)
                 SyncPartnerLevel(player);
                 MarkPartnerPermanent(existing);
                 ReconcilePartnerAttackBar(player, existing);
+                state.PartnerWantedOut = true;
+                state.ResummonTimer = 0;
                 return true;
             }
             if (!existing->IsAlive())
@@ -926,7 +950,17 @@ bool SummonPartner(Player* player, State& state)
         return false;
     }
 
-    pet->SetLevel(state.Level);
+    // Silent summon: SetLevel(..., false) alone is too late. Inside
+    // SummonPet, core already ran Guardian::InitStatsForLevel(owner
+    // level) — on both the fresh-create and LoadPetFromDB paths — and
+    // that calls SetLevel(level) with showLevelChange defaulting true,
+    // applying the 47292 level-up aura before this code runs. Strip it
+    // in the same tick, before the create/update flush, so the client
+    // never receives the aura and never plays the swoosh. (The async
+    // pet-load callback can restore a saved copy; OnPlayerUpdate strips
+    // again when loading finishes.)
+    pet->RemoveAurasDueToSpell(SpellLevelUpVisual);
+    pet->SetLevel(state.Level, false); // no level-up swoosh on summon
     // NOTE: do not SetObjectScale here. Pinning it to 1.0 made Agumon
     // huge again in Trey's 2026-12-27 test; verified sizes come from
     // DisplayScale locks + pet level scaling. Shrink pop is cosmetic
@@ -949,12 +983,28 @@ bool SummonPartner(Player* player, State& state)
     pet->GetMotionMaster()->Clear();
     ApplyStageStats(player, pet, state);
     ApplyFollowPosition(player, pet, state);
+    // Digital arrival flash: stock Teleport Visual spell, triggered so
+    // there is no cast bar/GCD. Replaces SendPlaySpellVisual(3394):
+    // in AzerothCore that call does take a SpellVisualKit ID (there is
+    // no SendPlaySpellVisualKit/duration API here — that is TrinityCore
+    // naming and would not compile), but kit 3394 produced no visible
+    // flash in game, so the ID itself was wrong/empty for this client.
+    // A real spell carries its own SpellVisual, so no kit ID to guess.
+    pet->CastSpell(pet, SpellTeleportVisual, true);
+    state.PartnerWantedOut = true;
+    state.ResummonTimer = 0;
     return true;
 }
 
 void DismissPartner(Player* player)
 {
-    if (State* state = LoadState(player)) { state->Rage = 0; state->SignatureCooldown = 0; }
+    // Manual dismiss (spell or addon, incl. while mounted): never
+    // auto-resummon on dismount after this.
+    if (State* state = LoadState(player))
+    {
+        state->Rage = 0; state->SignatureCooldown = 0;
+        state->PartnerWantedOut = false; state->ResummonTimer = 0;
+    }
     if (Pet* pet = player->GetPet(); pet && IsPartnerEntry(pet->GetEntry()))
         player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
 }
@@ -1083,23 +1133,43 @@ void HandleAddonMessage(Player* player, std::string const& rawMsg)
     if (state->PartnerEntry) SendState(player, *state);
 }
 // EXP: partner receives 25% of EXP granted to the player (kills and
-// quests) while partner is out. Digimon curve is 100*level^2, a quarter
-// of the player's 400 at level 1, so 25% share keeps partner pace
-// matched to player pace. Trey design 2026-12-27.
+// quests) while partner is out. Digimon curve is the player curve
+// divided by 4 (see ExpForNextLevel), so a 25% share keeps partner
+// pace matched to player pace. Trey design 2026-12-27.
+//
+// Hard cap: partner level never exceeds player level. The hook amount
+// is the pre-split/pre-rate EXP figure, so grouped-with-companions
+// kills and any core XP-rate reduction make the player's received EXP
+// smaller than the hook amount; without the cap the partner outlevels
+// the player (Trey 2026-12-29: player 3, partner 6). A partner already
+// ahead simply gains nothing until the player catches up; it is never
+// deleveled. Evolution reset to 1 is unaffected: the partner re-levels
+// at 25% pace up to the player's level.
 void AwardPartnerExp(Player* player, uint32 playerExp)
 {
     State* state = LoadState(player);
     if (!state || !state->PartnerEntry || state->Level >= 80) return;
     if (!IsPartnerOut(player)) return;
+    uint8 const playerLevel = player->GetLevel();
+    if (state->Level >= playerLevel) return; // at/ahead of cap: pause
     uint32 gain = playerExp / 4;
+    // Clamp so this award cannot push the partner past player level.
+    uint32 room = 0;
+    for (uint8 lvl = state->Level; lvl < playerLevel; ++lvl)
+        room += ExpForNextLevel(lvl);
+    room = room > state->Exp ? room - state->Exp : 0;
+    if (gain > room) gain = room;
     if (!gain) return;
     state->Exp += gain;
-    while (state->Level < 80 && state->Exp >= ExpForNextLevel(state->Level))
+    // Level < playerLevel in the loop too, so stored Exp above the
+    // threshold (legacy rows) can never level past the cap either.
+    while (state->Level < playerLevel && state->Level < 80 &&
+        state->Exp >= ExpForNextLevel(state->Level))
     {
         state->Exp -= ExpForNextLevel(state->Level);
         ++state->Level;
         SendMessage(player, "Your partner Digimon gained a level!");
-        SyncPartnerLevel(player);
+        SyncPartnerLevel(player, true); // stock level-up swoosh, only here
     }
     SaveState(player, *state);
 }
@@ -1352,6 +1422,47 @@ public:
             if (state.PendingTimer > diff) state.PendingTimer -= diff;
             else FinishEvolution(player, state);
         }
+        // Auto-resummon after dismount (Trey 2026-12-29): core despawns
+        // the partner on mount / taxi flight / vehicle entry and never
+        // brings it back. Remember it was out, call it back once the
+        // player is on foot again. Manual dismiss and partner death
+        // clear PartnerWantedOut, so neither is overridden.
+        {
+            Pet* pet = player->GetPet();
+            if (pet && IsPartnerEntry(pet->GetEntry()))
+            {
+                state.PartnerWantedOut = pet->IsAlive();
+                state.ResummonTimer = 0;
+            }
+            else if (pet)
+            {
+                // Another main pet took the slot; do not fight it or
+                // spam the hard-block message on dismount.
+                state.PartnerWantedOut = false;
+                state.ResummonTimer = 0;
+            }
+            else if (state.PartnerWantedOut && !state.PendingTarget &&
+                player->IsInWorld() && player->IsAlive() &&
+                !player->IsMounted() && !player->IsInFlight() &&
+                !player->GetVehicle())
+            {
+                // Short delay: mount cast / taxi landing / vehicle exit
+                // can drop the pet a tick before the mounted/flight
+                // state settles; resummoning into that would just be
+                // despawned again (or loop).
+                state.ResummonTimer += diff;
+                if (state.ResummonTimer >= 750)
+                {
+                    state.ResummonTimer = 0;
+                    // Failure (fainted partner, blocked slot, ...) clears
+                    // the flag instead of retrying/message-spamming.
+                    if (!SummonPartner(player, state))
+                        state.PartnerWantedOut = false;
+                }
+            }
+            else
+                state.ResummonTimer = 0;
+        }
         // Rage: ~17s sustained combat to 100 (5.9/s), decay out of combat.
         if (state.SignatureCooldown > diff) state.SignatureCooldown -= diff;
         else state.SignatureCooldown = 0;
@@ -1367,6 +1478,12 @@ public:
             else if (state.PetWasLoading)
             {
                 state.PetWasLoading = false;
+                // Async load finished: _LoadAuras may have restored a
+                // saved level-up aura (47292) after SummonPartner's
+                // same-tick strip. Remove it so a resummon/relog never
+                // swooshes. Only on this transition, so a real partner
+                // level-up (AwardPartnerExp) still shows its visual.
+                pet->RemoveAurasDueToSpell(SpellLevelUpVisual);
                 ReconcilePartnerAttackBar(player, pet, true);
             }
             // Throttled repair: core family spells may land after summon;

@@ -1,0 +1,17 @@
+-- Clean Digimon attack descriptions server-side to match client Spell.dbc:
+-- remove partner-energy / rage bookkeeping from tooltip text.
+USE acore_world_factionfree;
+UPDATE spell_dbc
+SET Description_Lang_enUS = REGEXP_REPLACE(Description_Lang_enUS,
+      '^Spend [0-9]+ partner energy to deal ', 'Deals ')
+WHERE ID BETWEEN 981000 AND 982134;
+UPDATE spell_dbc
+SET Description_Lang_enUS = REPLACE(Description_Lang_enUS,
+      'Signature attack. Requires 100 rage. Deals ', 'Finisher. Deals ')
+WHERE ID BETWEEN 981000 AND 982134;
+UPDATE spell_dbc
+SET Description_Lang_enUS = REPLACE(REPLACE(Description_Lang_enUS,
+      ' Null damage', ' damage'), '  damage', ' damage')
+WHERE ID BETWEEN 981000 AND 982134;
+SELECT ID, Name_Lang_enUS, Description_Lang_enUS FROM spell_dbc
+WHERE ID IN (982093, 981000) ORDER BY ID;

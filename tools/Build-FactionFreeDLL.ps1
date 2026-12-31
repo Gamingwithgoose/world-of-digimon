@@ -41,6 +41,23 @@ function Get-FactionFreeAbi {
     return $localAbi
 }
 
+function Ensure-AccountFriendsConfig {
+    $dir = "$realm\Core\configs\modules"
+    $conf = "$dir\mod_account_friends.conf"
+    [void][IO.Directory]::CreateDirectory($dir)
+    if (Test-Path -LiteralPath $conf -PathType Leaf) {
+        $text = [IO.File]::ReadAllText($conf)
+        if ($text -notmatch '(?m)^\s*AccountFriends\.RealmId\s*=\s*4\s*$') {
+            throw "Faction Free $conf exists but RealmId is not 4. Fix it manually. No install."
+        }
+        Write-Host "Account friends config verified RealmId 4: $conf"
+        return
+    }
+    $body = "[worldserver]`r`n`r`nAccountFriends.Enable = 1`r`nAccountFriends.RealmId = 4`r`nAccountFriends.RealmName = `"Faction Free - Digimon`"`r`n"
+    [IO.File]::WriteAllText($conf, $body, [Text.UTF8Encoding]::new($false))
+    Write-Host "Created account friends config RealmId 4: $conf"
+}
+
 function Install-FactionFreePlugin([byte[]]$NewDll, [string]$Abi) {
     $guard = $null
     $dll = $null
@@ -78,6 +95,7 @@ function Install-FactionFreePlugin([byte[]]$NewDll, [string]$Abi) {
             throw 'Backup failed. No changes installed.'
         }
         Write-Host "Previous DLL and lock saved together in $backup"
+        Ensure-AccountFriendsConfig
         try {
             Write-PluginBytes $dll $NewDll
             Write-PluginBytes $lock $newLock
@@ -112,7 +130,7 @@ try {
     if (!$owned) { throw 'Another Faction Free DLL build is open.' }
     # Manager compiles its cached source copy. Include the repo's generated
     # headers in both the staging loop and the pre-install hash checks.
-    $sources = @('mod_digivice.cpp','mod_digivice_loader.cpp')
+    $sources = @('mod_digivice.cpp','mod_digivice_loader.cpp','mod_account_friends.cpp')
     $headers = @(Get-ChildItem -LiteralPath "$repo\src" -File |
         Where-Object { $_.Extension -in '.h','.hpp','.hxx','.inl' } |
         Select-Object -ExpandProperty Name)

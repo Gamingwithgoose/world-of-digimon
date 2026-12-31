@@ -1,0 +1,91 @@
+=== AUTO-GATHER BUILDER INSTALL PATCH ===
+For Codex to apply. Do NOT run any builder. Report files created, then stop.
+
+Create TWO new files in the world-of-digimon repo:
+  1. tools\auto-gather\Build-AutoGather.ps1  (contents below)
+  2. BuildAutoGather.bat in repo root        (contents at end)
+
+Why: auto-gather builds on KANTO (build-cache), output is
+mod_auto_gather.dll, but both realms' plugins.lock expects
+auto-gather\auto-gather.dll (hyphen). A stale auto-gather.dll in
+the build folder caused a wrong-file copy and sha mismatch, and a
+renamed auto_gather.dll (underscore) caused path-missing rejection.
+This builder does build + rename + install + both lock hashes.
+
+--- FILE 1: tools\auto-gather\Build-AutoGather.ps1 ---
+$ErrorActionPreference = 'Stop'
+$repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$srcCpp = Join-Path $repo 'tools\auto-gather\AutoGather.cpp'
+$cache = 'Z:\Games\CoA Server.manager\build-cache\auto-gather'
+$cacheCpp = "$cache\src\src\AutoGather.cpp"
+$builtDll = "$cache\build\mod_auto_gather.dll"
+$staleDll = "$cache\build\auto-gather.dll"
+foreach ($path in @($srcCpp, $cache, $cacheCpp)) {
+    if (!(Test-Path -LiteralPath $path)) { throw "Required path missing or Z: unavailable: $path" }
+}
+# Remove stale renamed copy in build folder so it can never be grabbed by mistake.
+if (Test-Path -LiteralPath $staleDll) {
+    Remove-Item -LiteralPath $staleDll -Force
+    Write-Host "Removed stale $staleDll"
+}
+# Sync patched source into KANTO build-cache (backup first if different).
+if ((Get-FileHash -LiteralPath $srcCpp).Hash -ne (Get-FileHash -LiteralPath $cacheCpp).Hash) {
+    Copy-Item -LiteralPath $cacheCpp -Destination "$cacheCpp.bak-$(Get-Date -Format yyyyMMdd-HHmmss)" 
+    Copy-Item -LiteralPath $srcCpp -Destination $cacheCpp -Force
+    Write-Host "Synced AutoGather.cpp into build-cache"
+}
+Push-Location $cache
+try {
+    & cmd.exe /c run_build.bat
+    if ($LASTEXITCODE -ne 0) { throw "run_build.bat failed exit $LASTEXITCODE (101 vcvars, 102 CMake, 103 compile)" }
+} finally { Pop-Location }
+if (!(Test-Path -LiteralPath $builtDll)) { throw "Build output missing: $builtDll" }
+$hash = (Get-FileHash -LiteralPath $builtDll -Algorithm SHA256).Hash.ToLowerInvariant()
+Write-Host "Built $builtDll"
+Write-Host "SHA256 $hash"
+Write-Host 'Stop BOTH worlds before installing (main via Manager, Faction Free 05).'
+if ((Read-Host 'Type INSTALL only after both worlds are stopped. Enter leaves DLL in build-cache') -cne 'INSTALL') {
+    Write-Host "No installation requested. Built DLL retained at $builtDll"
+    return
+}
+foreach ($realm in @('Z:\Games\CoA Server', 'Z:\Games\CoA Faction Free')) {
+    $plugins = "$realm\Core\plugins"
+    $destDir = "$plugins\auto-gather"
+    $dest = "$destDir\auto-gather.dll"
+    $lockPath = "$plugins\plugins.lock"
+    foreach ($path in @($plugins, $lockPath)) {
+        if (!(Test-Path -LiteralPath $path)) { throw "Required path missing or Z: unavailable: $path" }
+    }
+    [void][IO.Directory]::CreateDirectory($destDir)
+    $backup = "$realm\Backups\before-auto-gather-$(Get-Date -Format yyyyMMdd-HHmmss-fff)"
+    [void][IO.Directory]::CreateDirectory($backup)
+    if (Test-Path -LiteralPath $dest) { Copy-Item -LiteralPath $dest -Destination "$backup\auto-gather.dll" }
+    Copy-Item -LiteralPath $lockPath -Destination "$backup\plugins.lock"
+    Copy-Item -LiteralPath $builtDll -Destination $dest -Force
+    if ((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash) {
+        throw "Installed DLL hash mismatch at $dest. Restore from $backup"
+    }
+    $utf8 = [Text.UTF8Encoding]::new($false, $true)
+    $lockText = $utf8.GetString([IO.File]::ReadAllBytes($lockPath)).TrimStart([char]0xFEFF)
+    if ($lockText -notmatch '(?m)^auto-gather\|') {
+        throw "No auto-gather line in $lockPath. DLL copied, lock NOT updated. Backup: $backup"
+    }
+    # Replace only the hash field, preserve rest of line exactly.
+    $lockText = [regex]::Replace($lockText, '(?m)^(auto-gather\|[^|]*\|)[0-9a-fA-F]{64}(\|)', "`${1}$hash`${2}")
+    [IO.File]::WriteAllText($lockPath, $lockText, [Text.UTF8Encoding]::new($false))
+    Write-Host "Installed $dest"
+    Write-Host "plugins.lock hash updated UTF-8 no BOM. Backup: $backup"
+}
+Write-Host 'Start main via Manager first, then Faction Free 04.'
+
+--- FILE 2: BuildAutoGather.bat (repo root) ---
+@echo off
+cd /d "%~dp0"
+powershell -NoProfile -ExecutionPolicy Bypass -File "tools\auto-gather\Build-AutoGather.ps1" %*
+pause
+
+Notes for Codex:
+- Create files exactly as above. Do not run BuildAutoGather.bat.
+- Static-parse the .ps1 for syntax errors if possible.
+- Never use Manager Build/Reinstall for auto-gather; it can
+  re-fetch upstream source and overwrite quest-item + profession patches.

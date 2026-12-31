@@ -1,0 +1,29 @@
+-- Account Friends (Descension, both realms)
+-- Run ONCE in HeidiSQL on the shared auth database: acore_auth
+-- Both worldservers read/write these tables through LoginDatabase.
+-- Idempotent: safe to re-run.
+
+USE `acore_auth`;
+
+CREATE TABLE IF NOT EXISTS `account_friends` (
+  `account_id` INT UNSIGNED NOT NULL,
+  `friend_account_id` INT UNSIGNED NOT NULL,
+  `created_at` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`account_id`, `friend_account_id`),
+  KEY `idx_friend_account_id` (`friend_account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `account_presence` (
+  `account_id` INT UNSIGNED NOT NULL,
+  `realm_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `realm_name` VARCHAR(64) NOT NULL DEFAULT '',
+  `character_name` VARCHAR(64) NOT NULL DEFAULT '',
+  `level` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `updated_at` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Verify: expect both tables listed, counts 0 on first run.
+SELECT 'account_friends' AS `table`, COUNT(*) AS rows_present FROM `account_friends`
+UNION ALL
+SELECT 'account_presence', COUNT(*) FROM `account_presence`;
